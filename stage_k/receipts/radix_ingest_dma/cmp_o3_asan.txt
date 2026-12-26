@@ -1,0 +1,9 @@
+# O3 vs ASan/UBSan byte-identity evidence (run from repository root; relative receipt paths)
+cmp -s stage_k/receipts/radix_ingest_dma/verifier_o3.stdout.txt stage_k/receipts/radix_ingest_dma/verifier_asan.stdout.txt -> exit 0
+cmp -s stage_k/receipts/radix_ingest_dma/verifier_o3.json stage_k/receipts/radix_ingest_dma/verifier_asan.json -> exit 0
+cmp -s stage_k/receipts/radix_ingest_dma/verifier_o3.stdout.txt stage_k/receipts/radix_ingest_dma/verifier_o3.json -> exit 0
+o3_stderr_bytes=0
+asan_stderr_bytes=0
+cmp1=0
+cmp2=0
+cmp3=0

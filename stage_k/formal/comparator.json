@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BespokeOntology.StageK.tier0_fp8_cache_bitexact_equivalence",
+    "BespokeOntology.StageK.burst_m4_speculative_speedup_monotone",
+    "BespokeOntology.StageK.coalesced_sdma_fence_amortization",
+    "BespokeOntology.StageK.bounded_kvblk_1m_attention_flatness"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "max_loc_per_theorem": 220,
+  "require_nanoda_replay": true
+}

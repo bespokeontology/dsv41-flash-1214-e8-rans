@@ -1,0 +1,276 @@
+Stage K (CA-22S) Axis 1 runtime.cpp integration snippet for `prefill-wave-slice`
+==============================================================================
+Owner of runtime.cpp: `prefill-wave-slice`. API owner: `radix-ingest-dma`.
+All API names below are final and compile clean in `-O3` and ASan/UBSan builds.
+No exclamation characters appear in this snippet (C++ alternative tokens are used).
+
+0. Header include
+-----------------
+`mi50/dsv41_runtime.cpp` line 18 already includes:
+    #include "dsv41_ddr4_avx2.hpp"
+No new include is required. The Stage K radix slab API lives in that header and is
+header-inline; `mi50/dsv41_ddr4_avx2.cpp` additionally exports out-of-line ABI
+anchors (`dsv41_radix_*_compiled`) and still compiles unchanged under
+`-march=znver2 -fopenmp`.
+
+1. Add inside `struct Dsv41Runtime::Impl` (just before
+   `extract_single_radix_block_from_gpu`; ~55 lines, drop-in)
+--------------------------------------------------------------------------------
+    // ---- Stage K (CA-22S) Axis 1: coalesced contiguous-run radix DMA ----
+    dsv41::Dsv41RadixSlabStager radix_dma_stager_;
+    struct RadixDmaCtx { Impl* self; int ping; };
+
+    static bool radix_dma_extract_submit(void* u, const dsv41::Dsv41RadixSlabLayout& lay,
+                                         uint8_t* slab, const dsv41::Dsv41RadixRun& run,
+                                         int dir) {
+        auto* rc = static_cast<RadixDmaCtx*>(u);
+        if (dir not_eq dsv41::kDsv41RadixDeviceToHost) return false;
+        auto& c0 = rc->self->ctx[0];
+        const int gb = run.arena_block;
+        for (int s = 0; s < 4; ++s) {
+            const size_t n_slots = (s < 3) ? 64u : 128u;
+            const size_t sb = size_t(gb) * n_slots;
+            const size_t hot_cap = size_t(c0.hot_comp_cap[s]);
+            const bool hot = (sb + size_t(run.count) * n_slots <= hot_cap);
+            for (int f = 0; f < 4; ++f) {
+                const auto& d = lay.slices[s * 4 + f];
+                uint8_t* dst = slab + d.slab_offset;
+                const size_t bytes = size_t(run.count) * d.chunk_bytes;
+                if (hot and f == 0) {
+                    DSV41_HIP_CHECK(hipMemcpyAsync(dst, c0.d_comp_kv_fp4[s] + sb * 256u, bytes,
+                                                   hipMemcpyDeviceToHost, c0.stream));
+                } else if (hot and f == 1) {
+                    DSV41_HIP_CHECK(hipMemcpyAsync(dst, c0.d_comp_kv_e4m3[s] + sb * 32u, bytes,
+                                                   hipMemcpyDeviceToHost, c0.stream));
+                } else if (f == 0) {
+                    std::memcpy(dst, c0.h_ext_comp_kv_fp4[s] + (sb - hot_cap) * 256u, bytes);
+                } else if (f == 1) {
+                    std::memcpy(dst, c0.h_ext_comp_kv_e4m3[s] + (sb - hot_cap) * 32u, bytes);
+                } else if (f == 2) {
+                    DSV41_HIP_CHECK(hipMemcpyAsync(dst, c0.d_index_k_fp4[s] + sb * 64u, bytes,
+                                                   hipMemcpyDeviceToHost, c0.stream));
+                } else {
+                    DSV41_HIP_CHECK(hipMemcpyAsync(dst, c0.d_index_k_ue8m0[s] + sb * 4u, bytes,
+                                                   hipMemcpyDeviceToHost, c0.stream));
+                }
+            }
+        }
+        return true;
+    }
+
+    static void radix_dma_fence(void* u, const dsv41::Dsv41RadixRun& run) {
+        (void)run;
+        auto* rc = static_cast<RadixDmaCtx*>(u);
+        DSV41_HIP_CHECK(hipSetDevice(0));
+        DSV41_HIP_CHECK(hipStreamSynchronize(rc->self->ctx[0].stream));
+    }
+
+    // Export `nb` (1..64) contiguous newly completed 128-token blocks from tp=0 into
+    // `dst_blocks[0..nb)` with ONE event wait + 16 slice copies + ONE stream fence per run.
+    void extract_radix_run_from_gpu(int b0, int nb, uint8_t* const* dst_blocks,
+                                    int arena_block_base = 0) {
+        if (nb <= 0) return;
+        DSV41_HIP_CHECK(hipSetDevice(0));
+        DSV41_HIP_CHECK(hipEventSynchronize(ctx[0].ev_radix_stage[0]));
+        if (not radix_dma_stager_.ready() and not radix_dma_stager_.init(true)) return;
+        RadixDmaCtx rc{this, 0};
+        radix_dma_stager_.set_transport(&radix_dma_extract_submit, &radix_dma_fence, &rc);
+        std::vector<uint8_t> dirty(size_t(nb), 1u);
+        const auto runs = dsv41::dsv41_radix_plan_runs(dirty.data(), nb, arena_block_base + b0);
+        for (const auto& r : runs) {
+            const dsv41::Dsv41RadixRun run{0, r.count, arena_block_base + b0 + r.first};
+            (void)radix_dma_stager_.extract_run(dst_blocks + r.first, run);
+        }
+    }
+
+2. Replace `extract_single_radix_block_from_gpu` body (keeps all other call sites)
+--------------------------------------------------------------------------------
+    void extract_single_radix_block_from_gpu(int blk, uint8_t* dst_113920,
+                                             int arena_block_base = 0) {
+        uint8_t* dst_ptrs[1] = {dst_113920};
+        extract_radix_run_from_gpu(blk, 1, dst_ptrs, arena_block_base);
+    }
+
+3. Replace `export_new_radix_blocks` body (coalesces new blocks into runs; pre-extracts
+   before radix_map / nvme_write_queue insertion so the NVMe writer never sees
+   not-yet-extracted data)
+--------------------------------------------------------------------------------
+    int export_new_radix_blocks(int arena_block_base = 0, int win_slot_id = 0) {
+        const int cur_len = static_cast<int>(cached_tokens.size());
+        const int total_blks = cur_len / kRadixBlockTokens;
+        if (total_blks <= exported_radix_blocks) return 0;
+        const int exported_before = exported_radix_blocks;
+        const int first_blk = exported_radix_blocks;
+        const int nb_all = total_blks - first_blk;
+        std::vector<RadixKey128> keys(size_t(nb_all));
+        std::vector<std::shared_ptr<RadixBlockEntry>> entries(size_t(nb_all));
+        std::vector<uint8_t> is_new(size_t(nb_all), 0u);
+        std::vector<uint8_t*> dst_ptrs(size_t(nb_all), nullptr);
+        RadixKey128 chain_key = exported_radix_key;
+        for (int i = 0; i < nb_all; ++i) {
+            const int blk = first_blk + i;
+            const int32_t* blk_toks = cached_tokens.data() + blk * kRadixBlockTokens;
+            const uint64_t salt = get_cached_blk_salt(blk);
+            keys[size_t(i)] = step_radix_hash(chain_key, blk_toks, salt);
+            chain_key = keys[size_t(i)];
+            auto it = radix_map.find(keys[size_t(i)]);
+            if (it == radix_map.end()) {
+                auto entry = std::make_shared<RadixBlockEntry>();
+                entry->key = keys[size_t(i)];
+                entry->extra_salt = salt;
+                std::memcpy(entry->tokens.data(), blk_toks, kRadixBlockTokens * sizeof(int32_t));
+                entries[size_t(i)] = entry;
+                dst_ptrs[size_t(i)] = entry->data.data();
+                is_new[size_t(i)] = 1u;
+            } else {
+                entries[size_t(i)] = it->second;
+            }
+        }
+        const auto runs = dsv41::dsv41_radix_plan_runs(
+            is_new.data(), nb_all, arena_block_base + first_blk);
+        for (const auto& r : runs) {
+            extract_radix_run_from_gpu(first_blk + r.first, r.count,
+                                       dst_ptrs.data() + r.first, arena_block_base);
+        }
+        for (int i = 0; i < nb_all; ++i) {
+            const int blk = first_blk + i;
+            const int gblk = arena_block_base + blk;
+            const int blk_end_pos = (blk + 1) * kRadixBlockTokens;
+            const RadixKey128& key = keys[size_t(i)];
+            auto& entry = entries[size_t(i)];
+            if (is_new[size_t(i)]) {
+                if (radix_map.size() >= kMaxDdr4RadixBlocks and not radix_fifo.empty()) {
+                    radix_map.erase(radix_fifo.front());
+                    radix_fifo.pop_front();
+                }
+                radix_map[key] = entry;
+                radix_fifo.push_back(key);
+                if (nvme_store.enabled()) {
+                    { std::lock_guard<std::mutex> lk(nvme_mtx); nvme_write_queue.push_back(entry); }
+                    nvme_cv.notify_one();
+                }
+            } else if (nvme_store.enabled() and not nvme_store.has_block_on_disk(key)) {
+                { std::lock_guard<std::mutex> lk(nvme_mtx); nvme_write_queue.push_back(entry); }
+                nvme_cv.notify_one();
+            }
+            if (win_slot_id == 0 and pending_enc_state and pending_enc_state->pos == blk_end_pos) {
+                pending_enc_state->key = key;
+                insert_encoder_state_block(std::move(pending_enc_state));
+                pending_enc_state.reset();
+            } else if (win_slot_id == 0 and cur_len == blk_end_pos) {
+                capture_encoder_state_at_exact_128_gpu(blk_end_pos, key);
+            }
+            if (size_t(gblk) < gpu_slot_radix_keys.size()) {
+                gpu_slot_radix_keys[size_t(gblk)] = key;
+            }
+            exported_radix_key = key;
+            exported_radix_blocks = blk + 1;
+        }
+        return exported_radix_blocks - exported_before;
+    }
+
+4. Replace `stage_and_enqueue_radix_chunk_gpu` body (restore H2D path: one slab,
+   async copies to all 3 MI50 ranks, `ev_radix_stage[ping]` recorded, ONE stream fence
+   per run). Callers `restore_radix_blocks_gpu` / `restore_radix_blocks_to_arena` stay
+   unchanged; their trailing sync loops become harmless no-ops after the per-run fence.
+--------------------------------------------------------------------------------
+    static bool radix_dma_restore_submit(void* u, const dsv41::Dsv41RadixSlabLayout& lay,
+                                         uint8_t* slab, const dsv41::Dsv41RadixRun& run,
+                                         int dir) {
+        auto* rc = static_cast<RadixDmaCtx*>(u);
+        if (dir not_eq dsv41::kDsv41RadixHostToDevice) return false;
+        const int gb = run.arena_block;
+        for (int tp = 0; tp < 3; ++tp) {
+            DSV41_HIP_CHECK(hipSetDevice(tp));
+            auto& c = rc->self->ctx[tp];
+            for (int s = 0; s < 4; ++s) {
+                const size_t n_slots = (s < 3) ? 64u : 128u;
+                const size_t sb = size_t(gb) * n_slots;
+                const size_t hot_cap = size_t(c.hot_comp_cap[s]);
+                const bool hot = (sb + size_t(run.count) * n_slots <= hot_cap);
+                for (int f = 0; f < 4; ++f) {
+                    const auto& d = lay.slices[s * 4 + f];
+                    const uint8_t* src = slab + d.slab_offset;
+                    const size_t bytes = size_t(run.count) * d.chunk_bytes;
+                    if (hot and f == 0) {
+                        DSV41_HIP_CHECK(hipMemcpyAsync(c.d_comp_kv_fp4[s] + sb * 256u, src, bytes,
+                                                       hipMemcpyHostToDevice, c.stream));
+                    } else if (hot and f == 1) {
+                        DSV41_HIP_CHECK(hipMemcpyAsync(c.d_comp_kv_e4m3[s] + sb * 32u, src, bytes,
+                                                       hipMemcpyHostToDevice, c.stream));
+                    } else if (f == 0) {
+                        std::memcpy(c.h_ext_comp_kv_fp4[s] + (sb - hot_cap) * 256u, src, bytes);
+                    } else if (f == 1) {
+                        std::memcpy(c.h_ext_comp_kv_e4m3[s] + (sb - hot_cap) * 32u, src, bytes);
+                    } else if (f == 2) {
+                        DSV41_HIP_CHECK(hipMemcpyAsync(c.d_index_k_fp4[s] + sb * 64u, src, bytes,
+                                                       hipMemcpyHostToDevice, c.stream));
+                    } else {
+                        DSV41_HIP_CHECK(hipMemcpyAsync(c.d_index_k_ue8m0[s] + sb * 4u, src, bytes,
+                                                       hipMemcpyHostToDevice, c.stream));
+                    }
+                }
+                launch_ik_update_aabb128(c.d_index_k_fp4[s], c.d_index_k_ue8m0[s],
+                                         c.d_ik_aabb_lo[s], c.d_ik_aabb_hi[s], c.d_ik_aabb_valid[s],
+                                         int(sb), int(size_t(run.count) * n_slots),
+                                         c.ik_aabb_max_pages[s], c.stream,
+                                         c.d_ik_ball_center[s], c.d_ik_ball_rad[s]);
+            }
+            DSV41_HIP_CHECK(hipEventRecord(c.ev_radix_stage[rc->ping], c.stream));
+        }
+        return true;
+    }
+
+    static void radix_dma_restore_fence(void* u, const dsv41::Dsv41RadixRun& run) {
+        (void)run;
+        auto* rc = static_cast<RadixDmaCtx*>(u);
+        for (int tp = 0; tp < 3; ++tp) {
+            DSV41_HIP_CHECK(hipSetDevice(tp));
+            DSV41_HIP_CHECK(hipStreamSynchronize(rc->self->ctx[tp].stream));
+        }
+    }
+
+    void stage_and_enqueue_radix_chunk_gpu(const std::shared_ptr<RadixBlockEntry>* blk_arr,
+                                           int b0, int nb, int& ping,
+                                           int arena_block_base = 0) {
+        if (nb <= 0) return;
+        if (not radix_dma_stager_.ready() and not radix_dma_stager_.init(true)) return;
+        std::vector<uint8_t*> ptrs(size_t(nb));
+        for (int k = 0; k < nb; ++k) ptrs[size_t(k)] = blk_arr[k]->data.data();
+        std::vector<uint8_t> dirty(size_t(nb), 1u);
+        const auto runs = dsv41::dsv41_radix_plan_runs(
+            dirty.data(), nb, arena_block_base + b0);
+        RadixDmaCtx rc{this, ping};
+        radix_dma_stager_.set_transport(&radix_dma_restore_submit, &radix_dma_restore_fence, &rc);
+        for (const auto& r : runs) {
+            const dsv41::Dsv41RadixRun run{0, r.count, arena_block_base + b0 + r.first};
+            (void)radix_dma_stager_.stage_run(
+                reinterpret_cast<const uint8_t* const*>(ptrs.data() + r.first), run);
+        }
+        for (int k = 0; k < nb; ++k) {
+            if (size_t(arena_block_base + b0 + k) < gpu_slot_radix_keys.size()) {
+                gpu_slot_radix_keys[size_t(arena_block_base + b0 + k)] = blk_arr[k]->key;
+            }
+        }
+    }
+
+5. Optional: batched .kvblk v3 Box3D superpage ingestion in the NVMe read path
+--------------------------------------------------------------------------------
+`Dsv41NvmeKvStore::read_kvblk_v3_batch_pread(const Dsv41KvblkV3BatchItem* items,
+int count, const Dsv41KvblkV3BatchOptions& opts)` reads up to 128 contiguous 8,192 B
+superpages per run with one 4 KiB-aligned sequential O_RDONLY pread batch and fires
+`opts.fence_fn` EXACTLY ONCE per contiguous `b_time` run. For a 128-token radix block
+use the two `kvblk_v3_coords_for_block(key, half, flags)` halves; coalesce consecutive
+blocks whose `b_time` advances by one. Existing single-superpage v3 reads and the v2
+`.kvblk` path are unchanged.
+
+6. Notes / invariants
+---------------------
+- The stager owns its own 8 MiB mlock-pinned slab (`radix_dma_stager_.init(true)`), so
+  `h_radix_stage` / `h_radix_stage2` remain free for encoder-state snapshots and legacy
+  ping-pong paths.
+- Run planner splits at: 64-block cap, arena hot/ext boundary (global block 4096), and
+  cache-hit gaps. Every run issues exactly one completion fence (extract: one
+  `hipStreamSynchronize(c0.stream)`; restore: one sync per rank) regardless of block count.
+- `dsv41_radix_plan_runs` and `Dsv41RadixSlabLayout` are pure host functions; the
+  standalone verifier exercises the identical header-inline code.

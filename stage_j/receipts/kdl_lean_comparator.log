@@ -1,0 +1,8 @@
+[COMPARATOR] 5/5 shared definition kernel ASTs identical (Challenge == Solution)
+[COMPARATOR] PASS theorem BespokeOntology.StageJ.kdl_taint_draft_annihilation | axioms=[]
+[COMPARATOR] PASS theorem BespokeOntology.StageJ.luders_falsified_deflation_monotone | axioms=[]
+[COMPARATOR] PASS theorem BespokeOntology.StageJ.radon_nikodym_koksma_acceptance_exact | axioms=[Classical.choice]
+[COMPARATOR] PASS theorem BespokeOntology.StageJ.fp8_e4m3_linear_embedding_exact | axioms=[Classical.choice]
+[COMPARATOR] PASS Solution.lean escape audit (0 forbidden tokens; Challenge.lean carries 4 specification sorry stubs)
+[COMPARATOR] PASS independent Rust nanoda_bin kernel verification (rc=0)
+[COMPARATOR] ALL_GATES_PASSED

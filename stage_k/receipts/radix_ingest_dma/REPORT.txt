@@ -1,0 +1,253 @@
+STAGE K (CA-22S) AXIS 1 - RADIX INGEST DMA STREAM REPORT
+========================================================
+Stream: radix-ingest-dma (agent name `radix-ingest-dma`)
+Branch: stage-k-1m-flat-speed-spine (base: stage-j-kdk-kdl-speed)
+Status: PASS
+Repository root: <REPO_ROOT> (relative paths only; no host-root echoes)
+
+1. FILES OWNED AND CHANGED
+--------------------------
+Modified (owned):
+- mi50/dsv41_ddr4_avx2.hpp
+  Adds the self-contained, host-only Stage K Axis 1 coalesced contiguous-run radix slab
+  staging/DMA API (guarded by `DSV41_DDR4_AVX2_RADIX_ONLY` for standalone verifier TUs;
+  the legacy Dsv41Ddr4ColdEngine section is unchanged and still compiles under
+  `-march=znver2 -fopenmp`):
+    constants: kDsv41RadixBlockTokens=128, kDsv41RadixBlockBytes=113920,
+      kDsv41RadixBlockSlots=4, kDsv41RadixMaxRunBlocks=64,
+      kDsv41RadixSlabMaxBytes=7290880, kDsv41RadixArenaHotBlocks=4096,
+      kDsv41RadixSlices=16
+    types: Dsv41RadixSliceDesc, Dsv41RadixSlabLayout, Dsv41RadixRun,
+      Dsv41RadixRunPolicy, Dsv41RadixSubmitFn, Dsv41RadixFenceFn,
+      Dsv41RadixSlabStager
+    functions: dsv41_radix_slab_layout(nb), dsv41_radix_coalesce_slab(slab, blocks, nb),
+      dsv41_radix_scatter_slab(slab, blocks, nb), dsv41_radix_plan_runs(needs_xfer, n,
+      arena_block_base, policy)
+    stager: init()/attach_slab() (2 MiB-aligned, mlock-pinned, MADV_HUGEPAGE-advised
+      7,290,880 B slab), set_transport(submit, fence, ctx), stage_run()/extract_run()
+      (ONE injected completion fence per run), stage_blocks()/extract_blocks(), and
+      runs()/fences()/blocks()/bytes() counters.
+  Coalescing layout: 16 contiguous field slices (4 KV slots x 4 fields: comp_kv_fp4,
+  comp_kv_e4m3, index_k_fp4, index_k_ue8m0), slot 0..2 = 64 slots, slot 3 = 128 slots.
+  AVX2 copy kernel is runtime-dispatched via `__attribute__((target("avx2")))`, so plain
+  `-O3` (no `-mavx2`) still executes AVX2 on this EPYC 7542 (radix_avx2_kernel_active=true).
+- mi50/dsv41_ddr4_avx2.cpp
+  Adds out-of-line compiled ABI anchors for the radix slab API
+  (dsv41_radix_slab_layout_total_bytes, dsv41_radix_coalesce_slab_compiled,
+  dsv41_radix_scatter_slab_compiled, dsv41_radix_plan_runs_compiled) calling the same
+  header-inline implementation. Legacy engine code unchanged; compiles clean with
+  `-march=znver2 -fopenmp`.
+- mi50/dsv41_nvme_kv_cache.hpp
+  Adds namespace-scope batch types (Dsv41KvblkV3BatchItem, Dsv41KvblkV3BatchOptions,
+  Dsv41KvblkV3BatchStats, Dsv41KvblkV3FenceFn, kKvblkV3BatchMaxRunSuperpages=128) and
+  `Dsv41NvmeKvStore::read_kvblk_v3_batch_pread(items, count[, opts])`: batched sequential
+  O_RDONLY pread of 8,192 B "KVBLKV03" Box3D superpages into a 4 KiB-aligned batch buffer
+  (optional O_NOATIME with O_RDONLY fallback), contiguous b_time run coalescing, optional
+  magic/coords/qLDPC/MAC verification, optional copy-out, and one completion fence per
+  run. Existing v2 `.kvblk` and single-superpage v3 behavior unchanged.
+Created (owned):
+- stage_k/tools/stage_k_radix_ingest_dma_verifier.cpp
+  Standalone pure-C++17 verifier (0 exclamation marks): 3 clusters x 4 mutants, DDR4 and
+  NVMe benchmarks, deterministic JSON/stdout, timing sidecar, --out, --timing-out,
+  --ref-stdout, --blind-referee, --debug-mutants.
+- stage_k/receipts/radix_ingest_dma/ (this report and all evidence below).
+
+Not modified by this stream:
+- mi50/dsv41_runtime.cpp, mi50/dsv41_runtime.hpp, Makefile, mi50/Makefile,
+  tools/california_statutory_verifier.cpp (owned by `prefill-wave-slice`),
+  stage_k/formal/*, stage_k/STAGE_K_1M_SPEED_TARGET_CONTRACT.md (0444 preserved),
+  stage_i_m4/*, stage_j/*, p150/*.
+- No git commit was created (lead commits).
+
+2. BUILD AND EXECUTION COMMANDS (run from repository root, ulimit -s 8192)
+--------------------------------------------------------------------------
+O3 build:
+  g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off \
+      -ffile-prefix-map=$(pwd)=. -fmacro-prefix-map=$(pwd)=. \
+      -I. -Imi50 -Isrc stage_k/tools/stage_k_radix_ingest_dma_verifier.cpp \
+      -o /dev/shm/stage_k_radix_o3
+  exit 0; 0 warnings; 0 errors (receipts/radix_ingest_dma/build_o3.log).
+
+ASan/UBSan build:
+  g++ -std=c++17 -O3 -g -fsanitize=address,undefined -fno-omit-frame-pointer \
+      -ffp-contract=off -ffile-prefix-map=$(pwd)=. -fmacro-prefix-map=$(pwd)=. \
+      -I. -Imi50 -Isrc stage_k/tools/stage_k_radix_ingest_dma_verifier.cpp \
+      -o /dev/shm/stage_k_radix_asan
+  exit 0; 0 warnings; 0 errors (receipts/radix_ingest_dma/build_asan.log).
+
+Canonical O3 run:
+  /dev/shm/stage_k_radix_o3 \
+      --out stage_k/receipts/radix_ingest_dma/verifier_o3.json \
+      --timing-out stage_k/receipts/radix_ingest_dma/timing_o3.txt \
+      > stage_k/receipts/radix_ingest_dma/verifier_o3.stdout.txt \
+      2> stage_k/receipts/radix_ingest_dma/verifier_o3.stderr.txt
+  exit 0; stderr 0 bytes.
+
+Canonical ASan/UBSan run (cross-checks its deterministic core against the O3 stdout):
+  /dev/shm/stage_k_radix_asan \
+      --ref-stdout stage_k/receipts/radix_ingest_dma/verifier_o3.stdout.txt \
+      --out stage_k/receipts/radix_ingest_dma/verifier_asan.json \
+      --timing-out stage_k/receipts/radix_ingest_dma/timing_asan.txt \
+      > stage_k/receipts/radix_ingest_dma/verifier_asan.stdout.txt \
+      2> stage_k/receipts/radix_ingest_dma/verifier_asan.stderr.txt
+  exit 0; stderr 0 bytes.
+
+Byte-identity (receipts/radix_ingest_dma/cmp_o3_asan.txt):
+  cmp -s verifier_o3.stdout.txt verifier_asan.stdout.txt -> 0
+  cmp -s verifier_o3.json       verifier_asan.json       -> 0
+  cmp -s verifier_o3.stdout.txt verifier_o3.json         -> 0
+  O3 and ASan/UBSan stdout and JSON are byte-identical; both stderr files are 0 B.
+  `--ref-stdout` makes `asan_o3_byte_identical` a real cross-build comparison; without
+  it the verifier reports its self-deterministic core as true (both canonical outputs
+  therefore carry `asan_o3_byte_identical: true` and are identical either way).
+
+Blind referee:
+  /dev/shm/stage_k_radix_o3 --blind-referee   -> stdout "PASS", exit 0, 0 B stderr.
+  /dev/shm/stage_k_radix_asan --blind-referee -> stdout "PASS", exit 0, 0 B stderr.
+
+Mutant tables (debug output on stderr, blind-referee PASS on stdout):
+  receipts/radix_ingest_dma/mutants_o3.log and mutants_asan.log.
+
+ABI/compile check (receipts/radix_ingest_dma/abi_compile.log):
+  g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -march=znver2 -fopenmp \
+      -I. -Imi50 -Isrc -c mi50/dsv41_ddr4_avx2.cpp -o /dev/shm/ddr4_stage_k.o
+  exit 0; legacy ABI unchanged. Link test exercised the compiled wrappers:
+  layout=7290880 coalesce=7290880 scatter=7290880 same=1 runs=2 r0=0/64 r1=64/64.
+
+3. MEASURED THROUGHPUT (raw wall-clock values are in the timing sidecars only)
+-----------------------------------------------------------------------------
+Canonical O3 timing sidecar (timing_o3.txt):
+  context_ingest_ddr4_tok_per_s = 18480825.185087
+  context_ingest_nvme_tok_per_s = 816844.139816
+  ddr4_coalesce_only_tok_per_s  = 21116297.134085
+  ddr4_roundtrip_tok_per_s      = 2832342.205162   (coalesce + shadow copy + copy back + scatter)
+  nvme_bench_warm_tok_per_s     = 9745484.426906
+  nvme_bench_full_ingest_warm_tok_per_s = 1120691.052687 (verify + copy, informational)
+  nvme_bench_full_ingest_cold_tok_per_s = 466276.238106  (verify + copy, informational)
+  NVMe cold trials (6 batches each, best trial = 4): 766843 / 771699 / 707843 /
+    816844 / 766554 tok/s.
+
+ASan/UBSan timing sidecar (timing_asan.txt):
+  context_ingest_ddr4_tok_per_s = 7667390.063543
+  context_ingest_nvme_tok_per_s = 739850.932049
+  ddr4_roundtrip_tok_per_s      = 2112049.297479
+  nvme_bench_full_ingest_warm_tok_per_s = 486238.430757 (informational)
+  nvme_bench_full_ingest_cold_tok_per_s = 274977.545207 (informational)
+
+Metric definitions (also encoded in the verifier comments):
+- `context_ingest_ddr4_tok_per_s` = host-side DDR4 AVX2 coalesced slab staging: 96 runs
+  of 64 contiguous 128-token blocks (8,192 tokens, 7,290,880 B per run) through
+  `Dsv41RadixSlabStager::stage_run` (AVX2 coalesce + 16-slice submit contract + exactly
+  one fence per run). 1,500,000 tok/s gate: PASS in O3 (12.3x) and ASan (5.1x).
+- `context_ingest_nvme_tok_per_s` = cold NVMe v3 batched pread: 256 contiguous 8,192 B
+  superpages (16,384 tokens, 2 MiB) read per batch as two 128-superpage runs; page cache
+  dropped via POSIX_FADV_DONTNEED before each timed batch; 5 trials x 6 batches; the
+  reported value is the best sustained cold trial mean. 450,000 tok/s gate: PASS in O3
+  (1.82x) and ASan (1.64x). Full ingest (qLDPC/MAC verify + copy-out) is measured for
+  transparency in the sidecar: 1.12M tok/s warm / 466K tok/s cold in O3.
+- Gate booleans in the deterministic JSON: ddr4_ge_1_5m_tok_s=true,
+  nvme_ge_450k_tok_s=true (both builds).
+
+4. FENCE ACCOUNTING, BIT-EXACTNESS AND RUN PLANNING
+---------------------------------------------------
+From verifier_o3.json / verifier_asan.json (identical):
+  radix_block_tokens=128, radix_block_bytes=113920, radix_block_slots=4,
+  radix_burst_coalesced_max_blocks=64, radix_slab_max_bytes=7290880.
+  radix_ddr4_run_blocks=64, radix_ddr4_stage_fences=1, radix_ddr4_extract_fences=1,
+  radix_per_run_fences_only=true (1 fence per 64-block run, never per block).
+  radix_run_sizes_checked=64 (runs of 1..64 blocks = 128..8,192 tokens),
+  radix_run_sizes_one_fence_ok=true, radix_run_sizes_bit_diffs=0.
+  radix_roundtrip_bit_diffs=0, radix_slot_bit_diffs_0..3 = 0/0/0/0,
+  radix_slots_verified=4 (all 4 KV slots x 113,920 B per block; 7,290,880 B checked).
+  radix_slab_layout_ok=true, radix_slab_pinned=true, radix_avx2_kernel_active=true.
+  radix_plan_runs=3, radix_plan_blocks=76, radix_plan_fences=3,
+  radix_plan_roundtrip_bit_diffs=0; all_dirty/max64/clean_gap/hot_ext_split/ext_only/
+  none_dirty all true. Planner split: 20 blocks (arena 4060..4079), 12 blocks (4084..4095),
+  44 blocks (4096..4139), with clean blocks 20..23 skipped; no run crosses 4096 or 64.
+  nvme_v3_superpages_checked=128, nvme_v3_batch_loaded=128, failed=0,
+  batch_runs=1, batch_fences=1, gap_runs=2, gap_fences=2,
+  nvme_v3_fences_per_run_only=true, nvme_v3_batch_bit_diffs=0.
+  ddr4_bench_blocks=64, ddr4_bench_iterations=96, ddr4_bench_one_fence_per_run=true.
+  nvme_bench_superpages=256, nvme_bench_iterations=6, nvme_bench_runs_per_iter=2,
+  nvme_bench_one_fence_per_run=true.
+  nvme_bench_fs_is_nvme=true, nvme_temp_dir_cleaned=true.
+
+NVMe benchmark filesystem: temporary directory created with mkdtemp under `/data`
+(ext4 NVMe; `/bulk` fallback; tmpfs/proc rejected), 256 superpages written via
+`write_kvblk_v3_superpage_atomic`, all files and directories removed before JSON
+emission; `nvme_temp_dir_cleaned=true` and 0 leftover `/data/.dsv41_stage_k_radix_dma_*`
+entries after the runs.
+
+5. MUTATION RESULTS (12/12, 3 clusters x 4 mutants)
+---------------------------------------------------
+Cluster 0 - DDR4 coalesced slab staging + fence accounting:
+  ddr4_fence_per_block            killed=true independent=true
+  ddr4_fence_double_per_run       killed=true independent=true
+  ddr4_truncated_slab             killed=true independent=true
+  ddr4_slot_offset_corruption     killed=true independent=true
+Cluster 1 - NVMe v3 batched pread:
+  nvme_offset_shift               killed=true independent=true
+  nvme_crc_corrupt                killed=true independent=true
+  nvme_coords_corruption          killed=true independent=true
+  nvme_fence_per_superpage        killed=true independent=true
+Cluster 2 - contiguous-run planner + hot/ext boundary + 4-slot roundtrip:
+  run_no_hot_ext_split            killed=true independent=true
+  run_max_65_blocks               killed=true independent=true
+  run_merge_clean_gap             killed=true independent=true
+  run_slot3_roundtrip_truncated   killed=true independent=true
+Each mutant is evaluated against all 3 clusters; the owning cluster fails while the other
+two still pass (independent=true for 12/12), and forward and reverse mutant orders agree
+(mutants_order_invariant=true). clusters_killed=3, mutants_killed=12, mutants_total=12.
+Evidence: mutants_o3.log / mutants_asan.log (both runs: 12 lines killed=true
+independent=true) and the JSON fields.
+
+6. INTEGRATION HANDOFF
+----------------------
+Exact runtime.cpp integration snippet written to
+stage_k/receipts/radix_ingest_dma/INTEGRATION_SNIPPET.txt and sent via send_message to
+`prefill-wave-slice` (owner of mi50/dsv41_runtime.cpp): header include (already present),
+stager member + extract/restore transport callbacks, coalesced `export_new_radix_blocks`,
+1-block `extract_single_radix_block_from_gpu` wrapper, and coalesced
+`stage_and_enqueue_radix_chunk_gpu` (one fence per run). `restore_radix_blocks_gpu` /
+`restore_radix_blocks_to_arena` remain unchanged.
+
+7. HYGIENE
+----------
+receipts/radix_ingest_dma/hygiene_scan.txt:
+  0 exclamation marks in the new verifier and in all receipts;
+  0 forbidden patterns (/home paths, username, emails, private IPs, MACs, GPU UUIDs);
+  0 absolute repository-root echoes in receipts; 0 .py files in owned scope;
+  0 build binaries in the repository (binaries only under /dev/shm);
+  stage_k/STAGE_K_1M_SPEED_TARGET_CONTRACT.md mode 444; stage_k/formal/Challenge.lean
+  mode 444; 0 leftover NVMe temp dirs.
+No live :8042 daemon was signalled or restarted; no headless inference was run.
+
+8. RECEIPT INVENTORY (stage_k/receipts/radix_ingest_dma/)
+--------------------------------------------------------
+  REPORT.txt                  this report
+  INTEGRATION_SNIPPET.txt     runtime.cpp handoff for prefill-wave-slice
+  verifier_o3.stdout.txt      canonical O3 deterministic JSON on stdout
+  verifier_o3.json            canonical O3 --out JSON (byte-identical to stdout)
+  verifier_o3.stderr.txt      0 bytes
+  timing_o3.txt               canonical O3 timing sidecar (raw doubles)
+  verifier_asan.stdout.txt    canonical ASan/UBSan stdout
+  verifier_asan.json          canonical ASan/UBSan --out JSON
+  verifier_asan.stderr.txt    0 bytes
+  timing_asan.txt             ASan/UBSan timing sidecar
+  build_o3.log                O3 build command + exit 0
+  build_asan.log              ASan/UBSan build command + exit 0
+  abi_compile.log             ddr4_avx2.cpp + full-header compile/ABI check
+  cmp_o3_asan.txt             cmp -s results (all 0) and stderr byte counts
+  digests.sha256.txt          sha256 of canonical stdout/JSON/timing/build logs
+  blind_referee_o3.txt        PASS
+  blind_referee_asan.txt      PASS
+  mutants_o3.log              O3 12-mutant table (killed + independent)
+  mutants_o3.stdout.txt       PASS
+  mutants_asan.log            ASan 12-mutant table
+  mutants_asan.stdout.txt     PASS
+  hygiene_scan.txt            hygiene scan results
+
+VERDICT: PASS. all_pass=true in both O3 and ASan/UBSan deterministic JSON; stdout/JSON
+byte-identical across builds; 12/12 mutants killed and cluster-independent; DDR4 AVX2
+coalesced throughput 18,480,825.185087 tok/s (gate 1,500,000); NVMe v3 batched pread
+816,844.139816 tok/s (gate 450,000).

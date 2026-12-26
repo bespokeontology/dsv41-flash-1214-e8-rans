@@ -1,0 +1,32 @@
+Stage J KDL-Koksma Lean 4 + nanoda audit
+===========================================
+Toolchain: leanprover/lean4:v4.35.0, Lake 5.0.0, Mathlib v4.35.0 (offline shared packages)
+Working directory: stage_j/formal
+
+Commands and exit codes:
+  lake build Challenge Solution comparator -> exit 0 (1318 jobs)
+  lake env .lake/build/bin/comparator --nanoda <NANODA_BIN> --solution Solution.lean -> exit 0
+  NANODA_BIN = leanprover--lean4---v4.35.0/bin/nanoda_bin (Rust independent kernel)
+
+Comparator result:
+  5/5 shared definition kernel ASTs identical (Challenge == Solution)
+  4/4 theorems PASS with permitted axioms only (propext, Quot.sound, Classical.choice)
+  nanoda_bin independent replay rc=0; ALL_GATES_PASSED
+
+Solution.lean static audit:
+  forbidden tokens: sorry=0 admit=0 native_decide=0 implemented_by=0 skipKernelTC=0 @[extern]=0 unsafe=0 axiom=0 partial=0
+  exclamation marks: 0
+  autoImplicit=false, relaxedAutoImplicit=false (lakefile.toml)
+  non-empty LoC per theorem (header through end of proof):
+    kdl_taint_draft_annihilation: 7
+    luders_falsified_deflation_monotone: 5
+    radon_nikodym_koksma_acceptance_exact: 11
+    fp8_e4m3_linear_embedding_exact: 19
+  all theorem sections <= 220 non-empty lines; total non-empty Solution.lean lines: 85
+  Challenge.lean non-empty lines: 58; Challenge.lean mode: 0444; contract mode: 0444
+
+Artifacts:
+  stage_j/receipts/kdl_lean_build.log (lake build stdout/stderr, 0 repository-absolute path echoes)
+  stage_j/receipts/kdl_lean_comparator.log (comparator + nanoda replay)
+
+Note: Comparator.lean was regenerated for Stage J by the lead; the kdl stream did not modify it.

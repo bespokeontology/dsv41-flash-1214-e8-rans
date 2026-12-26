@@ -1,0 +1,15 @@
+// Stage K Axis 3 runtime hook glue (for mi50/dsv41_runtime.cpp; owned by prefill-wave-slice).
+#include "dsv41_tier0_fp8_expert_cache.hpp"
+// One process-wide heap-backed Tier-0 cache (8 MiB arena, safe under ulimit -s 8192).
+static dsv41::stage_k::Tier0Fp8ExpertCache g_tier0_fp8_cache;
+// Hit: returns pre-unpacked E4M3 tile + FP32 block scales without E8-RANS4 unpack.
+// Miss: unpacks `src`, inserts it, and returns the freshly unpacked view.
+static bool tier0_fp8_hot_lookup(std::uint32_t layer, std::uint32_t expert, std::uint32_t tile,
+                                 const dsv41::stage_k::Tier0SourceTile& src,
+                                 dsv41::stage_k::Tier0TileView& out) {
+    const dsv41::stage_k::Tier0ExpertKey key{layer, expert, tile};
+    return g_tier0_fp8_cache.lookup(key, src, out);
+}
+// Feed out.e4m3_words through the existing v_perm_b32 3-op embedding; out.block_scales
+// carries the per-row/per-32-col FP32 scales. Eviction is deterministic CLOCK/LFU on a
+// logical tick counter; no wall clock and no concurrency in the cache state.

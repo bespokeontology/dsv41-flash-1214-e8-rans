@@ -1,0 +1,4 @@
+mi50/dsv41_runtime.cpp: In member function ‘dsv41::Dsv411MGateReceipt dsv41::Dsv41Runtime::run_wave8_5_1m_e2e_gate(const string&)’:
+mi50/dsv41_runtime.cpp:11864:20: note: variable tracking size limit exceeded with ‘-fvar-tracking-assignments’, retrying without
+11864 | Dsv411MGateReceipt Dsv41Runtime::run_wave8_5_1m_e2e_gate(const std::string& nvme_tmp_dir) {
+      |                    ^~~~~~~~~~~~

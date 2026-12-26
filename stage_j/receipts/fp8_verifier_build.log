@@ -1,0 +1,85 @@
+Stage J FP8 perm/Wilkinson verifier build and run log
+branch: stage-j-kdk-kdl-speed
+base_tag: v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl
+cwd: repository root (relative source paths, /dev/shm build artifacts)
+compiler: g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+flags: -std=c++17 -O3 -ffp-contract=off -Wall -Wextra -Werror -pedantic
+       -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=.
+
+[1] O3 build
+cmd: g++ -std=c++17 -O3 -ffp-contract=off -Wall -Wextra -Werror -pedantic -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. stage_j/tools/stage_j_fp8_perm_wilkinson_verifier.cpp -o /dev/shm/fp8_verifier_o3
+exit code: 0
+source sha256: d39b82b5bed9f53e2fbf6033b48b6fe82d71ff5d7bb0c97c24faf2976f87ff18
+binary sha256: 524b726e2b0feaa55804188a58de2da44c11a169a264579c1ff9f182eda6b48f
+
+[2] ASan/UBSan build
+cmd: g++ -std=c++17 -O3 -g -fsanitize=address,undefined -fno-omit-frame-pointer -ffp-contract=off -Wall -Wextra -Werror -pedantic -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. stage_j/tools/stage_j_fp8_perm_wilkinson_verifier.cpp -o /dev/shm/fp8_verifier_asan
+exit code: 0
+binary sha256: 62498319e2024a7def856db41262f1c71cb9f6322d89824195b1795d9708adc3
+
+[3] O3 run
+cmd: ulimit -s 8192; /dev/shm/fp8_verifier_o3 --out stage_j/receipts/fp8_verifier_o3.json > stage_j/receipts/fp8_verifier_o3.stdout 2> /dev/shm/fp8_verifier_o3.stderr
+exit code: 0
+stderr bytes: 0
+stdout sha256: 3f59d0f3d652c8d085dbf9a6e5c685a8ecbedbdf6ac5ed40f7fdbc0cb86fb779
+
+[4] ASan/UBSan run
+cmd: ulimit -s 8192; /dev/shm/fp8_verifier_asan --out stage_j/receipts/fp8_verifier_asan.json > stage_j/receipts/fp8_verifier_asan.stdout 2> /dev/shm/fp8_verifier_asan.stderr
+exit code: 0
+stderr bytes: 0
+stdout sha256: 3f59d0f3d652c8d085dbf9a6e5c685a8ecbedbdf6ac5ed40f7fdbc0cb86fb779
+
+[5] cmp checks
+cmp -s stage_j/receipts/fp8_verifier_o3.stdout stage_j/receipts/fp8_verifier_asan.stdout
+exit code: 0
+cmp -s stage_j/receipts/fp8_verifier_o3.json stage_j/receipts/fp8_verifier_asan.json
+exit code: 0
+cmp -s stage_j/receipts/fp8_verifier_o3.stdout stage_j/receipts/fp8_verifier_o3.json
+exit code: 0
+
+[6] default self-test with auto-detected asm evidence
+cmd: ulimit -s 8192; /dev/shm/fp8_verifier_o3
+exit code: 0
+gfx906_kernel_asm_checked: true
+gfx906_fp8_gemm_bm128_bn64_vgpr: 119
+gfx906_fp8_grouped_wo_a_bm128_bn64_vgpr: 110
+gfx906_nonzero_scratch_kernels: 0
+gfx906_pcie_rmw_atomics: 0
+all_pass: true
+
+[7] fail-closed check with missing asm evidence
+cmd: ulimit -s 8192; /dev/shm/fp8_verifier_o3 --kernels-asm /dev/shm/does_not_exist.s
+exit code: 1
+gfx906_kernel_asm_checked: false
+all_pass: false
+
+Verifier metrics from stage_j/receipts/fp8_verifier_o3.json
+  fp8_e4m3_finite_bytes_verified: 254
+  fp8_e4m3_normal_bytes_verified: 238
+  fp8_e4m3_subnormal_bytes_verified: 16
+  fp8_e4m3_signed_zero_bytes_verified: 2
+  fp8_e4m3_nan_bytes_excluded: 2
+  fp8_e4m3_perm_ulp_max: 0
+  fp8_e4m3_perm_memcmp_bytes: 0
+  fp8_e4m3_perm_memcmp_equal: true
+  fp8_e4m3_pair_packed_pairs_verified: 129032
+  fp8_e4m3_epilogue_scale_factor: 256.0
+  fp8_e4m3_dot_epilogue_scale_factor: 256.0
+  fp8_e4m3_both_operand_embedding_requires_scale: 65536.0
+  fp8_e4m3_both_operand_embedding_used: false
+  fp8_wilkinson_bound_preserved: true
+  fp8_wilkinson_k_tested: [128, 256, 512, 2048]
+  fp8_wilkinson_trials_total: 64
+  fp8_wilkinson_max_abs_error: 2.755868307e+01
+  fp8_wilkinson_max_bound: 3.964581688e+04
+  fp8_wilkinson_max_error_over_bound: 0.010750703
+  fp8_wilkinson_perm_vs_ref_ulp_max: 0
+  fp8_wilkinson_perm_vs_ref_bit_mismatches: 0
+  gfx906_kernel_asm_checked: true
+  gfx906_kernels_total: 152
+  gfx906_nonzero_scratch_kernels: 0
+  gfx906_scratch_insn: 0
+  gfx906_pcie_rmw_atomics: 0
+  gfx906_fp8_gemm_bm128_bn64_vgpr: 119
+  gfx906_fp8_grouped_wo_a_bm128_bn64_vgpr: 110
+  all_pass: true

@@ -1,0 +1,5 @@
+case=missing_file exit=1 expected_check=receipt_readable observed=yes result=PASS
+case=trailing_data exit=1 expected_check=receipt_valid_json observed=yes result=PASS
+case=nested_value exit=1 expected_check=all_values_flat_scalars observed=yes result=PASS
+case=nonfinite_number exit=1 expected_check=receipt_valid_json observed=yes result=PASS
+case=null_value exit=1 expected_check=all_values_flat_scalars observed=yes result=PASS

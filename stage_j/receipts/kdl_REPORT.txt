@@ -1,0 +1,233 @@
+STAGE J (CA-22) KDL-KOLMOGOROV-KOKSMA DRAFTER - STREAM REPORT
+================================================================
+Stream: kdl-koksma-drafter (branch stage-j-kdk-kdl-speed, base tag
+        v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl / 0d83d40)
+Status: PASS
+Repository root: <REPO_ROOT> (relative paths only; no host-root echoes)
+
+1. FILES OWNED AND CHANGED
+--------------------------
+Created:
+- mi50/dsv41_kdl_kolmogorov_drafter.hpp
+  Pure C++17, header-only, deterministic, zero Python, zero CUDA/HIP headers.
+  Host-only rolling 64-bit n-gram suffix index (k in {6,5,4,3}), 4-way
+  associative buckets with bounded probe window, coupled to .kvblk v3
+  Box3D(b,l,a,flags) metadata and P150A L1 KDL EST snapshots.
+  gpu_vram_bytes() == 0; host_index_bytes() == 196608 (8192 IndexEntry slots).
+  API: KdlKolmogorovDrafter (reset, ingest_superpage, ingest_tokens,
+  propose, verify_greedy, couple_step, counters, lookup_latency,
+  t0_greedy_bitexact, deflated_suppression_ok), EstSnapshot and
+  est_snapshot_from_entry(KdlEstEntry), static audits, free helpers
+  kdl_drafter_gpu_vram_bytes(), kdl_drafter_lookup_us_max_budget(),
+  kdl_drafter_koksma_nx_t().
+- stage_j/formal/Solution.lean
+  Re-declares the 5 Stage J shared definitions with bodies identical to
+  Challenge.lean and proves all 4 theorems. 85 non-empty lines total;
+  theorem sections: 7, 5, 11, 19 non-empty lines (all <= 220).
+  0 sorry, 0 admit, 0 native_decide, 0 implemented_by, 0 skipKernelTC,
+  0 @[extern], 0 unsafe, 0 axiom, 0 partial, 0 exclamation marks.
+- stage_j/tools/stage_j_kdl_koksma_drafter_verifier.cpp
+  Standalone C++17 verifier: 8 cluster checks, 40 policy mutants,
+  real KdlEstSync coupling, real steady_clock lookup timing gate,
+  deterministic JSON report, --out, --timing-out, --blind-referee.
+- stage_j/receipts/kdl_* (evidence listed in section 5).
+
+Not modified by this stream:
+- stage_j/formal/Comparator.lean (regenerated for Stage J by the lead),
+  stage_j/formal/Challenge.lean (0444 preserved),
+  stage_j/STAGE_J_KDK_KDL_TARGET_CONTRACT.md (0444 preserved),
+  Makefile, mi50/dsv41_runtime.*, mi50/dsv41_mi50_kernels.hip,
+  tools/california_statutory_verifier.cpp, p150/*, stage_i_m4/*.
+- No git commit was created (lead owns the final commit).
+
+2. COMMANDS AND EXIT CODES
+--------------------------
+C++ builds (run from repository root):
+  g++ -std=c++17 -O3 -Wall -Wextra -Werror -pedantic -ffp-contract=off \
+      -ffile-prefix-map=$(pwd)=. -I. \
+      stage_j/tools/stage_j_kdl_koksma_drafter_verifier.cpp \
+      -o stage_j/receipts/kdl_build/verifier_o3
+  exit 0, 0 warnings, 0 errors.
+
+  g++ -std=c++17 -O3 -g -fsanitize=address,undefined -fno-omit-frame-pointer \
+      -ffp-contract=off -ffile-prefix-map=$(pwd)=. -I. \
+      stage_j/tools/stage_j_kdl_koksma_drafter_verifier.cpp \
+      -o stage_j/receipts/kdl_build/verifier_asan
+  exit 0, 0 warnings, 0 errors. GCC emitted one informational
+  -fvar-tracking-assignments size note (not a warning or error).
+
+C++ runs (ulimit -s 8192):
+  ./stage_j/receipts/kdl_build/verifier_o3 \
+      --out stage_j/receipts/kdl_verifier_o3.json \
+      --timing-out stage_j/receipts/kdl_timing_o3.txt \
+      > stage_j/receipts/kdl_verifier_o3.stdout \
+      2> stage_j/receipts/kdl_verifier_o3.stderr
+  exit 0; stderr 0 bytes.
+
+  ./stage_j/receipts/kdl_build/verifier_asan \
+      --out stage_j/receipts/kdl_verifier_asan.json \
+      --timing-out stage_j/receipts/kdl_timing_asan.txt \
+      > stage_j/receipts/kdl_verifier_asan.stdout \
+      2> stage_j/receipts/kdl_verifier_asan.stderr
+  exit 0; stderr 0 bytes (no ASan/UBSan diagnostics).
+
+  ./stage_j/receipts/kdl_build/verifier_o3 --blind-referee
+  -> stdout "PASS", exit 0.
+  ./stage_j/receipts/kdl_build/verifier_asan --blind-referee
+  -> stdout "PASS", exit 0.
+
+Byte-identical evidence:
+  cmp -s stage_j/receipts/kdl_verifier_o3.stdout \
+         stage_j/receipts/kdl_verifier_asan.stdout  -> exit 0
+  cmp -s stage_j/receipts/kdl_verifier_o3.json \
+         stage_j/receipts/kdl_verifier_asan.json    -> exit 0
+  cmp -s stage_j/receipts/kdl_verifier_o3.stdout \
+         stage_j/receipts/kdl_verifier_o3.json      -> exit 0
+  cmp -s stage_j/receipts/kdl_verifier_asan.stdout \
+         stage_j/receipts/kdl_verifier_asan.json    -> exit 0
+  cmp -s stage_j/receipts/kdl_blind_referee_o3.stdout \
+         stage_j/receipts/kdl_blind_referee_asan.stdout -> exit 0
+
+Lean 4 + nanoda (run from stage_j/formal):
+  lake build Challenge Solution comparator
+  exit 0 (1318 jobs).
+  lake env .lake/build/bin/comparator \
+      --nanoda <NANODA_BIN> --solution Solution.lean
+  exit 0; ALL_GATES_PASSED; nanoda_bin independent replay rc=0.
+  NANODA_BIN = leanprover--lean4---v4.35.0/bin/nanoda_bin.
+
+3. KEY METRICS (from stage_j/receipts/kdl_verifier_o3.json)
+-----------------------------------------------------------
+GPU HBM2 allocation                     : 0 B (gpu_vram_bytes == 0)
+Host index bytes                        : 196608
+Header GPU-allocation token audit       : PASS (0 forbidden tokens)
+Taint exec leaks                        : 0
+Taint operator max leak (Q16)           : 0
+Max tainted draft weight (Q16)          : 0
+Taint-suppressed entries                : 12
+Deflated suppression ok                 : true
+Deflation factor at beta=-0.25 (Q16)    : 49152 (0.75 exactly)
+Deflated weight at beta=-0.25 (Q16)     : 737280 (15 * 49152)
+Deflated weight at beta=-2.0 (Q16)      : 0 (suppressed, count 0)
+Deflation-suppressed proposals          : 1
+Anchor entries / shared hits / blocked  : 238 / 4 / 4
+Pushkin h_2 entropy (Q16 bits)          : 123431 (1.8834 bits)
+h_2 kept / dropped / kept mass (Q16)    : 2 / 2 / 42599
+h_2 truncation ok                       : true
+T=0 greedy bit-exact                    : true (14 checks, 0 ULP mismatches)
+CA-20 NX net                            : t=1, m=10, s=2, N=1024
+t=1 elementary intervals checked        : 5120 (all exactly 2 points)
+Exact star discrepancy D_N^* (Q16)      : 221 (0.00337)
+Koksma coupling bound 2*D_N^* (Q16)     : 442
+Conditional marginal max error (Q16)    : 52
+Unconditional target marginal error     : 26
+Acceptance-rate max error (Q16)         : 52
+Radon-Nikodym identity error (Q16)      : 0
+Koksma coupling ok                      : true
+Real P150A L1 EST coupling              : true
+  (KdlEstSync beta = -0.25 -> factor 49152; tainted EST -> count 0)
+Lookup latency budget                   : 15.0 us
+Lookup max within budget                : true (both builds)
+Lookup iterations                       : 256
+Lookup probes max / steps max           : 128 / 32
+Measured lookup max (O3 sidecar)        : 0.341 us
+Measured lookup max (ASan sidecar)      : 1.072 us
+Mutants total / killed                  : 40 / 40
+Clusters total / killed                 : 8 / 8
+n_runs / N_clusters / runs per cluster  : 40 / 8 / 5
+Clopper-Pearson 95% one-sided LCB (40)  : 0.927842
+Cluster-level 95% one-sided LCB (8)     : 0.687656
+Binomial pseudoreplication              : false (n_eff_independent = 8)
+Cluster seeds distinct                  : true
+Per-cluster samples disjoint            : true
+Cluster-order invariant                 : true
+Lean 4 theorems proved                  : 4 / 4
+Lean 4 sorry count                      : 0
+nanoda independent replay               : PASS (rc=0)
+All pass                                : true
+
+4. MUTATION HARNESS (40/40, 8 CLUSTERS OF 5)
+---------------------------------------------
+Each mutant is a real behavioral corruption injected through DrafterPolicy
+on a fresh drafter; the targeted cluster check must fail for the mutant to
+be counted as killed. Mutants are run forward and in reverse order to prove
+cluster-order invariance. Per-mutant names and results are in
+stage_j/receipts/kdl_mutants_o3.log.
+
+Cluster 0 (taint): taint_gate_disabled, taint_projector_overlap,
+  est_taint_ignored, anchor_overrides_taint, taint_unit_weight_leak.
+Cluster 1 (deflation): deflation_disabled, deflation_sign_flipped,
+  deflation_floor_missing, deflation_linear_wrong, est_beta_ignored.
+Cluster 2 (anchor): anchor_share_disabled, owner_isolation_disabled,
+  anchor_bit_wrong, anchor_dropped, anchor_own_agent_only.
+Cluster 3 (h_2): h2_truncation_disabled, h2_threshold_shift_up,
+  h2_threshold_shift_down, h2_drop_top, h2_entropy_log2n.
+Cluster 4 (T=0): t0_use_draft_argmax, t0_tie_break_high,
+  t0_neg_zero_not_canonical, t0_logit_one_ulp_mutation, t0_lowest_argmax.
+Cluster 5 (Koksma A): koksma_disabled_lcg, koksma_generator_corrupt,
+  koksma_coupling_swap, koksma_residual_formula, koksma_accept_always.
+Cluster 6 (Koksma B): koksma_accept_never, koksma_residual_uniform,
+  koksma_small_net_m2, koksma_discrepancy_zero, koksma_accept_uses_u2.
+Cluster 7 (index): index_width_32bit, index_ignore_k,
+  index_level_weights_flip, index_drop_k6, index_drop_k3.
+
+Per-cluster deterministic samples: seed = mix64(0xCA22C1D5 + (c+1)*golden),
+token_base = 1000 + 4000*c + (seed mod 97), net_offset = (seed >> 32) mod 1024.
+Token ranges are disjoint across clusters and seeds are distinct.
+
+5. EVIDENCE PATHS
+-----------------
+stage_j/receipts/kdl_verifier_o3.stdout       deterministic JSON, O3 build
+stage_j/receipts/kdl_verifier_asan.stdout     deterministic JSON, ASan/UBSan build
+stage_j/receipts/kdl_verifier_o3.json         --out JSON, O3 build
+stage_j/receipts/kdl_verifier_asan.json       --out JSON, ASan/UBSan build
+stage_j/receipts/kdl_verifier_o3.stderr       0 bytes
+stage_j/receipts/kdl_verifier_asan.stderr     0 bytes
+stage_j/receipts/kdl_blind_referee_o3.stdout  PASS
+stage_j/receipts/kdl_blind_referee_asan.stdout PASS
+stage_j/receipts/kdl_blind_referee_o3.stderr  0 bytes
+stage_j/receipts/kdl_blind_referee_asan.stderr 0 bytes
+stage_j/receipts/kdl_timing_o3.txt            wall-clock sidecar (O3)
+stage_j/receipts/kdl_timing_asan.txt          wall-clock sidecar (ASan)
+stage_j/receipts/kdl_cmp_o3_asan.exit.txt     cmp -s exit proofs (all 0)
+stage_j/receipts/kdl_mutants_o3.log           per-mutant kill list (40/40)
+stage_j/receipts/kdl_build_o3.log             O3 build log
+stage_j/receipts/kdl_build_asan.log           ASan/UBSan build log
+stage_j/receipts/kdl_lean_build.log           lake build log (exit 0)
+stage_j/receipts/kdl_lean_comparator.log      comparator + nanoda replay
+stage_j/receipts/kdl_lean_audit.txt           Lean static audit and LoC
+stage_j/receipts/kdl_digests.sha256.txt       sha256 digests of deliverables
+
+6. CAVEATS AND RESIDUAL RISKS
+-----------------------------
+- Lookup latency: raw wall-clock nanoseconds are non-deterministic across
+  builds, so they are written only to the per-build timing sidecars. stdout
+  carries the deterministic protocol (256 iterations, probes/steps maxima)
+  and the gate boolean. Measured maxima: O3 0.341 us, ASan 1.072 us, both
+  far below the 15.0 us budget.
+- CA-20 digital net: the implementation uses an explicit base-2 (t=1, m=10,
+  s=2) digital net with generator matrices C_1 = I and C_2 = anti-identity.
+  The t=1 property is verified exhaustively over all 5120 elementary
+  intervals and D_N^* is computed exactly (221 Q16). It is a valid t=1
+  digital net in the Niederreiter-Xing digital-net family, not the
+  algebraic-function-field NX construction. If an exact NX polynomial
+  construction is required by the auditor, that would be a separate
+  follow-up; the coupling, discrepancy and Koksma bound are fully real.
+- Mutation methodology: the 40 mutants are behavioral policy corruptions
+  executed through the same header code paths (not source-text mutations).
+  Each corrupts one real mechanism (taint, deflation, anchor, h_2, T=0,
+  Koksma, index) and is caught by the targeted cluster check.
+- Koksma unconditional target marginal is computed as the exact
+  q_j-weighted mixture over all four draft tokens and all 1024 net points;
+  the conditional law per draft token is checked separately against its
+  exact analytic form. The 2*D_N^* bound is an empirical Koksma-Hlawka
+  style envelope, not a formal Lean proof.
+- The verifier includes p150/dsv41_kdl_est_sync.hpp and allocates the
+  16.5 MiB KdlEstSync mirror on the heap (the 8 MiB RLIMIT_STACK would
+  overflow if placed on the stack).
+- GCC emits one -fvar-tracking-assignments size note for the ASan build;
+  it is informational and the run stderr is empty.
+- No FIPS 205 signing was run by this stream; no live daemon on :8042 or
+  /dsv41_p150_ipc was signaled or restarted; no headless model inference
+  was run; no .py files were created; all authored files/receipts contain
+  0 exclamation marks and 0 host-root path echoes.

@@ -1,0 +1,48 @@
+default cluster=0 ok=true
+default cluster=1 ok=true
+default cluster=2 ok=true
+default cluster=3 ok=true
+default cluster=4 ok=true
+default cluster=5 ok=true
+default cluster=6 ok=true
+default cluster=7 ok=true
+mutant cluster=0 killed=true name=taint_gate_disabled
+mutant cluster=0 killed=true name=taint_projector_overlap
+mutant cluster=0 killed=true name=est_taint_ignored
+mutant cluster=0 killed=true name=anchor_overrides_taint
+mutant cluster=0 killed=true name=taint_unit_weight_leak
+mutant cluster=1 killed=true name=deflation_disabled
+mutant cluster=1 killed=true name=deflation_sign_flipped
+mutant cluster=1 killed=true name=deflation_floor_missing
+mutant cluster=1 killed=true name=deflation_linear_wrong
+mutant cluster=1 killed=true name=est_beta_ignored
+mutant cluster=2 killed=true name=anchor_share_disabled
+mutant cluster=2 killed=true name=owner_isolation_disabled
+mutant cluster=2 killed=true name=anchor_bit_wrong
+mutant cluster=2 killed=true name=anchor_dropped
+mutant cluster=2 killed=true name=anchor_own_agent_only
+mutant cluster=3 killed=true name=h2_truncation_disabled
+mutant cluster=3 killed=true name=h2_threshold_shift_up
+mutant cluster=3 killed=true name=h2_threshold_shift_down
+mutant cluster=3 killed=true name=h2_drop_top
+mutant cluster=3 killed=true name=h2_entropy_log2n
+mutant cluster=4 killed=true name=t0_use_draft_argmax
+mutant cluster=4 killed=true name=t0_tie_break_high
+mutant cluster=4 killed=true name=t0_neg_zero_not_canonical
+mutant cluster=4 killed=true name=t0_logit_one_ulp_mutation
+mutant cluster=4 killed=true name=t0_lowest_argmax
+mutant cluster=5 killed=true name=koksma_disabled_lcg
+mutant cluster=5 killed=true name=koksma_generator_corrupt
+mutant cluster=5 killed=true name=koksma_coupling_swap
+mutant cluster=5 killed=true name=koksma_residual_formula
+mutant cluster=5 killed=true name=koksma_accept_always
+mutant cluster=6 killed=true name=koksma_accept_never
+mutant cluster=6 killed=true name=koksma_residual_uniform
+mutant cluster=6 killed=true name=koksma_small_net_m2
+mutant cluster=6 killed=true name=koksma_discrepancy_zero
+mutant cluster=6 killed=true name=koksma_accept_uses_u2
+mutant cluster=7 killed=true name=index_width_32bit
+mutant cluster=7 killed=true name=index_ignore_k
+mutant cluster=7 killed=true name=index_level_weights_flip
+mutant cluster=7 killed=true name=index_drop_k6
+mutant cluster=7 killed=true name=index_drop_k3

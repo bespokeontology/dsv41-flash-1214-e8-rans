@@ -1,0 +1,43 @@
+Stage J FP8 perm/Wilkinson verifier O3 vs ASan/UBSan byte-identity proof
+branch: stage-j-kdk-kdl-speed
+base_tag: v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl
+cwd: repository root (all paths relative except /dev/shm build artifacts)
+
+Builds
+  O3:    g++ -std=c++17 -O3 -ffp-contract=off -Wall -Wextra -Werror -pedantic -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. stage_j/tools/stage_j_fp8_perm_wilkinson_verifier.cpp -o /dev/shm/fp8_verifier_o3
+         exit code 0
+  ASan:  g++ -std=c++17 -O3 -g -fsanitize=address,undefined -fno-omit-frame-pointer -ffp-contract=off -Wall -Wextra -Werror -pedantic -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. stage_j/tools/stage_j_fp8_perm_wilkinson_verifier.cpp -o /dev/shm/fp8_verifier_asan
+         exit code 0
+
+Runs (both under ulimit -s 8192)
+  /dev/shm/fp8_verifier_o3   --out stage_j/receipts/fp8_verifier_o3.json   > stage_j/receipts/fp8_verifier_o3.stdout   2> /dev/shm/fp8_verifier_o3.stderr
+    exit code 0, stderr bytes 0
+  /dev/shm/fp8_verifier_asan --out stage_j/receipts/fp8_verifier_asan.json > stage_j/receipts/fp8_verifier_asan.stdout 2> /dev/shm/fp8_verifier_asan.stderr
+    exit code 0, stderr bytes 0
+
+Byte-identity checks
+  cmp -s stage_j/receipts/fp8_verifier_o3.stdout stage_j/receipts/fp8_verifier_asan.stdout
+    exit code 0 (stdout byte-identical)
+  cmp -s stage_j/receipts/fp8_verifier_o3.json stage_j/receipts/fp8_verifier_asan.json
+    exit code 0 (JSON byte-identical)
+  cmp -s stage_j/receipts/fp8_verifier_o3.stdout stage_j/receipts/fp8_verifier_o3.json
+    exit code 0 (stdout and JSON are the same bytes)
+
+SHA-256 digests
+  d39b82b5bed9f53e2fbf6033b48b6fe82d71ff5d7bb0c97c24faf2976f87ff18  stage_j/tools/stage_j_fp8_perm_wilkinson_verifier.cpp
+  524b726e2b0feaa55804188a58de2da44c11a169a264579c1ff9f182eda6b48f  /dev/shm/fp8_verifier_o3
+  62498319e2024a7def856db41262f1c71cb9f6322d89824195b1795d9708adc3  /dev/shm/fp8_verifier_asan
+  3f59d0f3d652c8d085dbf9a6e5c685a8ecbedbdf6ac5ed40f7fdbc0cb86fb779  stage_j/receipts/fp8_verifier_o3.stdout
+  3f59d0f3d652c8d085dbf9a6e5c685a8ecbedbdf6ac5ed40f7fdbc0cb86fb779  stage_j/receipts/fp8_verifier_asan.stdout
+  3f59d0f3d652c8d085dbf9a6e5c685a8ecbedbdf6ac5ed40f7fdbc0cb86fb779  stage_j/receipts/fp8_verifier_o3.json
+  3f59d0f3d652c8d085dbf9a6e5c685a8ecbedbdf6ac5ed40f7fdbc0cb86fb779  stage_j/receipts/fp8_verifier_asan.json
+
+Fail-closed check (missing asm evidence)
+  /dev/shm/fp8_verifier_o3 --kernels-asm /dev/shm/does_not_exist.s
+    exit code 1, gfx906_kernel_asm_checked false, all_pass false
+
+Default self-test (auto-detects stage_j/receipts/fp8_kernels_perm.s)
+  /dev/shm/fp8_verifier_o3
+    exit code 0, gfx906_kernel_asm_checked true, all_pass true
+
+Result: PASS. O3 and ASan/UBSan stdout are byte-identical; cmp exit code 0.

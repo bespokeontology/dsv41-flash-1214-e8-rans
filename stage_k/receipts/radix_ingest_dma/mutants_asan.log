@@ -1,0 +1,12 @@
+mutant cluster=0 killed=true independent=true name=ddr4_fence_per_block
+mutant cluster=0 killed=true independent=true name=ddr4_fence_double_per_run
+mutant cluster=0 killed=true independent=true name=ddr4_truncated_slab
+mutant cluster=0 killed=true independent=true name=ddr4_slot_offset_corruption
+mutant cluster=1 killed=true independent=true name=nvme_offset_shift
+mutant cluster=1 killed=true independent=true name=nvme_crc_corrupt
+mutant cluster=1 killed=true independent=true name=nvme_coords_corruption
+mutant cluster=1 killed=true independent=true name=nvme_fence_per_superpage
+mutant cluster=2 killed=true independent=true name=run_no_hot_ext_split
+mutant cluster=2 killed=true independent=true name=run_max_65_blocks
+mutant cluster=2 killed=true independent=true name=run_merge_clean_gap
+mutant cluster=2 killed=true independent=true name=run_slot3_roundtrip_truncated

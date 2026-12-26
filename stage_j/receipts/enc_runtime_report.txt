@@ -1,0 +1,126 @@
+STAGE J (CA-22) RUNTIME PATCH AND SELF-CHECK REPORT
+Repo: stage-j-kdk-kdl-speed, base 0d83d40 (v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl)
+Owner: encoder-wave-ca22
+Changed files: mi50/dsv41_runtime.hpp, mi50/dsv41_runtime.cpp (only)
+Zero Python. No live :8042 or /dsv41_p150_ipc contact. No headless model inference.
+
+1. SOURCE CHANGES
+   mi50/dsv41_runtime.hpp
+     - Dsv41GenStats: encoder_wave_k / encoder_wave_tokens / encoder_wave_unprefilled_tokens /
+       encoder_wave_selected / kdl_drafter_proposals / kdl_drafter_accepted (lines ~81-88).
+     - Dsv41BatchTelemetry: exported_radix_blocks, radix_reused_tokens, re_prefill_tokens,
+       total_prompt_tokens, radix_reuse_ratio, prefill_chunk_tokens (lines ~125-136).
+     - Dsv41StageJSpeedTelemetry: wave, batch-radix/compact140, and KDL drafter fields (~137-190).
+     - Public methods: set_encoder_wave_mode, set_kdl_drafter, kdl_drafter_enabled,
+       stage_j_speed_telemetry, run_stage_j_batch_radix_self_check,
+       run_stage_j_encoder_wave_self_check, run_stage_j_drafter_self_check; default
+       step_prefill_chunk max_chunk_tokens raised 512 -> 2048 (~465-494).
+   mi50/dsv41_runtime.cpp
+     (a) Encoder 8K wave:
+         - Constants kEncoderWaveMinTokens=4096, kEncoderWaveMaxTokens=8192,
+           kEncoderWaveMaxW=4, kEncoderWaveChunkTokens=2048, kEncoderWaveLayers=20.
+         - plan_encoder_wave_mode() is the single source of truth used by generate() and the
+           self-check. Wave eligible only when encoder-unprefilled tokens >= 4096, config and
+           env enabled, W in 2..4, and --prefill-chunk tiling == 2048.
+         - generate() coalesces K=2..4 consecutive aligned encoder chunks into one
+           forward_backbone_encoder_wave_layer_major sweep over 4096..8192 tokens (L0..L19 +
+           L20 compressor); the CED compact140 decoder tail (L20..L39) still runs through the
+           original per-chunk path. Telemetry: encoder_wave_{calls,tokens,layer_major_layers,
+           last_k,last_tokens,last_unprefilled,skipped_below_threshold,skipped_disabled}.
+         - Flags: set_encoder_wave_mode(enable, max_w, chunk_tokens); env DSV41_ENCODER_WAVE=0
+           disables; legacy DSV41_PREFILL_WAVE_K=1..4 overrides max_w (1 disables).
+     (b) B=4 batch-arena radix export + CED compact140 M=2048 batch prefill:
+         - extract_single_radix_block_from_gpu(blk, dst, arena_block_base): arena-aware source.
+         - export_new_radix_blocks(arena_block_base, win_slot_id): arena-aware export of newly
+           completed 128-token blocks into radix_map / NVMe (.kvblk v3 sidecars when enabled,
+           .kvblk v2 fallback preserved); returns exported count; EncoderStateBlock snapshot
+           only for slot 0 (legacy bank).
+         - forward_layer20_compressor_only(..., arena_base_tok): Layer 20 compressor/Indexer.k
+           writes into the slot's global arena slice; forward_backbone_chunk derives the base
+           from slot_desc[0].arena_base_tok for encoder-only batch sub-sweeps.
+         - step_prefill_chunk_locked: processes up to M=2048 tokens per scheduler step as
+           <= 512-row arena-isolated sub-sweeps; compact140 split mirrors single-sequence
+           (encoder [cursor..eff_ced_split), full 40L decoder [eff_ced_split..P)); after each
+           sub-sweep exports completed radix blocks and updates handle export cursor.
+         - Scheduler tick calls step_prefill_chunk_locked(h, 2048).
+         - begin_sequence_locked records live prompt/reuse/re-prefill accounting and v2 fallback.
+         - batch_get_telemetry reports exported_radix_blocks, radix_reused_tokens,
+           re_prefill_tokens, total_prompt_tokens, measured radix_reuse_ratio, prefill_chunk_tokens.
+     (c) Guarded KDL-Koksma drafter integration:
+         - #if __has_include("dsv41_kdl_kolmogorov_drafter.hpp") include with
+           DSV41_HAS_KDL_KOLMOGOROV_DRAFTER; runtime builds with or without the header.
+         - observe_kdl_drafter(): observe-only hook (never mutates the sampled token). Ingests
+           the recent window, builds EstSnapshot from live P150A L1 KDL EST when active, calls
+           propose(), records lookup latency, taint/deflation/anchor counters, T=0
+           verify_greedy() bit-exactness against the production chosen token, and T>0
+           couple_step() Koksma NX coupling.
+         - Call sites: generate() prefill tail (after first token sample) and coalesced batch
+           decode sample_and_commit_row (every 8th coalesced step, history >= 8).
+         - Telemetry: kdl_drafter_{available,enabled,gpu_vram_bytes,taint_exec_leaks,
+           deflated_suppression_ok,greedy_t0_bitexact,koksma_nx_t,lookup_us_max,lookup_calls,
+           lookup_probes,drafts_proposed,drafts_accepted,drafts_rejected,...}.
+
+2. COMPILE (both rc=0, stderr 0 B)
+   Runtime object (mi50 flags, -Werror):
+     g++ -O3 -std=c++17 -march=znver2 -mavx2 -mfma -mf16c -fopenmp -pthread -fPIE \
+       -ffile-prefix-map=$(pwd)=. -fmacro-prefix-map=$(pwd)=. -Wall -Wextra -Werror \
+       -Wno-unused-parameter -D__HIP_PLATFORM_AMD__ -I/opt/rocm/include -Imi50 -Isrc -Ip150 \
+       -c mi50/dsv41_runtime.cpp -o stage_j/receipts/ca22_build/dsv41_runtime.o
+     -> stage_j/receipts/ca22_build/runtime_build.stderr.txt (0 B)
+   FE object (header compatibility):
+     same flags -c mi50/dsv41_fe.cpp -o stage_j/receipts/ca22_build/dsv41_fe.o
+     -> stage_j/receipts/ca22_build/fe_build.stderr.txt (0 B)
+   ASan/UBSan runtime object:
+     g++ -O1 -g ... -ffp-contract=off -fsanitize=address,undefined -fno-sanitize-recover=all
+       -fno-omit-frame-pointer ... -c mi50/dsv41_runtime.cpp -o dsv41_runtime_asan.o
+     -> stage_j/receipts/ca22_build/runtime_build_asan.stderr.txt (409 B: one -fvar-tracking note, rc=0)
+   Note: full FE link was NOT run here because prebuilt kernel objects predate two IK scorer
+   symbols and the FP8 kernel fix is owned by another stream. The host self-check binary links
+   the new dsv41_runtime.o with existing build/mi50 kernel objects plus link-only abort stubs
+   for launch_ik_score_pages_32h and launch_ik_direct_tp3_score_and_topk (never called by the
+   self-check). This is a host-only test artifact, not a production binary.
+
+3. HOST SELF-CHECK (stage_j/receipts/ca22_build/stage_j_runtime_self_check)
+   O3 run: exit=0, stderr 0 B
+     WAVE_SELECTION_SELF_CHECK=PASS max_w=4 chunk_tokens=2048 window=4096..8192
+     B4_RADIX_SELF_CHECK=PASS slots=4 prefix=65536 suffix=16 reuse_ratio=0.997803
+       reused_tokens=261632 re_prefill_tokens=576 exported_radix_blocks=2044
+       total_prompt_tokens=262208
+     B4_SHORT_PREFIX_CONTROL=PASS reuse_ratio=0.964981 re_prefill_tokens=576 (below 0.995)
+     KDL_DRAFTER_WIRING=PASS available=1 enabled=1 gpu_vram_bytes=0 koksma_nx_t=1
+       taint_exec_leaks=0
+     KDL_DRAFTER_HOOK=PASS proposals=2 t0_greedy_checks=1 t0_ulp_mismatches=0
+       koksma_couplings=1 lookup_calls=2 lookup_us_max=4.809 greedy_t0_bitexact=1
+     STAGE_J_RUNTIME_SELF_CHECK=PASS
+   ASan/UBSan run under ulimit -s 8192: exit=0, stderr 0 B, zero sanitizer findings;
+     deterministic fields identical to O3 after normalizing the timing-only lookup_us_max
+     (O3 4.809 us vs ASan 20.608 us); normalized cmp -s == 0.
+   Evidence: stage_j/receipts/ca22_runtime_self_check.log,
+             ca22_runtime_self_check.stderr.txt,
+             ca22_runtime_self_check_asan.log,
+             ca22_runtime_self_check_asan.stderr.txt,
+             ca22_runtime_self_check_o3_norm.txt,
+             ca22_runtime_self_check_asan_norm.txt
+
+4. WHAT WAS AND WAS NOT BUILT
+   Built: tools/california_statutory_verifier.cpp (O3 + ASan/UBSan + baseline), mi50/dsv41_runtime.cpp
+   (O3 and ASan/UBSan objects), mi50/dsv41_fe.cpp (O3 object), host self-check binary (O3 and
+   ASan/UBSan).
+   Not built: bin/dsv41_fe full link and GPU execution (kernel objects/FP8 stream owned by
+   others; no headless model inference). No live server restart or P150 IPC touch.
+
+5. RESIDUAL RISK
+   - Encoder wave threshold is applied to encoder-unprefilled tokens ([pos..ced_split)), because
+     compact140 splits at ((P-140)/2)*2; a prompt of P fresh tokens has ~ (P-140)/2 encoder tokens.
+     Prompts whose encoder region is < 4096 stay on the per-chunk path by design.
+   - Wave path and batch compact140 encoder sub-sweeps (arena-aware L20 compressor + descriptor
+     path) were compiled and statically wired but not executed on MI50 hardware in this run;
+     bit-exactness of the L20..L39 tail relies on the unchanged per-chunk decoder path and the
+     pre-existing CA-21A.1 descriptor arena isolation.
+   - B=4 99.5% reuse is measured for a warm shared prefix of 65,536 tokens + 16-token suffixes
+     (ratio 0.997803). With a cold first request or short prefixes the ratio is lower by
+     construction (short-prefix control 0.964981); KEEP_TOKENS=140 forces >= 140 re-prefill
+     tokens per request.
+   - KDL drafter is observe-only (does not alter token selection), preserving bit-exact outputs;
+     its 40/40 mutant and lookup evidence is owned by the kdl-koksma-drafter stream.
+   - Link-only stubs exist only in the host self-check binary; production link uses real kernels.

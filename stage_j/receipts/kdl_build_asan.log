@@ -1,0 +1,8 @@
+# Stage J KDL-Koksma drafter verifier - ASan/UBSan build
+# command: g++ -std=c++17 -O3 -g -fsanitize=address,undefined -fno-omit-frame-pointer -ffp-contract=off -ffile-prefix-map=$(pwd)=. -I. stage_j/tools/stage_j_kdl_koksma_drafter_verifier.cpp -o stage_j/receipts/kdl_build/verifier_asan
+# exit code: 0
+# diagnostics: 0 warnings, 0 errors; GCC emitted one -fvar-tracking-assignments size note:
+stage_j/tools/stage_j_kdl_koksma_drafter_verifier.cpp: In function ‘int main(int, char**)’:
+stage_j/tools/stage_j_kdl_koksma_drafter_verifier.cpp:871:5: note: variable tracking size limit exceeded with ‘-fvar-tracking-assignments’, retrying without
+  871 | int main(int argc, char** argv) {
+      |     ^~~~

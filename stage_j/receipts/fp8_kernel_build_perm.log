@@ -1,0 +1,82 @@
+Stage J FP8 perm kernel build and audit log (DSV41_FP8_PERM_UNPACK defined)
+branch: stage-j-kdk-kdl-speed
+base_tag: v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl
+cwd: repository root (relative source paths, /dev/shm artifacts)
+toolchain: /opt/rocm/bin/hipcc, HIP 5.7.31921-1949b1621, AMD clang 17.0.0
+gcc install dir: /usr/lib/gcc/x86_64-linux-gnu/11
+
+[1] device-only gfx906 assembly (perm)
+cmd: /opt/rocm/bin/hipcc --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 -O3 -std=c++17 --offload-arch=gfx906 -fno-gpu-rdc --cuda-device-only -Isrc -Imi50 -Istage_h -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. -DDSV41_FP8_PERM_UNPACK -S mi50/dsv41_mi50_kernels.hip -o /dev/shm/fp8_kernels_perm.s
+exit code: 0
+asm sha256: b4a7f89d1e701d13f7e12c29304b17830707ceb100c1d151efdf80b8118c3580
+receipt copy: stage_j/receipts/fp8_kernels_perm.s
+receipt copy sha256: b4a7f89d1e701d13f7e12c29304b17830707ceb100c1d151efdf80b8118c3580
+
+[2] device-only gfx906 object (perm)
+cmd: /opt/rocm/bin/hipcc --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 -O3 -std=c++17 --offload-arch=gfx906 -fno-gpu-rdc --cuda-device-only -Isrc -Imi50 -Istage_h -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. -DDSV41_FP8_PERM_UNPACK -c mi50/dsv41_mi50_kernels.hip -o /dev/shm/dsv41_mi50_kernels_stage_j.o
+exit code: 0
+object path: /dev/shm/dsv41_mi50_kernels_stage_j.o
+object sha256: faf3eea10035dc4235ea19926245ea5e6ccd5db40206a5d84aa661a8901ee4a7
+note: object is a clang offload bundle; device ELF extracted with clang-offload-bundler to /dev/shm/dsv41_mi50_kernels_stage_j.device.o (sha256 6066e415e7a03daf2b53131a57f8ef2e5afd8b80c5f13fc17324a21c8928547d)
+
+[3] target kernel metadata from perm assembly
+k_fp8_gemm_bm128_bn64
+  amdhsa_next_free_vgpr 119
+  amdhsa_next_free_sgpr 47
+  amdhsa_private_segment_fixed_size 0
+  amdhsa_group_segment_fixed_size 13896
+k_fp8_grouped_wo_a_bm128_bn64
+  amdhsa_next_free_vgpr 110
+  amdhsa_next_free_sgpr 37
+  amdhsa_private_segment_fixed_size 0
+  amdhsa_group_segment_fixed_size 13896
+VGPR limit: 120
+VGPR assertion: 119 <= 120, 110 <= 120, PASS
+
+[4] target kernel notes from perm device object (llvm-readobj --notes)
+k_fp8_gemm_bm128_bn64
+  vgpr_count 119, vgpr_spill_count 0, sgpr_count 51, sgpr_spill_count 0, private_segment_fixed_size 0
+k_fp8_grouped_wo_a_bm128_bn64
+  vgpr_count 110, vgpr_spill_count 0, sgpr_count 41, sgpr_spill_count 0, private_segment_fixed_size 0
+ScratchSize: 0 for both kernels, zero VGPR/SGPR spills.
+
+[5] target kernel instruction mix from perm assembly bodies
+k_fp8_gemm_bm128_bn64 (2794 body lines)
+  v_perm_b32 4
+  v_and_b32 45
+  v_lshrrev_b32 39
+  v_and_or_b32 5
+  v_dot2_f32_f16 64
+  v_fma 32
+  v_fmac 32
+  ds_read 29
+  ds_write 18
+  scratch_load 0
+  scratch_store 0
+k_fp8_grouped_wo_a_bm128_bn64 (1401 body lines)
+  v_perm_b32 4
+  v_and_b32 46
+  v_lshrrev_b32 39
+  v_and_or_b32 5
+  v_dot2_f32_f16 32
+  v_fma 32
+  v_fmac 32
+  ds_read 27
+  ds_write 15
+  scratch_load 0
+  scratch_store 0
+Delta versus default: +4 v_perm_b32, +4 v_and_b32, +4 v_lshrrev_b32, +4 v_and_or_b32
+per kernel. The 3-op embedding is emitted as:
+  v_perm_b32        (byte selectors 0x01010000 / 0x03030202 in SGPR)
+  v_and_b32_e32     (0x80008000)
+  v_lshrrev_b32_e32 (shift right by 1)
+  v_and_or_b32      (mask 0x3f803f80 plus OR of the sign bits)
+The grouped kernel uses p-loop unroll 1 under DSV41_FP8_PERM_UNPACK, so it emits
+32 v_dot2_f32_f16 in one loop body instead of 64 in two unrolled copies; this is
+the gated register-pressure control that takes VGPR from 122 to 110 with 0
+scratch.
+
+[6] host+device -Werror build (verifies unused-function fix in default path)
+cmd: /opt/rocm/bin/hipcc --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 -O3 -std=c++17 --offload-arch=gfx906 -fno-gpu-rdc -Werror -Isrc -Imi50 -Istage_h -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. -DDSV41_FP8_PERM_UNPACK -c mi50/dsv41_mi50_kernels.hip -o /dev/shm/fp8_hostdev_perm.o
+exit code: 0
+object sha256: ebc7e586d48e9c73ed3a5205f6e0c057ec7024f4bf09bbfec1950b9065284e82

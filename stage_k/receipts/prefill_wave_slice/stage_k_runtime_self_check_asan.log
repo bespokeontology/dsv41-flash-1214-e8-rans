@@ -1,0 +1,9 @@
+PREFILL_WAVE_SELF_CHECK=PASS k=4 span=8192 chunk=2048 slices_per_wave=16 slice_rows=512 slices=2048 decode_steps=2047 stall_max_ms=202.000 unsliced_control_ms=409600.000 budget_ms=250.000 within_budget=1 control_over_100000=1
+PREFILL_WAVE_WIRING=PASS wired=1 enabled=1 k=4 span=8192 slice_rows=512 budget_ms=250.000 wave_max_w=4 live_stall_max_ms=0.000
+PREFILL_YIELD_TOGGLE=PASS disabled_seen=0 reenabled_seen=1
+STAGE_J_WAVE_SELECTION=PASS max_w=4 chunk_tokens=2048
+STAGE_J_B4_RADIX=PASS slots=4 prefix=65536 suffix=16 reuse_ratio=0.997803 reused_tokens=261632 re_prefill_tokens=576 exported_radix_blocks=2044
+[DSV41_STAGE_J] KDL-Koksma drafter ENABLED (available=1 gpu_vram_bytes=0)
+STAGE_J_KDL_DRAFTER_HOOK=PASS proposals=2 t0_greedy_checks=1 t0_ulp_mismatches=0 koksma_couplings=1 greedy_t0_bitexact=1
+STAGE_J_REGRESSION=PASS
+STAGE_K_RUNTIME_SELF_CHECK=PASS

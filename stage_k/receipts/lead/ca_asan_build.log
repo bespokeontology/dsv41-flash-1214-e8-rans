@@ -1,0 +1,4 @@
+tools/california_statutory_verifier.cpp: In function ‘int main(int, char**)’:
+tools/california_statutory_verifier.cpp:4468:5: note: variable tracking size limit exceeded with ‘-fvar-tracking-assignments’, retrying without
+ 4468 | int main(int argc, char** argv) {
+      |     ^~~~

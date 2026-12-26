@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BespokeOntology.StageJ.kdl_taint_draft_annihilation",
+    "BespokeOntology.StageJ.luders_falsified_deflation_monotone",
+    "BespokeOntology.StageJ.radon_nikodym_koksma_acceptance_exact",
+    "BespokeOntology.StageJ.fp8_e4m3_linear_embedding_exact"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

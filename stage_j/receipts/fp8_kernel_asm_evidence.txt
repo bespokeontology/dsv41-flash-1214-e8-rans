@@ -1,0 +1,73 @@
+Stage J FP8 perm kernel assembly evidence
+asm_file: stage_j/receipts/fp8_kernels_perm.s
+compile_flags: --offload-arch=gfx906 -fno-gpu-rdc --cuda-device-only -O3 -std=c++17 -DDSV41_FP8_PERM_UNPACK
+
+=== metadata k_fp8_gemm_bm128_bn64 ===
+	.amdhsa_kernel _ZN5dsv4112_GLOBAL__N_121k_fp8_gemm_bm128_bn64EPKtPKhS2_S4_PtPfiiibb
+		.amdhsa_group_segment_fixed_size 13896
+		.amdhsa_private_segment_fixed_size 0
+		.amdhsa_next_free_vgpr 119
+		.amdhsa_next_free_sgpr 47
+	.end_amdhsa_kernel
+
+=== metadata k_fp8_grouped_wo_a_bm128_bn64 ===
+	.amdhsa_kernel _ZN5dsv4112_GLOBAL__N_129k_fp8_grouped_wo_a_bm128_bn64EPKtPKhS2_S4_Ptii
+		.amdhsa_group_segment_fixed_size 13896
+		.amdhsa_private_segment_fixed_size 0
+		.amdhsa_next_free_vgpr 110
+		.amdhsa_next_free_sgpr 37
+	.end_amdhsa_kernel
+
+=== 3-op linear embedding excerpt (gemm) ===
+	v_perm_b32 v62, v15, v15, s43
+	v_and_b32_e32 v63, 0x80008000, v62
+	v_lshrrev_b32_e32 v62, 1, v62
+	v_and_or_b32 v62, v62, s44, v63
+	v_perm_b32 v63, v15, v15, s45
+	v_and_b32_e32 v64, 0x80008000, v63
+	v_lshrrev_b32_e32 v63, 1, v63
+	v_and_or_b32 v63, v63, s44, v64
+	ds_write2_b32 v54, v62, v63 offset1:65
+	v_perm_b32 v62, v16, v16, s43
+	v_and_b32_e32 v63, 0x80008000, v62
+	v_lshrrev_b32_e32 v62, 1, v62
+	v_and_or_b32 v62, v62, s44, v63
+	ds_write_b32 v54, v62 offset:520
+	v_perm_b32 v62, v16, v16, s45
+	v_and_b32_e32 v63, 0x80008000, v62
+	v_lshrrev_b32_e32 v62, 1, v62
+	v_and_or_b32 v62, v62, s44, v63
+
+=== 3-op linear embedding excerpt (grouped) ===
+	v_perm_b32 v65, v15, v15, s33
+	v_and_b32_e32 v66, 0x80008000, v65
+	v_lshrrev_b32_e32 v65, 1, v65
+	v_and_or_b32 v65, v65, s34, v66
+	v_perm_b32 v66, v15, v15, s35
+	v_and_b32_e32 v67, 0x80008000, v66
+	v_lshrrev_b32_e32 v66, 1, v66
+	v_and_or_b32 v66, v66, s34, v67
+	ds_write2_b32 v49, v65, v66 offset1:65
+	v_perm_b32 v65, v16, v16, s33
+	v_and_b32_e32 v66, 0x80008000, v65
+	v_lshrrev_b32_e32 v65, 1, v65
+	v_and_or_b32 v65, v65, s34, v66
+	v_perm_b32 v66, v16, v16, s35
+	v_and_b32_e32 v67, 0x80008000, v66
+	v_lshrrev_b32_e32 v66, 1, v66
+	v_and_or_b32 v66, v66, s34, v67
+	ds_write2_b32 v49, v65, v66 offset0:130 offset1:195
+
+=== object notes (perm device object) ===
+    .name:           _ZN5dsv4112_GLOBAL__N_121k_fp8_gemm_bm128_bn64EPKtPKhS2_S4_PtPfiiibb
+    .private_segment_fixed_size: 0
+    .sgpr_count:     51
+    .sgpr_spill_count: 0
+    .vgpr_count:     119
+    .vgpr_spill_count: 0
+    .name:           _ZN5dsv4112_GLOBAL__N_129k_fp8_grouped_wo_a_bm128_bn64EPKtPKhS2_S4_Ptii
+    .private_segment_fixed_size: 0
+    .sgpr_count:     41
+    .sgpr_spill_count: 0
+    .vgpr_count:     110
+    .vgpr_spill_count: 0

@@ -1,0 +1,92 @@
+STAGE J (CA-22) STATUTORY VERIFIER REPORT
+Repo: stage-j-kdk-kdl-speed, base 0d83d40 (v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl)
+Owner: encoder-wave-ca22
+Changed file: tools/california_statutory_verifier.cpp (only)
+Zero Python. No /dev/shm artifacts left behind.
+
+1. SOURCE CHANGES (tools/california_statutory_verifier.cpp)
+   - CLI: --stage-j-speed-receipt <path> (missing argument returns 2), --self-test-ca22.
+   - StageJSpeedCheck / StageJSpeedGateResult / audit_stage_j_speed_text /
+     audit_stage_j_speed_receipt: flat 28-key schema audit (receipt bytes 0 < bytes <= 2048,
+     exact 28 keys, no missing/unexpected, all flat scalars, strict JsonReader rejects duplicate
+     keys/malformed/non-finite/trailing data).
+   - 35 checks: 3 identity strings, 14 exact integers, 8 booleans, 3 numeric bounds
+     (lookup_us_max 15.0, Clopper-Pearson 0.927842 within 1e-6 of 0.05^(1/40)=0.9278424754944854,
+     epilogue scale 256.0), mutants_killed == mutants_total == 40, all_pass semantics,
+     plus structural checks.
+   - Gate: CA-22-STAGE-J-KDL-KOKSMA-SPECULATION (registered only when flag supplied).
+   - JSON output adds stage_j_speed_* fields; stdout adds [CA-STAGE-J-GATE] and
+     stage_j_speed_stage=; standards_crosswalk_count stays 23 when stage J is supplied.
+   - run_self_test_ca22: embedded canonical 28-key fixture + 12 tampered-key controls +
+     6 structural controls, all in memory (no files written).
+
+2. BUILD (both rc=0, stderr 0 B)
+   O3:
+     g++ -std=c++17 -O3 -Wall -Wextra -Werror -Wno-unused-parameter -ffp-contract=off \
+       -ffile-prefix-map=$(pwd)=. -fmacro-prefix-map=$(pwd)=. -fPIE -pie \
+       -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread \
+       tools/california_statutory_verifier.cpp -o stage_j/receipts/ca22_build/ca_verifier_ca22_o3 -lz
+     -> stage_j/receipts/ca22_build/build_o3.stderr.txt (0 B)
+   ASan/UBSan:
+     g++ -std=c++17 -O1 -g -ffp-contract=off -fsanitize=address,undefined \
+       -fno-sanitize-recover=all -fno-omit-frame-pointer -Wall -Wextra -Werror \
+       -Wno-unused-parameter -ffile-prefix-map=$(pwd)=. -fmacro-prefix-map=$(pwd)=. \
+       -fPIE -pie -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread \
+       tools/california_statutory_verifier.cpp -o stage_j/receipts/ca22_build/ca_verifier_ca22_asan -lz
+     -> stage_j/receipts/ca22_build/build_asan.stderr.txt (0 B)
+   Baseline (HEAD source, for backward-compat diff):
+     git show HEAD:tools/california_statutory_verifier.cpp > stage_j/receipts/ca22_build/baseline_source.cpp
+     g++ ... -O3 ... baseline_source.cpp -o stage_j/receipts/ca22_build/baseline_o3 -lz
+     -> stage_j/receipts/ca22_build/build_baseline.stderr.txt (0 B)
+
+3. IN-BINARY SELF-TEST (--self-test-ca22)
+   O3:   exit=0, clean=PASS tampered=12/12 structural=6/6 overall=PASS
+   ASan: exit=0 (ulimit -s 8192), same result, stderr 0 B, stdout identical to O3 (cmp -s == 0)
+   Evidence: stage_j/receipts/ca22_selftest_o3.log, ca22_selftest_asan.log,
+             ca22_selftest_o3.stderr.txt, ca22_selftest_asan.stderr.txt
+
+4. FULL 27/27 AUDIT (synthetic 28-key receipt at stage_j/receipts/ca22_synthetic_receipt.json)
+   Inputs: --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md
+           --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json
+           --dhf-zip iso-audit-pack/dhf/dsh-session-dsv41-1214-wave13-stage-i-m5-sanitized.zip --require-dhf-zip
+           --stage-h1-clinical-receipt ... --stage-h2-receipt ... --stage-h-nx-receipt ...
+           --stage-i-m1-receipt ... --stage-i-m2-receipt ... --stage-i-m2b-receipt ...
+           --stage-i-m3-receipt ... --stage-i-m4-receipt ... --stage-i-m5-receipt ...
+           --stage-j-speed-receipt stage_j/receipts/ca22_synthetic_receipt.json
+   O3:   exit=0, gates=27, [PASS] CA-22-STAGE-J-KDL-KOKSMA-SPECULATION,
+         [CA-STAGE-J-GATE] checks_passed=35/35 top_level_keys=28 stage=verified status=PASS
+   ASan: exit=0 under ulimit -s 8192, gates=27, stderr 0 B, zero sanitizer findings
+   O3 vs ASan stdout: cmp -s == 0; O3 vs ASan JSON: cmp -s == 0
+   Evidence: stage_j/receipts/ca22_full27_o3.{stdout.txt,json,stderr.txt},
+             ca22_full27_asan.{stdout.txt,json,stderr.txt}
+
+5. BACKWARD COMPATIBILITY (flag omitted; prior 10 receipts)
+   O3 new:       exit=0, gates=26/26, stderr 0 B
+   ASan new:     exit=0, gates=26/26, stderr 0 B
+   Baseline O3:  exit=0, gates=26/26, stderr 0 B
+   New O3 stdout vs baseline stdout: cmp -s == 0
+   New O3 JSON vs baseline JSON:     cmp -s == 0
+   Evidence: stage_j/receipts/ca22_backcompat_{o3,asan,baseline}.{stdout.txt,json,stderr.txt}
+
+6. 12 TAMPERED-KEY NEGATIVE CONTROLS (O3 and ASan/UBSan)
+   Generation: bash stage_j/receipts/ca22_generate_controls.sh
+               -> stage_j/receipts/ca22_controls/01..12_*.json
+   Runner:     VERIFIER_BIN=stage_j/receipts/ca22_build/ca_verifier_ca22_o3 \
+                 bash stage_j/receipts/ca22_run_controls.sh
+               (ulimit -s 8192; VERIFIER_BIN=stage_j/receipts/ca22_build/ca_verifier_ca22_asan \
+                 RUN_SUFFIX=_asan bash stage_j/receipts/ca22_run_controls.sh)
+   O3:   exit=0, CONTROLS_RESULT PASS 12/12 cli=PASS (12 rejected: exit 1, CA-22 FAIL,
+         expected check in stderr, JSON overall_pass=false; missing-arg exit=2; nonexistent exit=1)
+   ASan: exit=0, CONTROLS_RESULT PASS 12/12 cli=PASS, zero sanitizer findings
+   Controls tamper: receipt_id, branch, base_tag, kdl_drafter_gpu_vram_bytes,
+     kdl_drafter_taint_exec_leaks, kdl_drafter_koksma_nx_t, kdl_drafter_lookup_us_max,
+     kdl_drafter_mutants_killed, kdl_drafter_clopper_pearson_lcb95, fp8_e4m3_perm_ulp_max,
+     encoder_wave_chunk_tokens, all_pass.
+   Evidence: stage_j/receipts/ca22_controls_matrix.tsv, ca22_controls_matrix_asan.tsv,
+             ca22_controls_run.log, ca22_controls_run_asan.log
+
+7. REMAINING 16 KEYS
+   All 28 keys are asserted by the gate (35 checks) and exercised by the in-binary self-test
+   tamper controls plus the 12 file-based tampered receipts. The lead's real receipt
+   (iso-audit-pack/receipts/stage_j_kdk_kdl_speed_receipt.json) is emitted by the lead; this
+   report does not overwrite it. Makefile already wires --stage-j-speed-receipt when present.
