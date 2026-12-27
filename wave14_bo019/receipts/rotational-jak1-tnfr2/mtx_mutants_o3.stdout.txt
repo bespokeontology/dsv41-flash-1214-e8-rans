@@ -1,0 +1,22 @@
+[mtx-nmr-deconfounder] rules_passed=25/25 mtx_mw=454.447 oh7_mtx_mw=470.446
+[E8_RANS4] cases=20 top1=19/20 top3=20/20 close_1h_min=0.0625 close_1h_max=0.0625 close_13c_min=0.25 close_13c_max=0.25 quant_max_err=0.34995052273419
+[TOX_PURINE] tox_signal=1.9 purine_flux=1.02 ratio=1.86274509803922
+[OCULAR_TREG] grk2_adora2a_ratio=39.73 adora2a_positive_pct=0 availability=0.0245519273262951 positive_cells=0/1024
+[CVAR99] mtx=1.23212041745895 steroid_bridge=0.354729632175726 rotational=0.227076096127801 mtx_inferior_to_steroid_cvar99=true
+[ANCHORS] passed=9/9
+[NX_F2] quality_t=1 full_rank_submatrices=1429 gray_transitions=4095
+[mtx-nmr-deconfounder] mode=mutants
+[MUTANT] id=rule0_false killed=true
+[MUTANT] id=rules_passed_24 killed=true
+[MUTANT] id=e8_top1_18 killed=true
+[MUTANT] id=e8_top3_19 killed=true
+[MUTANT] id=close_1h_min_out_of_window killed=true
+[MUTANT] id=close_13c_min_out_of_window killed=true
+[MUTANT] id=tox_to_purine_negative killed=true
+[MUTANT] id=ocular_adora2a_pct_nonzero killed=true
+[MUTANT] id=mtx_inferior_flag_false killed=true
+[MUTANT] id=cvar_mtx_below_steroid killed=true
+[MUTANT] id=ocular_grk2_ratio_wrong killed=true
+[MUTANT] id=cvar_rot_above_mtx killed=true
+[MUTANTS] total=12 killed=12 overall=PASS
+[mtx-nmr-deconfounder] status=PASS

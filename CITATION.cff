@@ -1,0 +1,109 @@
+cff-version: 1.2.0
+message: "If you use this software, formal Lean 4 proofs, or verified Wave 14 (BO-OPEN-019 / CA-23) computational metrology receipts, please cite it using the metadata below."
+title: "Wave 14 (BO-OPEN-019 / CA-23, v2.3.0): Failed-Phase-3 GSE88887 Kolmogorov-Luders Rescue, Rotational TNFR2/JAK1 Hysteresis, Forward-NMR MTX Deconfounding & 1M+ Flat E8-RANS{4,3} Spine (29/29 CA, 23-ISO, Lean 4 + nanoda, FIPS 205)"
+version: "v2.3.0-wave14-bo019-rotational-kdl"
+date-released: "2026-12-27"
+license: Apache-2.0
+repository-code: "https://github.com/bespokeontology/dsv41-flash-1214-e8-rans"
+url: "https://bespokeontology.com/collections/applied-ontology-open-research"
+authors:
+  - name: "bespoke ontology (the kitchen)"
+    website: "https://bespokeontology.com"
+keywords:
+  - wave14-bo019
+  - ca-23
+  - gse88887
+  - illuminate-kdl-rescue
+  - rotational-tnfr2-jak1
+  - nmrnet-e8-rans4
+  - stage-k-1m-flat-speed-spine
+  - ca-22s
+  - stage-j-kdk-kdl-speed
+  - ca-22
+  - stage-i-m5
+  - ca-21e
+  - e8-rans4
+  - e8-rans3
+  - passive-quantum-memory
+  - 23-iso
+  - iso-iec-4879-2024
+  - iso-5725-2-4-tier-oq
+  - 11-ccr-7200-admt
+  - e8-gosset-lattice
+  - rans-entropy-coding
+  - kolmogorov-pushkin
+  - lean4-verified
+  - nanoda-verified
+  - nist-fips-205-slh-dsa
+  - applied-ontology
+  - zero-pii
+references:
+  - type: article
+    title: "3D Passive Self-Correcting Quantum Memory via Multiscale Refinement"
+    authors:
+      - family-names: "Balasubramanian"
+        given-names: "S."
+      - family-names: "Davydova"
+        given-names: "M."
+      - family-names: "Lin"
+        given-names: "T.-C."
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2605.10943"
+  - type: article
+    title: "Robust Passive Quantum Memory in Three Dimensions, Part I: Welded Codes and Coarse Syndrome Contraction"
+    authors:
+      - family-names: "Hayden"
+        given-names: "Patrick"
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2611.21749"
+  - type: article
+    title: "Untrusted Monitoring and Same-Lineage Self-Recognition Limits in AI Control"
+    authors:
+      - family-names: "Gardner-Challis"
+        given-names: "K."
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2602.20628v2"
+  - type: article
+    title: "Multi-Agent Control-Flow Integrity and Shared-Filesystem Channel Quarantine"
+    authors:
+      - family-names: "Peters-Gill"
+        given-names: "R."
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2610.05640v1"
+  - type: article
+    title: "Allopoietic Institutional Infrastructure and Governance of Frontier Inference Harnesses"
+    authors:
+      - family-names: "Krier"
+        given-names: "S."
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2612.04545"
+  - type: article
+    title: "NMRNet: Unified 3D SE(3) deep representation for forward nuclear magnetic resonance chemical-shift prediction"
+    authors:
+      - family-names: "Xu"
+        given-names: "Fanjie"
+      - family-names: "Tang"
+        given-names: "Fujie"
+      - family-names: "Tian"
+        given-names: "Zhong-Qun"
+      - family-names: "Zhang"
+        given-names: "Linfeng"
+      - family-names: "E"
+        given-names: "Weinan"
+    journal: "Nature Computational Science"
+    volume: 5
+    issue: 4
+    start: 292
+    end: 300
+    year: 2025
+    doi: "10.1038/s43588-025-00783-z"

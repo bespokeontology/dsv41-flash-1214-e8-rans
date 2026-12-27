@@ -1,0 +1,15 @@
+[rotational-jak1-tnfr2] noncommutativity_delta=0.707106781186548 idempotency_residual=0 idempotent_ok=true
+[OPERATOR] P_tnfr2*P_jak1 - P_jak1*P_tnfr2 Frobenius=0.707106781186548 expected=sqrt(1/2)=0.707106781186548
+[ARM A_rotational_52w] E=7.81562073527958e-14 T=0.980550978071054 M=0.390772362807318 H=1.2262104886172e-05
+[ARM A_reversed_52w] E=4.88797491002441e-14 T=0.992337731964616 M=0.471661599292572 H=1.96572666458879e-07
+[ARM B_3WD5_52w] E=0 T=0.138986270069896 M=0.946420304233252 H=0.146341463410455
+[ARM C_simultaneous_52w] E=0 T=0.630506056644097 M=0.0625386356931681 H=0.299999999998959
+[ARM D_mtx_52w] E=0.600344289596671 T=0.207011686159479 M=0.474424470215087 H=0.211745226861949
+[ARM A_extended_78w] E=0 T=0.998544972748747 M=0.554056623088778 H=1.36925785690809e-09
+[HYSTERESIS] A_vs_C=0.565916486346575 A_vs_rev=0.0817434785905998 A_self_tolerant=true A_attractor_stable_78w=true
+[CRITERIA] B_fails=true C_fails=true D_fails=true hysteresis_pass=true
+[NX_F2] s=64 m=12 N=4096 quality_t=1 full_rank_1d=64 full_rank_5d=1365 full_rank_submatrices=1429 gray_transitions=4095
+[NX_CVAR] cvar99_tail_bound=0.826100233211389 mc_sanity=0.825606483676526
+[NOSOLOGY] bechterew_icd10_m45_equivalence_locked=true checks=9/9
+[MUTANTS] total=12 killed=12 overall=PASS
+[rotational-jak1-tnfr2] status=PASS

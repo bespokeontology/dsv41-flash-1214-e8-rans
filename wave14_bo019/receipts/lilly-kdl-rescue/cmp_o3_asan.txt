@@ -1,0 +1,32 @@
+WAVE 14 BO-OPEN-019 stream lilly-kdl-rescue: O3 vs ASan/UBSan byte-identity check
+================================================================================
+Commands (run from <REPO_ROOT>):
+  cmp -s wave14_bo019/receipts/lilly-kdl-rescue/stdout_o3.txt   wave14_bo019/receipts/lilly-kdl-rescue/stdout_asan.txt
+  cmp -s wave14_bo019/receipts/lilly-kdl-rescue/verifier_o3.json wave14_bo019/receipts/lilly-kdl-rescue/verifier_asan.json
+  cmp -s wave14_bo019/receipts/lilly-kdl-rescue/mutants_o3.log  wave14_bo019/receipts/lilly-kdl-rescue/mutants_asan.log
+
+Results:
+  stdout_cmp_rc=0   (byte-identical)
+  json_cmp_rc=0     (byte-identical)
+  mutants_cmp_rc=0  (byte-identical)
+
+SHA-256:
+  b3f240e1d8ea59f3c0a3533ba85aecf3c351bf8a2266afc1d5a98c66dfd38dd7  stdout_o3.txt
+  b3f240e1d8ea59f3c0a3533ba85aecf3c351bf8a2266afc1d5a98c66dfd38dd7  stdout_asan.txt
+  34a26adae9f22112b9e5fe0aa95681c496a7f6ca6ebd51493909aa8d7901c607  verifier_o3.json
+  34a26adae9f22112b9e5fe0aa95681c496a7f6ca6ebd51493909aa8d7901c607  verifier_asan.json
+  4de361259eccdbdfb45380e39e5b1b7db732090baac49dcf2b93a400db3a044a  mutants_o3.log
+  4de361259eccdbdfb45380e39e5b1b7db732090baac49dcf2b93a400db3a044a  mutants_asan.log
+
+Stderr:
+  stderr_o3.txt   bytes=0
+  stderr_asan.txt bytes=0
+
+Runs under ulimit -s 8192:
+  O3   normal : rc=0, wall 47.03 s (timing_o3.txt)
+  ASan normal : rc=0, wall 55.66 s (timing_asan.txt)
+  O3   --mutants : rc=0, [MUTANTS] total=12 killed=12 overall=PASS
+  ASan --mutants : rc=0, [MUTANTS] total=12 killed=12 overall=PASS
+
+Verdict: O3 and ASan/UBSan are byte-identical on stdout and JSON. Wall-clock
+timings are written only to the timing sidecars and never to stdout or JSON.

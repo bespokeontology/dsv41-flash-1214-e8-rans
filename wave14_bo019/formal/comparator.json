@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BespokeOntology.Wave14.BiopharmaMetrology.thm_mixture_variance_inflation",
+    "BespokeOntology.Wave14.BiopharmaMetrology.thm_conditioned_snr_rescue",
+    "BespokeOntology.Wave14.BiopharmaMetrology.thm_rotational_operator_noncommutativity",
+    "BespokeOntology.Wave14.BiopharmaMetrology.thm_treg_sparing_orthogonality"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "max_loc_per_theorem": 220,
+  "require_nanoda_replay": true
+}

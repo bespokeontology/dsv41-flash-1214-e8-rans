@@ -1,0 +1,2 @@
+$ g++ -std=c++17 -O1 -g -Wall -Wextra -Werror -ffp-contract=off -fsanitize=address,undefined -fno-omit-frame-pointer -o wave14_bo019/bin/mtx_non_gaussian_nmr_deconfounder_verifier_asan tools/mtx_non_gaussian_nmr_deconfounder_verifier.cpp
+rc=0
