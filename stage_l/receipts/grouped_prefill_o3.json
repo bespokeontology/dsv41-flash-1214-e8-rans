@@ -1,0 +1,13 @@
+{
+  "verifier": "stage_l_grouped_prefill_2000_verifier",
+  "clean_pass": true,
+  "csr_gemm_max_abs_err": 0.000000e+00,
+  "iso_5725_sr": 0.000000e+00,
+  "path_b_bf16_fp16_exact": true,
+  "dma_double_buffer_non_aliasing": true,
+  "neg_zero_leaks": 0,
+  "mutants_killed": 22,
+  "mutants_total": 22,
+  "clopper_pearson_95_lb": 0.872695,
+  "overall_pass": true
+}

@@ -1,0 +1,6 @@
+phase=operator seconds=0.000000
+phase=ode seconds=0.006260
+phase=nx_cvar seconds=0.021697
+phase=nosology seconds=0.000008
+phase=audit_mutants seconds=0.000024
+phase=total seconds=0.028249

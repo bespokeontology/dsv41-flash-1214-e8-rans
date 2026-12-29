@@ -1,0 +1,10 @@
+[KDL-VERIFIER] stream=lilly-kdl-rescue status=PASS
+[KDL] primary_pooled=14-module-umbrella modules=14 probes_total=92869 mbaff_module=0 mbaff_module_size=30602 e1_fraction=0.238410596026
+[KDL] illuminate1 week16 pooled_umbrella_p=0.494735102203 pooled_umbrella_effect=0.00706407883369 | kdl_top1024_p=0.0283641748753 kdl_top1024_effect=-0.0670192778761 n_kdl=86/44
+[KDL] illuminate2 week16 pooled_umbrella_p=0.862167539027 pooled_umbrella_effect=-0.00344790905481 | kdl_top1024_p=0.0301445694889 kdl_top1024_effect=-0.0889562333937 n_kdl=78/33
+[KDL] mixture_variance_inflation_ratio=2.13341412078 top1024_illuminate1 | top1024_illuminate2=1.70757588187 | mbaff_module_illuminate1=1.59801422306
+[KDL] illuminate2_out_of_sample_replicated=true discovery_rule=true validation_rule=true same_negative_direction=true
+[KDL] mbaff_module_kdl_sensitivity= illuminate1_p=0.0186146915658 illuminate2_p=0.583263344991 locked_cutoff_transfer_p=0.296470672069
+[HLA-DQ] golimumab_5yoy_dq25=0 golimumab_5yoy_dq75=12 ly3361237_dq25=15 ly3361237_dq75=44 adalimumab_3wd5_dq25=3 adalimumab_3wd5_dq75=15
+[TNFR2] golimumab_5yoy_overlap_a3=30.0 adalimumab_3wd5_overlap_a3=2090.0 prior_receipt_match=true pdb_5yoy=true pdb_3wd5=true pdb_3alq=true
+[MUTANTS] total=12 killed=12 overall=PASS

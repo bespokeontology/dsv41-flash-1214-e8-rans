@@ -1,0 +1,12 @@
+{
+  "verifier": "stage_l_tier0_spec5_decode_50_verifier",
+  "clean_pass": true,
+  "dev4_wayland_reserve_ok": true,
+  "tier0_tier1_ulp_drift": 0,
+  "spec_m_greedy_bit_exact": true,
+  "kdl_radon_nikodym_max_err": 0.000000e+00,
+  "mutants_killed": 22,
+  "mutants_total": 22,
+  "clopper_pearson_95_lb": 0.872695,
+  "overall_pass": true
+}

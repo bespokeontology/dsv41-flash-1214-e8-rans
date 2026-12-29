@@ -1,0 +1,10 @@
+# Wave 14 BO-OPEN-019 / CA-23 stream rotational-jak1-tnfr2
+# O3 vs ASan/UBSan byte-identity audit (cmp -s; rc=0 means byte-identical)
+cmp -s rotational_verifier_o3.stdout.txt rotational_verifier_asan.stdout.txt -> rc=0
+cmp -s rotational_verifier_o3.json rotational_verifier_asan.json -> rc=0
+cmp -s rotational_mutants_o3.stdout.txt rotational_mutants_asan.stdout.txt -> rc=0
+cmp -s rotational_mutants_o3.json rotational_mutants_asan.json -> rc=0
+cmp -s mtx_verifier_o3.stdout.txt mtx_verifier_asan.stdout.txt -> rc=0
+cmp -s mtx_verifier_o3.json mtx_verifier_asan.json -> rc=0
+cmp -s mtx_mutants_o3.stdout.txt mtx_mutants_asan.stdout.txt -> rc=0
+cmp -s mtx_mutants_o3.json mtx_mutants_asan.json -> rc=0

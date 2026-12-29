@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BespokeOntology.StageL.thm_csr_grouped_gemm_algebraic_equivalence",
+    "BespokeOntology.StageL.thm_exponent_factored_bf16_to_fp16_lossless",
+    "BespokeOntology.StageL.thm_double_buffered_dma_no_aliasing",
+    "BespokeOntology.StageL.thm_spec_m_greedy_and_kdl_radon_nikodym_exactness"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "max_loc_per_theorem": 220,
+  "require_nanoda_replay": true
+}

@@ -1,0 +1,8 @@
+[COMPARATOR] 6/6 shared definition/prop kernel ASTs identical (Challenge == Solution)
+[COMPARATOR] PASS theorem BespokeOntology.Wave14.BiopharmaMetrology.thm_mixture_variance_inflation : BespokeOntology.Wave14.BiopharmaMetrology.Prop_MixtureVarianceInflation | axioms=[]
+[COMPARATOR] PASS theorem BespokeOntology.Wave14.BiopharmaMetrology.thm_conditioned_snr_rescue : BespokeOntology.Wave14.BiopharmaMetrology.Prop_ConditionedSNRRescue | axioms=[Classical.choice]
+[COMPARATOR] PASS theorem BespokeOntology.Wave14.BiopharmaMetrology.thm_rotational_operator_noncommutativity : BespokeOntology.Wave14.BiopharmaMetrology.Prop_RotationalOperatorNonCommutativity | axioms=[]
+[COMPARATOR] PASS theorem BespokeOntology.Wave14.BiopharmaMetrology.thm_treg_sparing_orthogonality : BespokeOntology.Wave14.BiopharmaMetrology.Prop_TregSparingOrthogonality | axioms=[]
+[COMPARATOR] PASS Solution.lean escape audit (0 forbidden tokens)
+[COMPARATOR] PASS independent Rust nanoda_bin kernel verification (rc=0)
+[COMPARATOR] ALL_GATES_PASSED

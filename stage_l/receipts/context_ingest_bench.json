@@ -1,0 +1,6 @@
+{
+  "hot_radix_tok_s": 8878611933.66,
+  "ddr4_slab_tok_s": 96228257.84,
+  "nvme_cold_tok_s": 7278410.30,
+  "avx2_json_tok_s": 1053643345.57
+}

@@ -1,0 +1,8 @@
+[COMPARATOR] 10/10 shared definition/prop kernel ASTs identical (Challenge == Solution)
+[COMPARATOR] PASS theorem BespokeOntology.StageL.thm_csr_grouped_gemm_algebraic_equivalence : BespokeOntology.StageL.Prop_CsrGroupedGemmAlgebraicEquivalence | axioms=[Quot.sound, Classical.choice, propext] | local_opaques=0
+[COMPARATOR] PASS theorem BespokeOntology.StageL.thm_exponent_factored_bf16_to_fp16_lossless : BespokeOntology.StageL.Prop_ExponentFactoredBf16ToFp16Lossless | axioms=[Quot.sound, Classical.choice, propext] | local_opaques=0
+[COMPARATOR] PASS theorem BespokeOntology.StageL.thm_double_buffered_dma_no_aliasing : BespokeOntology.StageL.Prop_DoubleBufferedDmaNoAliasing | axioms=[Quot.sound, propext] | local_opaques=0
+[COMPARATOR] PASS theorem BespokeOntology.StageL.thm_spec_m_greedy_and_kdl_radon_nikodym_exactness : BespokeOntology.StageL.Prop_SpecMGreedyAndKdlRadonNikodymExactness | axioms=[Quot.sound, Classical.choice, propext] | local_opaques=0
+[COMPARATOR] PASS Solution.lean escape audit (0 forbidden tokens)
+[COMPARATOR] PASS independent Rust nanoda_bin kernel verification (rc=0)
+[COMPARATOR] ALL_GATES_PASSED

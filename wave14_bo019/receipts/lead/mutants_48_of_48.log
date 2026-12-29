@@ -1,0 +1,24 @@
+Wave 14 (BO-OPEN-019 / CA-23) blind-referee mutant summary
+==========================================================
+Scope: four pure-C++17 verifiers, 12 deterministic mutants each, run on both
+the -O3 and the ASan/UBSan builds under ulimit -s 8192. Every mutant mutates
+the REAL audited result object and must be rejected on its expected check.
+
+Stream / verifier                                   O3       ASan
+--------------------------------------------------------------------
+gse88887-ingest   gse88887_series_ingest_verifier   12/12    12/12
+lilly-kdl-rescue  illuminate_gse88887_..._verifier  12/12    12/12
+rotational        rotational_tnfr2_jak1_...         12/12    12/12
+rotational        mtx_non_gaussian_nmr_...         12/12    12/12
+--------------------------------------------------------------------
+Distinct mutants killed (O3): 48/48
+Distinct mutants killed (ASan/UBSan): 48/48
+Clopper-Pearson one-sided 95 pct lower bound for 48/48:
+  CP95 = 0.05^(1/48) = 0.939497 >= 0.939
+
+Evidence logs:
+- wave14_bo019/receipts/gse88887-ingest/mutants_{o3,asan}.log
+- wave14_bo019/receipts/lilly-kdl-rescue/mutants_{o3,asan}.log
+- wave14_bo019/receipts/rotational-jak1-tnfr2/rotational_mutants_{o3,asan}.stdout.txt
+- wave14_bo019/receipts/rotational-jak1-tnfr2/mtx_mutants_{o3,asan}.stdout.txt
+Each log ends with: [MUTANTS] total=12 killed=12 overall=PASS

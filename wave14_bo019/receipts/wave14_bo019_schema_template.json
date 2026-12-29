@@ -1,0 +1,7 @@
+{
+  "schema_only_template": true,
+  "receipt_id": "wave14_bo019_gse88887_rotational_kdl_v2_2_0",
+  "release_tag": "v2.2.0-wave14-failed-phase3-rescue-rotational-kdl",
+  "target_cohorts": ["GSE88884", "GSE88885", "GSE88886", "GSE88887", "GSE160097", "GSE194315", "GSE178833"],
+  "structural_anchors": ["PDB_5YOY", "PDB_3WD5", "PDB_3ALQ"]
+}
