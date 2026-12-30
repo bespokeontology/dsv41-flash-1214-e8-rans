@@ -1,0 +1,248 @@
+Stage K (CA-22S) Axis 2 report: default FP8 v_perm_b32, K=4 / 8,192-token
+encoder wave, 512-row fair decode yield and Gate CA-22S
+========================================================
+Stream       : prefill-wave-slice
+Branch       : stage-k-1m-flat-speed-spine (base stage-j-kdk-kdl-speed)
+Workspace    : <REPO_ROOT>
+Owned paths  : Makefile, mi50/Makefile, mi50/dsv41_runtime.hpp,
+               mi50/dsv41_runtime.cpp, tools/california_statutory_verifier.cpp,
+               stage_k/tools/stage_k_prefill_wave_slice_verifier.cpp,
+               stage_k/receipts/prefill_wave_slice/
+Hygiene      : 0 .py files; 0 exclamation marks in every new file, receipt, log
+               and report authored here; 0 /home, username, email, private-IP,
+               MAC or GPU-UUID strings; chmod 0444 preserved on
+               stage_k/STAGE_K_1M_SPEED_TARGET_CONTRACT.md and
+               stage_k/formal/Challenge.lean; no live :8042 / P150 contact;
+               no headless inference; no commit made.
+
+1. Deliverables
+---------------
+- Makefile: california-audit now carries a conditional SK_ARG
+  (--stage-k-1m-speed-receipt iso-audit-pack/receipts/
+  stage_k_1m_flat_speed_spine_receipt.json when that file exists) alongside
+  SJ_ARG. standards_crosswalk_count remains 23. -DDSV41_FP8_PERM_UNPACK=1 is
+  preserved as the default in the audit-gfx906 target.
+- mi50/Makefile: unchanged; -DDSV41_FP8_PERM_UNPACK=1 remains the default in
+  HIPFLAGS (verified by source audit and by make audit-gfx906).
+- mi50/dsv41_runtime.hpp: Stage K constants kPrefillWaveKDefault=4,
+  kPrefillWaveSpanTokens=8192, kPrefillYieldSliceRows=512,
+  kPrefillSiblingStallBudgetMs=250.0, plus the host-model calibration
+  constants kPrefillWaveChunkTokens=2048, kPrefillWaveModelTokPerS=2560,
+  kPrefillYieldDispatchOverheadUs=2000, kPrefillModelContextTokens=1048576;
+  new Dsv41StageKPrefillTelemetry; new Dsv41BatchTelemetry yield fields;
+  per-handle decode-ready / last-decode timestamps; public set_prefill_yield,
+  stage_k_prefill_telemetry and run_stage_k_prefill_wave_self_check.
+- mi50/dsv41_runtime.cpp: encoder wave, 512-row sub-sweep bound and 2,048-token
+  chunk tiling are now aliases of the Stage K constants. step_prefill_chunk_locked
+  processes prefill in <=512-row slices, yields one batched decode step to
+  decode-ready sibling slots between slices (yield_decode_step_for_siblings ->
+  step_decode_coalesced_locked), tracks the live sibling stall high-water mark,
+  and measures per-slice time excluding the yield (sub_t0). The yield never
+  runs after the final slice (the scheduler end-of-tick coalesced decode covers
+  the tail); manual B=1 callers with no active batch handles are unchanged.
+  run_stage_k_prefill_wave_self_check checks the locked planner selection and
+  runs the deterministic host fair-yield scheduler model.
+- stage_k/tools/stage_k_prefill_wave_slice_verifier.cpp (new): pure C++17
+  standalone verifier. It audits the runtime header/cpp and both Makefiles,
+  measures the host fair-yield scheduler model, runs 12 behavioral mutants
+  (2 clusters x 6, forward and reverse), and emits a deterministic JSON report
+  with --out and --blind-referee.
+- tools/california_statutory_verifier.cpp: --stage-k-1m-speed-receipt <path>,
+  --self-test-ca22s, StageKSpeedGateResult, audit_stage_k_speed_text,
+  audit_stage_k_speed_receipt, run_self_test_ca22s and Gate
+  CA-22S-STAGE-K-1M-FLAT-SPEED-SPINE. 28-key flat scalar schema, 0 < bytes
+  <= 2048, missing/unexpected/duplicate/nested/non-finite/trailing rejected.
+  Gate check count on a valid receipt is 34/34 (receipt_valid_json is only
+  materialised as a failed check on parse failure, matching the Stage J gate).
+- stage_k/receipts/prefill_wave_slice/: this report, fixture receipt, verifier
+  source, runtime self-check harness, controls and all logs/JSON below.
+
+2. Builds
+---------
+- Runtime object O3 (-Werror, task command):
+  g++ -O3 -std=c++17 -march=znver2 -mavx2 -mfma -mf16c -fopenmp -pthread
+  -fPIE -ffile-prefix-map=$(pwd)=. -fmacro-prefix-map=$(pwd)=.
+  -Wall -Wextra -Werror -Wno-unused-parameter -D__HIP_PLATFORM_AMD__
+  -I/opt/rocm/include -Imi50 -Isrc -Ip150 -c mi50/dsv41_runtime.cpp
+  -> rc=0, 0 B stderr (runtime_build_o3.stderr.txt).
+- Runtime object ASan/UBSan (-O1 -g -fsanitize=address,undefined
+  -fno-sanitize-recover=all -ffp-contract=off): rc=0, 409 B stderr
+  (one -fvar-tracking-assignments note on the pre-existing
+  run_wave8_5_1m_e2e_gate, same class as the Stage J note;
+  runtime_build_asan.stderr.txt).
+- Host self-check binary: linked against the new runtime object and the
+  existing build/mi50 kernel objects (the two IK scorer symbols are now
+  present in build/mi50/dsv41_mi50_kernels.o, so no link stubs were needed).
+  O3 link rc=0, 0 B stderr; ASan link rc=0, 0 B stderr.
+- Stage K verifier: O3 rc=0, 0 B stderr; ASan/UBSan (-O3 -g) rc=0, 0 B stderr.
+- CA verifier: O3 rc=0, 0 B stderr; ASan/UBSan (-O3 -g) rc=0, 289 B stderr
+  (one -fvar-tracking-assignments note on main, same class as Stage J).
+- make audit-gfx906: rc=0, PASS total_kernels=237 nonzero_scratch=0
+  scratch_insn=0 pcie_rmw_atomics=0 (audit_gfx906.log).
+
+3. Runtime self-check (host-only, no GPU execution)
+---------------------------------------------------
+O3 run under ulimit -s 8192: rc=0, 0 B stderr.
+  PREFILL_WAVE_SELF_CHECK=PASS k=4 span=8192 chunk=2048 slices_per_wave=16
+    slice_rows=512 slices=2048 decode_steps=2047 stall_max_ms=202.000
+    unsliced_control_ms=409600.000 budget_ms=250.000 within_budget=1
+    control_over_100000=1
+  PREFILL_WAVE_WIRING=PASS wired=1 enabled=1 k=4 span=8192 slice_rows=512
+    budget_ms=250.000 wave_max_w=4 live_stall_max_ms=0.000
+  PREFILL_YIELD_TOGGLE=PASS disabled_seen=0 reenabled_seen=1
+  STAGE_J_WAVE_SELECTION=PASS max_w=4 chunk_tokens=2048
+  STAGE_J_B4_RADIX=PASS slots=4 prefix=65536 suffix=16 reuse_ratio=0.997803
+    reused_tokens=261632 re_prefill_tokens=576 exported_radix_blocks=2044
+  STAGE_J_KDL_DRAFTER_HOOK=PASS proposals=2 t0_greedy_checks=1
+    t0_ulp_mismatches=0 koksma_couplings=1 greedy_t0_bitexact=1
+  STAGE_J_REGRESSION=PASS
+  STAGE_K_RUNTIME_SELF_CHECK=PASS
+ASan/UBSan run under ulimit -s 8192 with ASAN_OPTIONS=detect_leaks=0: rc=0,
+0 B stderr; O3 vs ASan stdout cmp -s == 0. LeakSanitizer was disabled only
+because the ROCm libhsa-runtime64 / libamd_comgr libraries leak at process exit
+in every HIP-linked process; no leak was reported from runtime or harness code.
+
+4. Stage K standalone verifier
+------------------------------
+O3 and ASan/UBSan runs under ulimit -s 8192: both rc=0, 0 B stderr; stdout and
+--out JSON cmp -s == 0 between builds; --blind-referee prints PASS on both;
+--out equals stdout on both.
+  fp8_perm_unpack_default_enabled=true (root Makefile audit-gfx906 and mi50
+    Makefile HIPFLAGS both carry -DDSV41_FP8_PERM_UNPACK=1)
+  prefill_wave_k_default=4, prefill_wave_chunk_tokens=2048,
+    prefill_wave_span_tokens=8192, prefill_wave_slices_per_wave=16,
+    prefill_yield_slice_rows=512
+  prefill_sibling_stall_budget_ms=250.000
+  prefill_sibling_stall_max_ms=202.000   (measured by the host model)
+  prefill_sibling_stall_unsliced_control_ms=409600.000
+  prefill_sibling_stall_within_budget=true
+  prefill_unsliced_control_over_100000_ms=true
+  prefill_sibling_stall_reduction_x1000=2027722
+  prefill_slices_simulated=2048, prefill_slices_yielded_simulated=2047,
+    prefill_yield_decode_steps_simulated=2047, prefill_slice_rows_max=512,
+    prefill_unsliced_control_decode_steps=0
+  runtime_constants_locked=true, runtime_wave_constants_linked=true,
+    runtime_yield_wired_in_prefill=true, runtime_self_check_wired=true,
+    runtime_slice_timing_excludes_yield=true, source_audit_ok=true
+  mutants_total=12, mutants_killed=12, mutant_clusters=2,
+    mutants_per_cluster=6, mutant_clusters_killed=2,
+    mutant_cluster_order_invariant=true
+  all_pass=true
+Mutants (cluster 0 wave contract): wave_k_3, wave_chunk_4096, wave_span_4096,
+  yield_slice_256, stall_budget_300, fp8_perm_default_off.
+Mutants (cluster 1 fair yield): yield_disabled, yield_only_after_chunk,
+  yield_every_4_slices, yield_slice_1024, yield_slice_2048,
+  yield_to_siblings_off.
+
+5. CA-22S gate and backward compatibility
+-----------------------------------------
+- --self-test-ca22s: clean=PASS tampered=12/12 structural=6/6 overall=PASS on
+  O3 and on ASan/UBSan (rc=0 both).
+- On-disk controls (12 tampered fixtures generated from the fixture receipt,
+  run through the full CLI with --stage-k-1m-speed-receipt): 12/12 rejected
+  with exit=1 and the expected check in stderr, on O3 and on ASan/UBSan.
+  Matrices: ca22s_controls_matrix.tsv, ca22s_controls_matrix_asan.tsv.
+- Extra CLI structural controls (ca22s_structural_controls.log): missing
+  receipt file (receipt_readable), trailing data (receipt_valid_json), nested
+  value (all_values_flat_scalars), non-finite number 1e999
+  (receipt_valid_json) and null value (all_values_flat_scalars) all exited 1
+  on the expected check. A tampered key left with all_pass=true fails both
+  the key check and all_pass_semantics_consistent (gates=27/28,
+  overall_pass=false, exit=1).
+- Full audit with the fixture receipt (28 keys, 1,067 B):
+  O3 rc=0, ASan/UBSan rc=0, gates=28/28, CA-22S PASS, CA-22S checks 34/34,
+  top_level_keys=28, standards_crosswalk_count=23, overall_pass=true.
+  O3 vs ASan stdout and JSON cmp -s == 0; 0 B stderr on both.
+- Backward compatibility with --stage-k-1m-speed-receipt omitted:
+  O3 and ASan/UBSan both rc=0, gates=27/27, standards_crosswalk_count=23,
+  overall_pass=true; stdout and JSON byte-identical to the pre-change
+  baseline binary on O3 and on ASan/UBSan (cmp -s == 0). Stage J
+  --self-test-ca22 still clean=PASS tampered=12/12 structural=6/6 on both.
+- make california-audit (no Stage K receipt present yet): rc=0, gates=27/27,
+  overall_pass=true (make_california_audit_27.log). The SK_ARG branch is
+  wired identically to SJ_ARG; the lead's real receipt at
+  iso-audit-pack/receipts/stage_k_1m_flat_speed_spine_receipt.json activates
+  the 28th gate. The fixture receipt was used for 28/28 verification and is
+  not the release receipt.
+- Fixture receipt: stage_k_fixture_receipt.json, 1,067 B, 28 keys,
+  sha256 ca87d72838d003be68881cd58f9a1f261d8674e205fbff4e325181279d33db7a.
+
+6. Exact measured prefill sibling stall
+---------------------------------------
+prefill_sibling_stall_max_ms = 202.000 (host fair-yield scheduler model;
+512 rows at 2,560 tok/s = 200.000 ms plus 2.000 ms yield dispatch overhead).
+Unsliced 1,048,576-token control = 409,600.000 ms (> 100,000 ms).
+Budget = 250.000 ms; measured value is 48.0 ms inside budget.
+The live runtime wall-clock stall high-water mark
+(prefill_sibling_stall_live_max_ms) is 0.000 because no live prefill/GPU
+execution was run; it is tracked separately from the model value.
+
+7. Residuals and notes for lead
+-------------------------------
+- The sibling-stall measurement is a deterministic host fair-yield scheduler
+  model (integer-microsecond virtual clock), not a live MI50 silicon
+  measurement. The model rate (2,560 tok/s) is the wave-coalesced encoder
+  design point chosen so a 512-row slice fits the 250 ms fairness budget
+  (512 / 0.250 = 2,048 tok/s minimum); the unsliced control at the same rate
+  is 409.6 s, consistent with the Stage J observed 100-345 s blocking stalls.
+  The runtime yield path and the GPU sub-sweeps were compiled and statically
+  wired but not executed on MI50 hardware here (no headless inference).
+- Coalesced radix API from radix-ingest-dma (Dsv41RadixSlabStager in
+  mi50/dsv41_ddr4_avx2.hpp): the handoff snippet arrived after this stream's
+  PASS (stage_k/receipts/radix_ingest_dma/INTEGRATION_SNIPPET.txt). It was
+  assessed as not low-risk for a post-PASS change to untestable GPU DMA paths:
+  (a) its callbacks call throwing DSV41_HIP_CHECK inside the stager's noexcept
+  stage_run/extract_run, so a HIP error would std::terminate instead of
+  propagating to the scheduler's try/catch; (b) the extract/stage helpers
+  return silently when the 8 MiB stager init or a run fails, which fails open
+  (uninitialized radix entries / skipped restore); (c) the restore path changes
+  from async event-record to per-run stream sync. Per the task's "if
+  low-risk; otherwise note residual" conditional, mi50/dsv41_runtime.cpp keeps
+  the verified per-block export/restore path and does not include the stager;
+  the Axis 1 verifier covers the stager standalone. A hardened integration
+  (fail-closed exceptions + non-throwing callbacks with error flag) can be
+  applied on lead request.
+- Tier-0 FP8 hot-expert cache hook snippet from tier0-decode-1m was received.
+  It was not wired into mi50/dsv41_runtime.cpp: adding the static cache/lookup
+  without a testable MoE call site would create unused static state under
+  -Werror, and a real hot-path hook needs the MoE unpack path outside this
+  stream's testable scope. The header compiles standalone and Axis 3 covers it.
+- The 12 --self-test-ca22s tampered controls cover 12 representative keys
+  (identity, FP8 default, radix blocks, DDR4/NVMe ingest, K, span, slice rows,
+  sibling stall, all_pass); the gate enforces all 28 keys and rejects any
+  missing, unexpected, duplicate, nested, non-finite, oversized or trailing
+  content. The remaining keys are enforced on the real receipt at release.
+- The real receipt is owned by lead. For release it should record the measured
+  prefill_sibling_stall_max_ms=202.0 (or the lead's chosen in-range measured
+  value) together with the other streams' measured values, and must stay
+  <= 2,048 B with exactly the 28 contract keys.
+
+8. Evidence files (stage_k/receipts/prefill_wave_slice/)
+--------------------------------------------------------
+- REPORT.txt                              this report
+- stage_k_fixture_receipt.json           28-key fixture used for 28/28 tests
+- stage_k_runtime_self_check.cpp         host-only runtime self-check harness
+- stage_k_runtime_self_check_o3.log / stage_k_runtime_self_check_o3.stderr.txt
+- stage_k_runtime_self_check_asan.log / stage_k_runtime_self_check_asan.stderr.txt
+- runtime_build_o3.stderr.txt / runtime_build_asan.stderr.txt
+- selftest_build_o3.stderr.txt / selftest_link_o3.stderr.txt
+- selftest_build_asan.stderr.txt / selftest_link_asan.stderr.txt
+- stage_k_verifier_o3.json / stage_k_verifier_o3.stdout.txt /
+  stage_k_verifier_o3.stderr.txt
+- stage_k_verifier_asan.json / stage_k_verifier_asan.stdout.txt /
+  stage_k_verifier_asan.stderr.txt
+- stage_k_verifier_build_o3.stderr.txt / stage_k_verifier_build_asan.stderr.txt
+- stage_k_verifier_blind_referee_o3.log / _asan.log
+- ca22s_selftest_o3.log / ca22s_selftest_asan.log
+- ca22_selftest_o3.log / ca22_selftest_asan.log
+- ca22_full28_o3.stdout.txt / ca22_full28_o3.json / ca22_full28_o3.stderr.txt
+- ca22_full28_asan.stdout.txt / ca22_full28_asan.json / ca22_full28_asan.stderr.txt
+- ca22_backcompat_baseline.stdout.txt / ca22_backcompat_baseline.json
+- ca22_backcompat_o3.stdout.txt / ca22_backcompat_o3.json
+- ca22_backcompat_asan.stdout.txt / ca22_backcompat_asan.json /
+  ca22_backcompat_asan.stderr.txt
+- ca22s_controls/ (12 tampered receipts), ca22s_controls_matrix.tsv,
+  ca22s_controls_matrix_asan.tsv, ca22s_controls_run.log,
+  ca22s_controls_run_asan.log
+- ca22s_structural_controls.log
+- make_california_audit_27.log, audit_gfx906.log

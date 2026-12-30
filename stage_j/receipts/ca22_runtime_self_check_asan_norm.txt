@@ -1,0 +1,7 @@
+WAVE_SELECTION_SELF_CHECK=PASS max_w=4 chunk_tokens=2048 window=4096..8192
+B4_RADIX_SELF_CHECK=PASS slots=4 prefix=65536 suffix=16 reuse_ratio=0.997803 reused_tokens=261632 re_prefill_tokens=576 exported_radix_blocks=2044 total_prompt_tokens=262208
+B4_SHORT_PREFIX_CONTROL=PASS reuse_ratio=0.964981 re_prefill_tokens=576 (expected below 0.995)
+[DSV41_STAGE_J] KDL-Koksma drafter ENABLED (available=1 gpu_vram_bytes=0)
+KDL_DRAFTER_WIRING=PASS available=1 enabled=1 gpu_vram_bytes=0 koksma_nx_t=1 taint_exec_leaks=0 lookup_us_max=<timing>
+KDL_DRAFTER_HOOK=PASS proposals=2 t0_greedy_checks=1 t0_ulp_mismatches=0 koksma_couplings=1 lookup_calls=2 lookup_us_max=<timing> greedy_t0_bitexact=1
+STAGE_J_RUNTIME_SELF_CHECK=PASS

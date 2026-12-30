@@ -1,0 +1,13 @@
+{
+  "export_file_path": "stage_m/formal/Wave15AllQuantVmkE8.export",
+  "use_stdin": false,
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "unpermitted_axiom_hard_error": true,
+  "enable_partitions": false,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_decl_depth": 0,
+  "pp_options": {},
+  "pp_to_stdout": false,
+  "print_success_message": true
+}

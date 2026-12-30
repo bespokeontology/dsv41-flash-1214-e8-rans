@@ -1,0 +1,8 @@
+{
+  "schema_only_template": true,
+  "receipt_id": "stage_k_1m_flat_speed_spine_ca22s_v2_2_1",
+  "branch": "stage-k-1m-flat-speed-spine",
+  "base_branch": "stage-j-kdk-kdl-speed",
+  "expected_key_count": 28,
+  "max_receipt_bytes": 2048
+}

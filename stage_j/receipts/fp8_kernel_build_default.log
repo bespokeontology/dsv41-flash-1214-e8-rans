@@ -1,0 +1,62 @@
+Stage J FP8 default kernel build and audit log (DSV41_FP8_PERM_UNPACK undefined)
+branch: stage-j-kdk-kdl-speed
+base_tag: v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl
+cwd: repository root (relative source paths, /dev/shm artifacts)
+toolchain: /opt/rocm/bin/hipcc, HIP 5.7.31921-1949b1621, AMD clang 17.0.0
+gcc install dir: /usr/lib/gcc/x86_64-linux-gnu/11
+
+[1] device-only gfx906 assembly (default, macro off)
+cmd: /opt/rocm/bin/hipcc --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 -O3 -std=c++17 --offload-arch=gfx906 -fno-gpu-rdc --cuda-device-only -Isrc -Imi50 -Istage_h -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. -S mi50/dsv41_mi50_kernels.hip -o /dev/shm/fp8_kernels_default.s
+exit code: 0
+asm sha256: d2723007ad522d438bc488505e56072d51ec2f24b394f256d366edb980a90b20
+pre-patch baseline asm sha256: d2723007ad522d438bc488505e56072d51ec2f24b394f256d366edb980a90b20
+result: entire default gfx906 assembly is byte-identical to the pre-patch baseline.
+
+[2] device-only gfx906 object (default, macro off)
+cmd: /opt/rocm/bin/hipcc --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 -O3 -std=c++17 --offload-arch=gfx906 -fno-gpu-rdc --cuda-device-only -Isrc -Imi50 -Istage_h -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. -c mi50/dsv41_mi50_kernels.hip -o /dev/shm/dsv41_mi50_kernels_stage_j_default.o
+exit code: 0
+object path: /dev/shm/dsv41_mi50_kernels_stage_j_default.o
+object sha256: 6fc5f1209c26e6d620ba62d71363c7980a5654bba28d06120924ea079115d6b9
+device ELF extracted to /dev/shm/dsv41_mi50_kernels_stage_j_default.device.o (sha256 9d9710b6ad5964a5f09fa8f1b4d41eb19d95ce6c130ed505613555b0d476c463)
+
+[3] target kernel metadata from default assembly
+k_fp8_gemm_bm128_bn64
+  amdhsa_next_free_vgpr 119
+  amdhsa_next_free_sgpr 44
+  amdhsa_private_segment_fixed_size 0
+  amdhsa_group_segment_fixed_size 13896
+k_fp8_grouped_wo_a_bm128_bn64
+  amdhsa_next_free_vgpr 122
+  amdhsa_next_free_sgpr 34
+  amdhsa_private_segment_fixed_size 0
+  amdhsa_group_segment_fixed_size 13896
+ScratchSize: 0 for both default kernels.
+
+[4] target kernel notes from default device object (llvm-readobj --notes)
+k_fp8_gemm_bm128_bn64
+  vgpr_count 119, vgpr_spill_count 0, sgpr_count 48, sgpr_spill_count 0, private_segment_fixed_size 0
+k_fp8_grouped_wo_a_bm128_bn64
+  vgpr_count 122, vgpr_spill_count 0, sgpr_count 38, sgpr_spill_count 0, private_segment_fixed_size 0
+Default grouped VGPR 122 is the pre-existing baseline count (unroll 2 path).
+Only the perm build is required to meet the <= 120 VGPR gate; default is
+required to remain bit-exact and ScratchSize == 0.
+
+[5] default target kernel instruction mix
+k_fp8_gemm_bm128_bn64 (2796 body lines)
+  v_perm_b32 0, v_and_b32 41, v_lshrrev_b32 35, v_and_or_b32 1,
+  v_dot2_f32_f16 64, v_fma 32, v_fmac 32, ds_read 37, ds_write 18,
+  scratch_load 0, scratch_store 0
+k_fp8_grouped_wo_a_bm128_bn64 (1434 body lines)
+  v_perm_b32 0, v_and_b32 42, v_lshrrev_b32 35, v_and_or_b32 1,
+  v_dot2_f32_f16 64, v_fma 32, v_fmac 32, ds_read 38, ds_write 15,
+  scratch_load 0, scratch_store 0
+
+[6] default body diff versus pre-patch baseline
+k_fp8_gemm_bm128_bn64: IDENTICAL (2796 body lines)
+k_fp8_grouped_wo_a_bm128_bn64: IDENTICAL (1434 body lines)
+Full assembly sha256 equality confirms the default s_lut path is bit-exact.
+
+[7] host+device -Werror build (verifies unused-function fix in default path)
+cmd: /opt/rocm/bin/hipcc --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 -O3 -std=c++17 --offload-arch=gfx906 -fno-gpu-rdc -Werror -Isrc -Imi50 -Istage_h -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. -c mi50/dsv41_mi50_kernels.hip -o /dev/shm/fp8_hostdev_default.o
+exit code: 0
+object sha256: 6ffe9bc6c328483683d0534d4e28984c237b24eb5410c19cfdddffb1b6f2c720

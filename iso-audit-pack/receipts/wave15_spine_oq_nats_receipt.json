@@ -1,0 +1,21 @@
+{
+  "schema_version": "wave15_spine_oq_nats_ca25_v2_5_0",
+  "vocab_logits_evaluated": 129280,
+  "koksma_probes": 128,
+  "spine_e8_rans4_tensors_transcoded": 633,
+  "spine_tensors_kept_cond_bf16": 3,
+  "spine_min_cosine": 0.996578,
+  "spine_min_sqnr_db": 21.626200,
+  "engram_table_mean_sqnr_db": 21.525584,
+  "engram_wkv_e8_rans4_matrices": 6,
+  "nll_raw_bf16_nats": 6.618707,
+  "nll_cond_bf16_nats": 6.383576,
+  "nll_wave15_all_quant_e8_povm_nats": 6.384404,
+  "cvar99_nll_raw_bf16_nats": 7.876110,
+  "cvar99_nll_wave15_nats": 7.616065,
+  "kld_vs_cond_bf16_nats": 0.000829,
+  "kld_threshold_nats": 0.015000,
+  "head_e8_candidate_kld_nats": 0.032681,
+  "head_e8_promoted": false,
+  "all_pass": true
+}

@@ -1,0 +1,12 @@
+{
+  "verifier": "stage_l_context_ingest_verifier",
+  "clean_pass": true,
+  "ddr4_roundtrip_exact": true,
+  "nvme_crc_exact": true,
+  "avx2_json_exact": true,
+  "fail_closed_verified": true,
+  "mutants_killed": 20,
+  "mutants_total": 20,
+  "clopper_pearson_95_lb": 0.860892,
+  "overall_pass": true
+}

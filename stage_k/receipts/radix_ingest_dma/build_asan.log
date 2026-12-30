@@ -1,0 +1,8 @@
+# Stage K Axis 1 verifier ASan/UBSan build log (run from repository root; $(pwd) denotes <REPO_ROOT>)
+compiler: g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+cmd: g++ -std=c++17 -O3 -g -fsanitize=address,undefined -fno-omit-frame-pointer -ffp-contract=off -ffile-prefix-map=$(pwd)=. -fmacro-prefix-map=$(pwd)=. -I. -Imi50 -Isrc stage_k/tools/stage_k_radix_ingest_dma_verifier.cpp -o /dev/shm/stage_k_radix_asan
+exit_code=0
+stdout_bytes=0
+stderr_bytes=0
+warnings=0
+errors=0

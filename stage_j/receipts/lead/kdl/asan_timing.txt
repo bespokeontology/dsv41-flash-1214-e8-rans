@@ -1,0 +1,8 @@
+# kdl drafter host lookup latency sidecar (wall-clock; excluded from stdout)
+lookup_iterations=256
+lookup_max_ns=1092
+lookup_max_us=1.092
+lookup_budget_us=15
+lookup_probes_max=128
+lookup_steps_max=32
+lookup_max_within_budget=true

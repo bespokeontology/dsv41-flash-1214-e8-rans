@@ -1,0 +1,247 @@
+STAGE K (CA-22S) AXIS 3 - TIER-0 FP8 HOT-EXPERT CACHE, M = 4 BURST VERIFY,
+O(1) 1M ACTIVE KV, AND LEAN 4 FORMAL PROOFS
+================================================================================
+Stream: tier0-decode-1m (agent `tier0-decode-1m`)
+Branch: stage-k-1m-flat-speed-spine (base stage-j-kdk-kdl-speed / CA-22)
+Status: PASS
+Repository root: <REPO_ROOT> (relative paths only; no host-root echoes)
+
+1. FILES OWNED AND CREATED
+--------------------------
+Created:
+- mi50/dsv41_tier0_fp8_expert_cache.hpp (612 lines)
+  Header-only, pure C++17, zero HIP/CUDA includes, zero exclamation marks,
+  zero wall-clock/RNG/thread state. Heap-backed 8,388,608 B arena carved into
+  107 fixed-size Tier0CacheEntry records (77,864 B each; 107 * 77,864 =
+  8,331,448 B used inside the 8 MiB allocation). Deterministic CLOCK
+  second-chance ring with LFU victim selection over a logical tick counter.
+  Public API: Tier0Fp8ExpertCache (lookup, contains, reset, stats,
+  state_digest, capacity, heap_bytes_allocated, logical_clock, set_policy),
+  Tier0SourceTile, Tier0TileView, Tier0ExpertKey, Tier0CachePolicy,
+  Tier0CacheStats, reconstruct_weight, decode_source_weight, fresh_unpack,
+  and the E4M3/BF16/v_perm_b32 primitives.
+- stage_k/formal/Solution.lean (103 lines)
+  Re-declares the 5 shared Stage K definitions with bodies identical to the
+  immutable 0444 Challenge.lean and proves all 4 theorems. Zero sorry, zero
+  admit, zero native_decide, zero implemented_by, zero skipKernelTC, zero
+  @[extern], zero unsafe, zero axiom, zero partial, zero exclamation marks.
+- stage_k/tools/stage_k_tier0_decode_1m_verifier.cpp (1,640 lines)
+  Standalone C++17 verifier with independent E8-RANS4 / E4M3 / BF16 /
+  v_perm_b32 reference implementations, 16-mutant Axis 3 harness, header and
+  Lean evidence audit, deterministic JSON, --out, --timing-out,
+  --blind-referee and --debug-mutants.
+- stage_k/receipts/tier0_decode_1m/ (this report, logs, JSON, timings).
+
+Not modified by this stream:
+- stage_k/STAGE_K_1M_SPEED_TARGET_CONTRACT.md (0444 preserved)
+- stage_k/formal/Challenge.lean (0444 preserved)
+- stage_k/formal/Comparator.lean, comparator.json, lakefile.toml
+- mi50/dsv41_runtime.{hpp,cpp}, Makefile, mi50/Makefile,
+  tools/california_statutory_verifier.cpp
+- No git commit was created (lead owns the final commit).
+
+2. COMMANDS AND EXIT CODES
+--------------------------
+See build.log for the exact commands. Summary:
+- O3 verifier build: exit 0, 0 warnings, 0 errors.
+- ASan/UBSan verifier build: exit 0, 0 warnings, 0 errors.
+- Header standalone -Werror build: exit 0.
+- O3 verifier run (ulimit -s 8192): exit 0, stderr 0 bytes.
+- ASan/UBSan verifier run (ulimit -s 8192): exit 0, stderr 0 bytes.
+- Blind referee O3 and ASan: "PASS", exit 0, stderr 0 bytes.
+- Lean lake build: exit 0 (1313 jobs).
+- Lean comparator with nanoda_bin: exit 0, ALL_GATES_PASSED.
+- O3 == ASan byte-identical stdout and JSON: cmp exit 0.
+
+3. KEY MEASURED VALUES (stage_k/receipts/tier0_decode_1m/verifier_o3.json)
+--------------------------------------------------------------------------
+Tier-0 FP8 hot-expert cache:
+  tier0_fp8_hot_cache_ulp_drift                  : 0
+  tier0_fp8_hot_cache_weight_bit_mismatches      : 0 of 393,216 comparisons
+  tier0_fp8_hot_cache_e4m3_byte_mismatches       : 0
+  tier0_fp8_hot_cache_block_scale_bit_mismatches : 0
+  tier0_fp8_hot_cache_col_rms_mismatches         : 0
+  tier0_fp8_hot_cache_outlier_item_mismatches    : 0
+  tier0_fp8_hot_cache_alphabet_values            : 32 (all D8 half-integers, 0 failures)
+  tier0_fp8_hot_cache_vperm_embed_checks         : 196,640 (0 failures)
+  tier0_fp8_hot_cache_hit_rate                   : 0.812500
+  tier0_fp8_hot_cache_coding_hit_rate            : 0.796875 (1,632 / 2,048 lookups)
+  tier0_fp8_hot_cache_biopharma_hit_rate         : 0.828125 (1,696 / 2,048 lookups)
+  tier0_fp8_hot_cache_deterministic              : true
+  tier0_fp8_hot_cache_budget_bytes               : 8,388,608
+  tier0_fp8_hot_cache_heap_bytes                 : 8,388,608 (single heap arena)
+  tier0_fp8_hot_cache_capacity_entries           : 107
+  tier0_fp8_hot_cache_entry_bytes                : 77,864
+  tier0_fp8_hot_cache_tile                      : 256 x 256 E4M3 weights
+  tier0_fp8_hot_cache_zipf_coding_exponent       : 1.30
+  tier0_fp8_hot_cache_zipf_biopharma_exponent    : 1.40
+  tier0_fp8_hot_cache_zipf_experts               : 128 (4 tiles/expert; 512 draws/trace)
+
+  Parity method: three independent E8-RANS4 source tiles are unpacked on a miss
+  and re-read on a hit. The verifier's own D8-coset decode, E4M3 encoder, block
+  scale, BF16 norm and outlier reference are compared against the cache views
+  (E4M3 words, FP32 scales, col_rms, outlier CSR) and against reconstructed
+  weights from both views. Reconstructed weight bit patterns match the fresh
+  E8-RANS4 decode exactly, so the maximum ULP distance is 0. The E4M3 encoding
+  of the D8 half-integer alphabet is lossless for all 32 values, and every
+  cached E4M3 byte fed through the v_perm_b32 3-op embedding reproduces its
+  value bit-exactly after the 256.0f epilogue.
+
+M = 4 speculative burst verify:
+  spec_burst_verify_m                            : 4
+  spec_burst_count                               : 64 (48 in-distribution + 16 OOD)
+  spec_burst_drafts_total                        : 256
+  spec_burst_drafts_accepted                     : 192
+  spec_burst_acceptance_rate                     : 0.750000
+  spec_burst_tokens_emitted                      : 256
+  spec_burst_tokens_per_pass                     : 4.000000
+  spec_burst_amortization_factor                 : 4.000000
+  spec_burst_amortization_ok                     : true
+  spec_greedy_t0_bitexact                        : true
+  spec_burst_t0_bitexact                         : true
+  spec_burst_t0_checks                           : 423
+  spec_burst_t0_ulp_mismatches                   : 0
+  spec_burst_t0_mismatch_case_ok                 : true
+  spec_burst_t0_tie_case_ok                      : true
+  spec_burst_t0_negzero_case_ok                  : true
+  spec_burst_t0_no_qmc_consumption               : true
+  spec_koksma_nx_t                               : 1
+  spec_koksma_nx_m                               : 10
+  spec_koksma_nx_points                          : 1024
+  spec_koksma_t1_intervals                       : 5120 of 5120
+  spec_koksma_star_discrepancy_q16               : 221
+  spec_koksma_coupling_bound_q16                 : 442
+  spec_koksma_coupling_cond_err_q16              : 64
+  spec_koksma_coupling_uncond_err_q16            : 26
+  spec_koksma_coupling_accept_err_q16            : 52
+  spec_koksma_radon_nikodym_identity_err_q16     : 0
+  spec_koksma_exact                              : true
+
+  The drafter is fed a 4,608-token repeated-document corpus (24 documents x 32
+  tokens x 6 repeats over a 40-token alphabet). For each burst, four draft tokens
+  are chained through KdlKolmogorovDrafter::propose against a 6-token rolling
+  context, then verified one by one against target greedy logits with
+  verify_greedy and audit_greedy_bitexact. Emitted tokens equal the target greedy
+  stream bit-exactly (accepted prefix plus target bonus token). 48 in-distribution
+  bursts accept 4/4 drafts; 16 out-of-distribution bursts accept 0/4, giving a
+  measured 0.75 acceptance and 4.0 emitted tokens per target pass. With
+  cBurst = cStep, that is a 4.0x amortization factor, matching Theorem 2 with
+  alpha = 3. T > 0 uses the CA-20 Niederreiter-Xing (t = 1, m = 10, s = 2) net
+  over all four burst positions and four draft tokens: acceptance probability
+  min(1, p/q), residual mass, conditional/unconditional marginal laws and the
+  Radon-Nikodym identity all hold exactly (0 residual error; all coupling errors
+  below the 2*D_N^* = 442 Q16 bound; 0.00337 exact star discrepancy).
+
+O(1) active KV at 1,048,576 tokens:
+  decode_1m_active_kv_bounded_o1                 : true
+  decode_1m_swa_tokens                           : 128
+  decode_1m_landmark_tokens                      : 64
+  decode_1m_active_kv_tokens                     : 192
+  decode_64k_active_kv_tokens                    : 192
+  decode_1m_dense_kv_tokens                      : 1,048,576
+  decode_64k_dense_kv_tokens                     : 65,536
+  decode_64k_retention                           : 0.076623
+  decode_1m_retention                            : 0.075872
+  decode_1m_vs_64k_retention_ratio               : 0.990196
+  decode_1m_steps / decode_64k_steps             : 8 / 8
+
+  Per-step scan: at each of 8 decode steps the verifier scans the full context
+  position by position with a deterministic two-component attention kernel
+  (fast local component 0.75 * 0.90^d plus slow long-range component
+  0.25 * 0.9995^d) and accumulates the mass captured by the active working set
+  (last 128 SWA tokens plus 64 evenly spaced KVBLK v3 landmarks). Active tokens
+  are 192 at both 65,536 and 1,048,576 tokens (bounded and independent of
+  sequence length, 5,461x smaller than dense 1M KV). The measured 1M/64K
+  retention ratio is 0.990196 >= 0.85. No output is hardcoded.
+
+4. LEAN 4 FORMAL VERIFICATION
+-----------------------------
+stage_k/formal/Solution.lean proves all four Stage K theorems:
+  - tier0_fp8_cache_bitexact_equivalence      (axioms: none)
+  - burst_m4_speculative_speedup_monotone     (axioms: Classical.choice)
+  - coalesced_sdma_fence_amortization         (axioms: none)
+  - bounded_kvblk_1m_attention_flatness       (axioms: none)
+All axioms are within the permitted set {propext, Quot.sound, Classical.choice}.
+Comparator result: 5/5 shared definitions identical, 4/4 theorem statements and
+proofs accepted, 0 forbidden escape tokens, independent Rust nanoda_bin replay
+rc=0, [COMPARATOR] ALL_GATES_PASSED. See lean_comparator.log and lean_build.log.
+
+5. MUTATION HARNESS (Axis 3: 16/16 across 3 clusters)
+-----------------------------------------------------
+Cluster 0 - Tier-0 FP8 cache (6/6 killed):
+  cache_coset_bias_ignored, cache_e4m3_mantissa_lsb_dropped,
+  cache_block_scale_ignored, cache_outlier_delta_mirrored,
+  cache_lfu_inverted_evict_hottest, cache_bypass_always_miss.
+Cluster 1 - M = 4 burst verify (5/5 killed):
+  burst_t0_use_draft_argmax, burst_t0_logit_1ulp_mutation,
+  burst_t0_tie_break_high, burst_koksma_generator_lcg,
+  burst_koksma_accept_always.
+Cluster 2 - O(1) active KV (5/5 killed):
+  kv_dense_unbounded, kv_swa_dropped, kv_landmarks_dropped,
+  kv_swa_2048_overbudget, kv_retention_1m_halved.
+Mutants are run forward and in reverse order; kill results are order-invariant.
+Axis 3 total 16/16 across 3/3 clusters; combined with Axis 1 (12) and Axis 2 (12)
+this completes the 12 + 12 + 16 = 40/40 Stage K mutant set across 8 clusters.
+Axis 3 Clopper-Pearson 95 percent one-sided LCB: pooled 16/16 = 0.829250,
+cluster-level 3/3 = 0.368403.
+
+6. DETERMINISM AND SANITIZER PARITY
+-----------------------------------
+O3 and O3 + ASan/UBSan builds produce byte-identical stdout and JSON
+(SHA-256 22bf17954995bb2c29a32a7bf1363fabc7422d0c928c8a93b008786a8769c775),
+0 bytes stderr, and identical "PASS" blind-referee output. Wall-clock timings are
+confined to timing_o3.txt and timing_asan.txt (O3 total 4.75 s, ASan total 6.53 s).
+The header contains no wall-clock, RNG, thread or I/O state; the cache eviction
+order and the two measured traces are identical on repeat runs.
+
+7. HEADER AND LEAN EVIDENCE BOOLEANS (from verifier JSON)
+---------------------------------------------------------
+  tier0_header_found                    : true
+  tier0_header_zero_bang                : true
+  tier0_header_forbidden_tokens         : 0
+  lean_solution_found                   : true
+  lean_solution_zero_bang               : true
+  lean_solution_forbidden_tokens        : 0
+  lean_solution_sorry_count             : 0
+  lean_comparator_log_found             : true
+  lean_comparator_all_gates_passed      : true
+  lean_comparator_theorems_passed       : 4
+  lean_comparator_nanoda_rc0            : true
+  lean_comparator_log_zero_bang         : true
+
+8. RUNTIME HOOK HANDOFF
+-----------------------
+runtime.cpp is owned by prefill-wave-slice. An exact 15-line include/call snippet
+is stored in runtime_hook_snippet.txt and was sent to prefill-wave-slice. No
+runtime file was edited by this stream.
+
+9. EVIDENCE PATHS (all relative to repository root)
+---------------------------------------------------
+  mi50/dsv41_tier0_fp8_expert_cache.hpp
+  stage_k/formal/Solution.lean
+  stage_k/tools/stage_k_tier0_decode_1m_verifier.cpp
+  stage_k/receipts/tier0_decode_1m/REPORT.txt
+  stage_k/receipts/tier0_decode_1m/build.log
+  stage_k/receipts/tier0_decode_1m/runtime_hook_snippet.txt
+  stage_k/receipts/tier0_decode_1m/verifier_o3.json
+  stage_k/receipts/tier0_decode_1m/verifier_asan.json
+  stage_k/receipts/tier0_decode_1m/verifier_o3.stdout
+  stage_k/receipts/tier0_decode_1m/verifier_asan.stdout
+  stage_k/receipts/tier0_decode_1m/verifier_o3.stderr (0 bytes)
+  stage_k/receipts/tier0_decode_1m/verifier_asan.stderr (0 bytes)
+  stage_k/receipts/tier0_decode_1m/timing_o3.txt
+  stage_k/receipts/tier0_decode_1m/timing_asan.txt
+  stage_k/receipts/tier0_decode_1m/blind_referee_o3.stdout
+  stage_k/receipts/tier0_decode_1m/blind_referee_asan.stdout
+  stage_k/receipts/tier0_decode_1m/lean_comparator.log
+  stage_k/receipts/tier0_decode_1m/lean_build.log
+  stage_k/receipts/tier0_decode_1m/digests.txt
+
+10. HYGIENE
+-----------
+Zero .py files created. Zero exclamation marks in every authored source, report
+and log. No host-root paths, user names, e-mail addresses, private IPs, MAC
+addresses or GPU UUIDs in any repository file or log. No binary written into the
+repository (all C++ binaries under /dev/shm). 0444 preserved on
+stage_k/STAGE_K_1M_SPEED_TARGET_CONTRACT.md and stage_k/formal/Challenge.lean.
+No live daemon or inference endpoint was signalled or restarted.

@@ -1,0 +1,125 @@
+WAVE 14 BO-OPEN-019 / STREAM gse88887-ingest
+GSE88884..GSE88887 staged GEO ingest, CEL mapping and SHA-512 conservation audit
+Status: PASS
+Verifier: tools/gse88887_series_ingest_verifier.cpp (pure C++17 + zlib; 0 .py; 0 0x21 bytes)
+Builds: wave14_bo019/bin/gse88887_series_ingest_verifier (O3)
+        wave14_bo019/bin/gse88887_series_ingest_verifier_asan (ASan/UBSan, -O1 -g)
+
+1. RAW INPUT SHA-512 CONSERVATION: 7/7 MATCH PINNED MANIFEST
+Pinned manifest: wave14_bo019/receipts/gse88887_raw_inputs.sha512
+All 7 staged inputs under /data/geo_gse88887 were opened O_RDONLY and hashed in
+1 MiB streaming chunks with the in-tree SHA-512 implementation. Verified=7,
+mismatches=0, gse_sha512_conservation_pass=true.
+e018dc8e636cf9974e3c4024cc76faba8487926ebbbd4c97cb93c9a95f89af7914ec63963b87bcc85a7142c9a5c452d026fe523911ed898636606946f6c25bf2  GSE88884_ILLUMINATE1and2_SLEbaselineVsHealthy_preprocessed.txt.gz
+413431cef5728067f40299ef52638b09dcf0c4bd7ca94947f8123047f2ce4dc86ad7e445a8d792c1c1806a53f79b90f31f08386f6da49220021597cacb59caef  GSE88884_series_matrix.txt.gz
+c34318ef939bde907a505874b041d98c04d244cca8cac319aaae733986b5dfbf8542c249c8c14ec4f9cf88ab320dfa7a6c148a7bfb6c3ec90950a660cd6280b8  GSE88885_ILLUMINATE1_pd_preprocessed.txt.gz
+1de5bcfbbc2440ee385c89b220ef4f5561e88b8eeb7e4992ed80394a4a5416d82e461ae64d7dd3119fdcebc2a288130b62f33876ae52bc9e90efb348c0064ec5  GSE88885_series_matrix.txt.gz
+648369c6c678c930109beb2cddafaa4e463c8b9b76270af069a4784927bce64a18f869e8d22a3d0d67a3131687d7bb54b0b0542cbc1903738181fb644fdaa602  GSE88886_ILLUMINATE2_pd_preprocessed.txt.gz
+e9cab6362cd0e72ac37fa0e5819c773cb30c368356a9f4e106879a106b359b0a84bf5ed8f7646c8f3b5908bc1e9c7f2c36004a26d17c131d095bea29616ff998  GSE88886_series_matrix.txt.gz
+15ba148e6e85eb7b72112c11bbd93809b360ec0a451b94e4cc14ca92312f3c77f28f4e4323c02e2dff63b856153189720c6a703c07328fd230382dddfe4ec24e  GSE88887_series_matrix.txt.gz
+
+2. SERIES MATRIX METADATA (parsed per column; GSE88887 characteristics rows are
+   column-shifted between the GSE88884 block and the GSE88885/86 block)
+GSE88884: 1,820 unique GSMs; 1,760 SLE baseline + 60 healthy controls;
+          time: baseline=1,820; batch: ILLUMINATE-1=896, ILLUMINATE-2=894,
+          Additional HCs=30; unique subjects=1,820.
+          Group strings matched robustly: SLE and Normal (60).
+GSE88885: 908 unique GSMs; time: baseline=302, week16=302, week52=304;
+          unique subjects=309, baseline subjects=302;
+          treatment: Placebo=288, LY 120 mg Q2W=314, LY 120 mg Q4W=306;
+          batch: ILLUMINATE-1=908; all 908 group SLE.
+GSE88886: 418 unique GSMs; time: baseline=139, week16=135, week52=144;
+          unique subjects=147, baseline subjects=139;
+          treatment: Placebo=127, LY 120 mg Q2W=139, LY 120 mg Q4W=152;
+          batch: ILLUMINATE-2=418; all 418 group SLE.
+GSE88887: 3,146 unique GSMs. Set equality with union of sub-series:
+          union=3,146 (1,820 + 908 + 418), missing=0, extra=0, duplicates=0.
+          time: baseline=2,261, week16=437, week52=448;
+          unique subjects=1,835;
+          group: SLE=1,760 + Systemic lupus erythematosus (SLE)=1,326
+          (SLE samples=3,086), Normal=60;
+          batch: ILLUMINATE-1=1,804, ILLUMINATE-2=1,312, Additional HCs=30;
+          treatment: Placebo=415, LY 120 mg Q2W=453, LY 120 mg Q4W=458.
+gse88887_patients_verified=1760 (GSE88884 baseline SLE cohort).
+
+3. PREPROCESSED MATRIX HEADERS AND CEL-TO-GSM MAPPING
+CEL columns were mapped through Sample_supplementary_file basenames
+(GSM<digits>_<CEL>.gz -> <CEL>) and compared one-to-one with the matrix header.
+GSE88884: header columns=1,821 (probeset + 1,820 CEL); mapped=1,820;
+          unmapped=0, duplicate CEL=0, missing series CEL=0, GSM set mismatch=0.
+GSE88885: header columns=909 (probeset + 908 CEL); mapped=908;
+          unmapped=0, duplicate CEL=0, missing series CEL=0, GSM set mismatch=0.
+GSE88886: header columns=419 (probeset + 418 CEL); mapped=418;
+          unmapped=0, duplicate CEL=0, missing series CEL=0, GSM set mismatch=0.
+
+4. FULL ROW / PROBE CONSERVATION (one streaming decompression pass per matrix)
+Each data row was checked for exactly header-column field count. Probe IDs are
+the unquoted first column, each terminated by LF. Payload is the raw data-row
+byte stream with all CR bytes removed and each row terminated by LF.
+GSE88884: data rows=92,343; malformed rows=0; empty probe rows=0;
+          probe_ids_sha512=1067c330fed53df2df59780bb8affef5f51c544d849abeb4c11ba9403252667dff7cbaed704ceeaa30de9487d5cd961567465e023d12dc7d92b329a165dd1bfd
+          payload_sha512=c07aea5c218de41e98939a7402e01e5cb1a693dcfeb790275087c9202a604e503415bb933e4302b4a96c968ad7afc8833b5fa7077877d6046bf22c073bd601d2
+GSE88885: data rows=92,869; malformed rows=0; empty probe rows=0;
+          probe_ids_sha512=19260fb2788ff621769150255fc26461264364cc8a914a3cc5396bd2fc5e71bb5cca8cbfca284039bc643bc8310f0cd8b15ba1d35d1c0deae3e8107fc7b51087
+          payload_sha512=aa01d6b55d639ca51672ca55c7c80fe5e74a7ed53569fd12daf6c265f6d4dc120555eae98593245ded716cefb04a5cbad09f408c16bdab7d9f2e1ac00ad25af8
+GSE88886: data rows=92,869; malformed rows=0; empty probe rows=0;
+          probe_ids_sha512=19260fb2788ff621769150255fc26461264364cc8a914a3cc5396bd2fc5e71bb5cca8cbfca284039bc643bc8310f0cd8b15ba1d35d1c0deae3e8107fc7b51087
+          payload_sha512=7e5dce21f15eca56dfecfff9ae9cfbfb1a26145fcdda78c5180eb952ec0fc067f6d483c19a878a5b9eb7f9675e114dcf0e1be138ac6d37528e60d3c92d2c9337
+Total data rows across the three matrices: 278,081.
+The probe/payload digests are pinned in the verifier and re-derived on every run;
+any change to the probe or payload streams fails closed.
+
+5. MUTANT SELF-TEST: 12/12 KILLED (O3 and ASan)
+The 12 deterministic mutants mutate a deep copy of the real audited summary and
+are re-run through the same audit_summary function:
+patients 1760->1759; healthy 60->61; GSE88884 GSMs 1820->1819;
+GSE88887 GSMs 3146->3145; column count 1821->1820; duplicate GSM;
+one raw-file digest flipped; GSE88885 time count mutation;
+GSE88885 treatment count mutation; GSE88885 subject count mutation;
+missing sub-series GSM in the union; GSE88884 probe digest mutation.
+Each was rejected on its expected check. [MUTANTS] total=12 killed=12 overall=PASS.
+
+6. COMMANDS (run from repo root; ulimit -s 8192 for every build and run)
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -o wave14_bo019/bin/gse88887_series_ingest_verifier tools/gse88887_series_ingest_verifier.cpp -lz
+g++ -std=c++17 -O1 -g -Wall -Wextra -Werror -ffp-contract=off -fsanitize=address,undefined -fno-omit-frame-pointer -o wave14_bo019/bin/gse88887_series_ingest_verifier_asan tools/gse88887_series_ingest_verifier.cpp -lz
+./wave14_bo019/bin/gse88887_series_ingest_verifier --json wave14_bo019/receipts/gse88887-ingest/verifier_o3.json --timing-out wave14_bo019/receipts/gse88887-ingest/timing_o3.txt
+./wave14_bo019/bin/gse88887_series_ingest_verifier_asan --json wave14_bo019/receipts/gse88887-ingest/verifier_asan.json --timing-out wave14_bo019/receipts/gse88887-ingest/timing_asan.txt
+./wave14_bo019/bin/gse88887_series_ingest_verifier --mutants
+./wave14_bo019/bin/gse88887_series_ingest_verifier_asan --mutants
+cmp -s verifier_o3.json verifier_asan.json; cmp -s stdout_o3.txt stdout_asan.txt
+
+7. ACCEPTANCE EVIDENCE
+O3 audit: rc=0; 65/65 checks passed; failures=0; errors=0; stderr=0 bytes.
+ASan/UBSan audit: rc=0; 65/65 checks passed; failures=0; errors=0; stderr=0 bytes.
+Mutants O3: rc=0, 12/12 killed; mutants ASan: rc=0, 12/12 killed.
+O3 vs ASan: stdout cmp -s rc=0; JSON cmp -s rc=0 (both 7,129 bytes; stdout 2,121 bytes each).
+Wall-clock timings are present only in timing_o3.txt and timing_asan.txt; no timing
+value appears in stdout or JSON.
+
+8. RESIDUAL SCOPE AND HONEST NOTES
+- gse88887_patients_verified=1,760 is the GSE88884 baseline SLE cohort. The
+  GSE88887 SuperSeries also carries 1,326 on-treatment PD samples (GSE88885/86),
+  i.e. 3,086 SLE samples from 1,775 unique SLE subjects; 1,835 unique subjects
+  including the 60 healthy controls. No separate GSE88887 baseline-only cohort is
+  claimed here.
+- There is no GSE88887 preprocessed matrix in the staged inputs. Matrix header,
+  CEL-column and row/probe conservation audits therefore cover GSE88884,
+  GSE88885 and GSE88886. GSE88887 is audited at series-metadata and GSM-set level.
+- GSE88887 references 441 CEL names twice (882 entries, all baseline): the 302
+  GSE88885 baseline GSMs and 139 GSE88886 baseline GSMs re-reference baseline CELs
+  that also appear under GSE88884 GSMs. Hence 2,705 unique CELs among 3,146
+  supplementary files. This is a real property of the staged SuperSeries and is
+  asserted explicitly (cel_unique=2705, duplicate names=441, duplicate entries=882,
+  non-baseline duplicates=0). The three sub-series matrices each have zero
+  duplicate CEL columns.
+- Raw SHA-512 comparison trusts the staged pinned manifest
+  wave14_bo019/receipts/gse88887_raw_inputs.sha512. The probe-id and payload
+  digests are additionally pinned in the verifier binary. No external crypto
+  library is used.
+- Scope is limited to the 7 staged GSE88884..GSE88887 inputs. Other Wave 14
+  cohorts (GSE160097, GSE194315, GSE178833) and the 225,113-cell atlas are not
+  part of this stream.
+- Data files were opened O_RDONLY only. 0444 permissions on the contract,
+  formal/Challenge.lean and all /data/geo_gse88887/*.gz files were preserved.
+  No .py file was authored. No file authored by this stream contains 0x21.
+  No git commit was run.
