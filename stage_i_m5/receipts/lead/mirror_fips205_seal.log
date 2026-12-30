@@ -1,0 +1,8 @@
+=== BESPOKE ONTOLOGY STAGE G: NIST FIPS 205 SLH-DSA-SHA2-256s MANIFEST SEALER ===
+[F1] Parameter Set & Detached Sig Size : SLH-DSA-SHA2-256s (29792 B == 29,792 B)
+[F2] Pinned Public Key Root (PK.root)  : e578691d36a3912c928644b93117a6f9644240e579ad826e82004c51685fc285
+[F3] Detached .slhdsa SHA-256 Digest   : b292051c03713cf360110e71ea4c778d9a57b20a0d37171c7bedc8295851c259
+[F4] Volatile SecretKey RAM Zeroization: PASS (0x00..00)
+[F5] O(N) 8 MiB-Stack Manifest Audit   : VERIFIED=521/521, UNSIGNED_COUNT=0
+[F6] Cryptographic & Tamper Canaries   : Valid=PASS, SigTamperReject=PASS, MsgTamperReject=PASS
+[F7] Stage G FIPS 205 Gate CC-3 Status : PASS

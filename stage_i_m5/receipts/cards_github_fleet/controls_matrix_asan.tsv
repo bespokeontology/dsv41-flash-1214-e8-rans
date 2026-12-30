@@ -1,0 +1,13 @@
+control	flag	exit	gate_status	gate_id_fail	expected_check	observed_expected_check	stderr_bytes	json_overall_pass	result
+01_wrong_receipt_id	--stage-i-m5-receipt	1	FAIL	yes	receipt_id_eq_stage_i_m5_wave13_1to1_github_fleet_v2_1_0	yes	254	false	PASS
+02_wrong_release_tag	--stage-i-m5-receipt	1	FAIL	yes	release_tag_eq_v2_1_0_stage_i_passive_3d_kvblk_v3_e8_kdl	yes	246	false	PASS
+03_wrong_deepseek_count	--stage-i-m5-receipt	1	FAIL	yes	deepseek_1to1_github_repos_eq_6	yes	214	false	PASS
+04_wrong_clinical_count	--stage-i-m5-receipt	1	FAIL	yes	clinical_e8_rans_github_repos_eq_6	yes	220	false	PASS
+05_wrong_anchor_count	--stage-i-m5-receipt	1	FAIL	yes	anchor_github_repos_synced_eq_2	yes	212	false	PASS
+06_wrong_total_active	--stage-i-m5-receipt	1	FAIL	yes	total_active_github_repos_eq_14	yes	212	false	PASS
+07_wrong_legacy_repoints	--stage-i-m5-receipt	1	FAIL	yes	legacy_wave11_slugs_repointed_eq_5	yes	221	false	PASS
+08_wrong_topics	--stage-i-m5-receipt	1	FAIL	yes	topics_per_github_repo_eq_20	yes	200	false	PASS
+09_wrong_readme_gate	--stage-i-m5-receipt	1	FAIL	yes	readme_min_bytes_gate_eq_48000	yes	209	false	PASS
+10_wrong_smem_bytes	--stage-i-m5-receipt	1	FAIL	yes	cuda_warp32x2_smem_bytes_eq_4608	yes	212	false	PASS
+11_wrong_mutants_killed	--stage-i-m5-receipt	1	FAIL	yes	mutants_killed_eq_48	yes	318	false	PASS
+12_all_pass_false	--stage-i-m5-receipt	1	FAIL	yes	all_pass_eq_true	yes	179	false	PASS

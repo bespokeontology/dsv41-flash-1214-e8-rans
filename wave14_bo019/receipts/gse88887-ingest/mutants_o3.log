@@ -1,0 +1,16 @@
+[gse88887-ingest] mode=mutants
+[gse88887-ingest] real_audit_checks_passed=65/65
+[MUTANT] id=patients_1760_to_1759 expected=gse88884_patient_count killed=true
+[MUTANT] id=healthy_60_to_61 expected=gse88884_healthy_count killed=true
+[MUTANT] id=gse88884_gsms_1820_to_1819 expected=gse88884_gsm_count killed=true
+[MUTANT] id=gse88887_gsms_3146_to_3145 expected=gse88887_gsm_count killed=true
+[MUTANT] id=column_count_1821_to_1820 expected=gse88884_matrix_columns killed=true
+[MUTANT] id=duplicate_gsm expected=gse88884_gsm_unique killed=true
+[MUTANT] id=file_digest_flipped expected=raw_inputs_sha512 killed=true
+[MUTANT] id=time_count_mutation expected=gse88885_time_counts killed=true
+[MUTANT] id=treatment_count_mutation expected=gse88885_treatment_counts killed=true
+[MUTANT] id=subject_count_mutation expected=gse88885_subject_count killed=true
+[MUTANT] id=missing_subseries_gsm expected=gse88887_union_conservation killed=true
+[MUTANT] id=probe_digest_mutation expected=gse88884_probe_digest killed=true
+[MUTANTS] total=12 killed=12 overall=PASS
+[gse88887-ingest] status=PASS

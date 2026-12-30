@@ -1,0 +1,34 @@
+receipt_bytes_within_contract_bound	true	receipt_bytes=1069 (expected 0 < bytes <= 2048)
+top_level_key_count_eq_28	true	top_level_keys=28 (expected 28)
+required_keys_present	true	all 28 required keys present
+no_unexpected_keys	true	0 unexpected keys
+all_values_flat_scalars	true	all values flat scalars
+receipt_id_eq_stage_i_m2b_ca21s_d8_coset_ca21a1_b4_arena_v2_1_0	true	receipt_id="stage_i_m2b_ca21s_d8_coset_ca21a1_b4_arena_v2_1_0"
+release_tag_eq_v2_1_0_stage_i_m2b_ca21s_d8_coset_ca21a1_b4	true	release_tag="v2.1.0-stage-i-m2b-ca21s-d8-coset-ca21a1-b4"
+ca21s_d8_word_bits_eq_32	true	ca21s_d8_word_bits=32
+ca21s_flat_plane_bpw_eq_4_000000	true	ca21s_flat_plane_bpw=4 (expected 4.000000 within 1e-6)
+ca21s_w1_w3_steps_per_lane_eq_20	true	ca21s_w1_w3_steps_per_lane=20
+ca21s_w2_steps_per_lane_eq_24	true	ca21s_w2_steps_per_lane=24
+ca21s_vs_rans4_max_ulp_diff_eq_0	true	ca21s_vs_rans4_max_ulp_diff=0
+ca21s_neg_zero_leaks_eq_0	true	ca21s_neg_zero_leaks=0
+ca21s_mhc_pre_moe_fused_pass_eq_true	true	ca21s_mhc_pre_moe_fused_pass=true
+fda_bla125433_sections_total_eq_8	true	fda_bla125433_sections_total=8
+fda_bla125433_sections_positive_eq_8	true	fda_bla125433_sections_positive=8
+fda_bla125433_sec_1_1_1_4_margin_ge_0_000480	true	fda_bla125433_sec_1_1_1_4_margin=0.00048 (expected finite >= 0.000480)
+fda_bla125433_d8_vs_rans4_max_ulp_eq_0	true	fda_bla125433_d8_vs_rans4_max_ulp=0
+venkov_e8_7design_shell1_vectors_eq_240	true	venkov_e8_7design_shell1_vectors=240
+ca21a1_b_max_slots_eq_8	true	ca21a1_b_max_slots=8
+ca21a1_global_arena_tokens_eq_1048576	true	ca21a1_global_arena_tokens=1048576
+ca21a1_csa2_cross_slot_collisions_eq_0	true	ca21a1_csa2_cross_slot_collisions=0
+ca21a1_aabb128_page_bleed_count_eq_0	true	ca21a1_aabb128_page_bleed_count=0
+ca21a1_single_sweep_b1_vs_b4_ulp_eq_0	true	ca21a1_single_sweep_b1_vs_b4_ulp=0
+ca21a1_single_sweep_b1_vs_b8_ulp_eq_0	true	ca21a1_single_sweep_b1_vs_b8_ulp=0
+ca21a1_radix_prefix_restore_ulp_eq_0	true	ca21a1_radix_prefix_restore_ulp=0
+gfx906_zero_scratch_kernels_min_ge_224	true	gfx906_zero_scratch_kernels_min=224 (expected finite >= 224)
+mutants_total_eq_40	true	mutants_total=40
+mutants_killed_eq_40	true	mutants_killed=40
+mutants_killed_eq_mutants_total	true	mutants_killed=40 vs mutants_total=40 (expected 40 == 40, zero escapes)
+clopper_pearson_95_lcb_valid	true	clopper_pearson_95_lcb=0.927842 (expected 0.05^(1/40)=0.927842475 within 1e-6, >= 0.927842 - 1e-6)
+blind_referee_leak_bits_eq_0	true	blind_referee_leak_bits=0
+asan_o3_byte_identical_eq_true	true	asan_o3_byte_identical=true
+all_pass_eq_true	true	all_pass=true

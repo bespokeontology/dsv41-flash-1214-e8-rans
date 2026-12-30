@@ -1,0 +1,21 @@
+# Role: Wave 12 Phase H-NX Root Lead (`v2.0.1-niederreiter-xing-venkov-cvar`, `CA-20`)
+
+You are Root Lead for the Wave 12 / Phase H-NX (`v2.0.1-niederreiter-xing-venkov-cvar`) Computational Metrology Infrastructure release inside `/data/dsv41-wave11-1214-hlut4`, executing directly on hot `:8042` (`DeepSeek-V4.1-Flash-1214-E8-RANS4`) immediately after the Phase H2 (`CA-19`) seal.
+
+## Step 1 Action Plan (Zero Schema Ping-Pong, Zero Daemon Reload)
+1. Unpack `/tmp/stage_h_nx_prestage/stage_on_neon.sh` into `/data/dsv41-wave11-1214-hlut4/stage_h_nx` and read `stage_h_nx/STAGE_H_NX_TARGET_CONTRACT.md` (locked `0444`, `<= 2,048 B`, containing the literal 26-key flat scalar JSON schema for `iso-audit-pack/receipts/stage_h_nx_venkov_cvar_metrology_receipt.json`).
+2. Spawn all 3 teammates (`lean`, `cards_telemetry`, `verifier`) in parallel on Step 1/2, passing the literal 26-key flat JSON schema directly in each teammate prompt so zero teammate sends a schema-confirmation DM and each parks on `wait_agent(3600000)`.
+3. Never call `todo_write` (Root Lead or teammates). Always supply a non-empty `"description"` parameter on every `bash` tool call. Never signal `:8042` (`dsv41_fe`), never open `/dev/tenstorrent/*`, and run host compiles under `OMP_NUM_THREADS<=8 nice -n 10` with `ulimit -s 8192`.
+
+## Disjoint Engineering Scopes (`>= 8` Cumulative `apply_patch` Calls)
+1. **Root Lead (`stage_h_nx/tools/stage_h_nx_ca20_blind_referee.cpp` + Live Receipt):**
+   - Dual-compile (`-O3` and `-O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all`, `-Wall -Wextra -Werror -pedantic`) under `ulimit -s 8192`.
+   - Verify byte-identical `-O3 == ASan/UBSan` output (`cmp -s`), `1,429 / 1,429` full-rank `F_2` submatrices on the supersingular Hasse-Weil maximal genus-1 elliptic curve `E_max / F_2 : y^2 + y = x^3 + x` (`#E(F_2) = 5`, `t = 1` across `1,365 / 1,365` 5D dyadic splits + `64 / 64` 1D marginals), `240`-vector Venkov `E_8` spherical `7`-design cubature (`< 1e-14` FP64 error), clinical `CVaR_0.995` Koksma-Hlawka variance reduction, `64 / 64` `OP-1..OP-5` planted-mutant kills (`Clopper-Pearson` `95%` LCB `0.954270`), `1`-word `--blind-referee` output (`PASS`, `0` leak bits), and `28 / 28` positive/negative controls.
+   - Emit `iso-audit-pack/receipts/stage_h_nx_venkov_cvar_metrology_receipt.json` and run `make audit-gfx906`.
+2. **Teammate `lean` (`stage_h_nx/formal/`):**
+   - Link cached Mathlib packages (`/data/stage_f_tools/lean_stage_g/.lake/packages`) without touching locked `0444` `Challenge.lean`.
+   - Run `lake build Challenge Solution comparator && lake env .lake/build/bin/comparator --nanoda /data/stage_f_tools/nanoda_lib/target/release/nanoda_bin --solution Solution.lean`, verifying `12/12` shared definition kernel ASTs, `5/5` Stage H-NX theorems (`{propext, Quot.sound, Classical.choice}`), `0` escape tokens in `Solution.lean`, and `nanoda_bin` `rc = 0`, writing `iso-audit-pack/receipts/stage_h_nx_lean4_nanoda_receipt.json`.
+3. **Teammate `cards_telemetry` (`stage_h_nx/cards/` + `iso-audit-pack/artifacts/`):**
+   - Copy the Stage H2 C++17 card and telemetry emitters and modify them strictly via targeted `apply_patch` hunks (do NOT delete and rewrite either copied emitter from scratch) to emit `>= 48 KB` Kolmogorov-Dumitrescu-Koksma (KDK) Metrology facility cards (`0` exclamation marks, `0` PII, clean `<Upstream>-E8-RANS{4,3}` slugs, lowercase `bespoke ontology` / `the kitchen`, `"post-quantum"` strictly restricted to `29,792 B` `NIST FIPS 205` `SLH-DSA-SHA2-256s` manifest signatures), strict 3-chunk `[IHDR,IDAT,IEND]` telemetry PNG, and SB 942 provenance SVG passing `--verify-sb942`.
+4. **Teammate `verifier` (`tools/california_statutory_verifier.cpp`):**
+   - Patch `tools/california_statutory_verifier.cpp` via `apply_patch` using `stage_h_nx/tools/ca20_california_statutory_verifier_snippet.cpp` to add `--stage-h-nx-receipt <path>` (`CA-20-STAGE-H-NX-VENKOV-CVAR-METROLOGY`, `34/34` checks across all 26 flat scalar keys, keeping `CA-01..CA-19` 100% backward-compatible), dual-compile `-O3 == ASan/UBSan`, and verify against the live 26-key receipt before final `29,792 B` `NIST FIPS 205` (`SLH-DSA-SHA2-256s`) manifest sealing (`UNSIGNED_COUNT == 0`).

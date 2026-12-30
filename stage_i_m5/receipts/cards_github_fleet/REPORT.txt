@@ -1,0 +1,270 @@
+================================================================================
+STAGE I-M5 - STATUTORY RECEIPT GATE VERIFIER, TRACK 1 + ANCHOR TREES, AND HF CARDS REPORT (CA-21E)
+Gate: CA-21E-STAGE-I-M5-1TO1-GITHUB-FLEET
+Teammate: cards-github-fleet   Branch: stage-h-native-e8-rans   Baseline: 0836e39
+Release tag: v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl
+Generated: 2026-12-25 (America/New_York)
+================================================================================
+
+1. SOURCE DELTA
+---------------
+  * git diff --numstat:
+      355    1    tools/california_statutory_verifier.cpp   (4164 -> 4518 lines)
+        8    6    iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md
+        6    5    iso-audit-pack/SOA_ISO27001_42001_IEC62304.md
+       41    9    README.md
+       18    4    NOTICE
+       10    2    CITATION.cff
+  * Source sha256: 1c347c743e72a02618d132c2ea72ab76ba92dc142e3926f7cd29275efa85d3b3
+  * Additive verifier hunks (apply_patch):
+      - StageIM5Check / StageIM5GateResult structs + audit_stage_i_m5_receipt()
+        after audit_stage_i_m4_receipt()
+      - main(): stage_i_m5_receipt_path variable; --stage-i-m5-receipt CLI flag
+        (missing arg -> exit 2); audit call; 26th add_gate entry;
+        [CA-STAGE-I-M5-FAIL] stderr loop; stage_i_m5_* JSON block (including
+        stage_i_m5_gate_failures and a stage_i_m5_failures alias);
+        [CA-STAGE-I-M5-GATE] stdout stamp; stage_i_m5_stage= summary suffix
+  * The only non-additive line is standards_crosswalk_count, which now emits 23
+    when --stage-i-m5-receipt is supplied (or with only --stage-i-m4-receipt) and
+    remains 22 when neither flag is supplied. Omitting --stage-i-m5-receipt
+    produces no M5 gate, JSON fields, or stdout lines, so the 25-gate run stays
+    byte-identical to the pre-change baseline.
+  * Makefile was wired by the lead (IM5_ARG -> --stage-i-m5-receipt) and
+    bin/california_statutory_verifier was rebuilt by the lead; the O3 test binary
+    built here is byte-identical to the rebuilt bin binary.
+
+2. GATE ID, CHECK COUNT, AND 30-KEY AUDIT
+-----------------------------------------
+  Gate id: CA-21E-STAGE-I-M5-1TO1-GITHUB-FLEET (26th gate, after CA-21D)
+  Checks:  36/36 (5 flat-schema checks + 30 per-key checks + 1 cross-field check)
+  Keys:    30 locked top-level keys, all flat scalars, receipt bytes 0 < 1110 <= 2048.
+  Cross-field: mutants_killed == mutants_total == 48 (zero escaped mutants).
+  Receipt: iso-audit-pack/receipts/stage_i_m5_wave13_1to1_github_fleet_receipt.json
+  Receipt sha512: 859f7245d93c499955ff8ff40042168fa1634d32717cedf5075dd4b5d568839ffa914f69a754331f5d7ff1859c296aad75618f9e853f68ec8a8a14f060f46fe6
+  Exact check ids and details: gate_checks.txt and real_o3/receipt.json under
+  stage_i_m5_gate_checks.
+
+  Fail-closed schema handling inherited from the strict JsonReader used by the
+  M1/M2/M2B/M3/M4 gates: unreadable file -> unreadable_file; malformed JSON,
+  duplicate object keys, non-finite numbers (for example 1e999), and trailing
+  data -> malformed_json; non-object root -> schema_violation; nested
+  object/array/null values -> all_values_flat_scalars failure; >2048 bytes ->
+  receipt_bytes_within_contract_bound failure.
+
+  Value checks (30): receipt_id, release_tag, 6 DeepSeek + 6 clinical + 2 anchor
+  = 14 active repos, 5 legacy Wave 11 slugs repointed, 6 HF hubs bound, 21 fleet
+  endpoints, 0 legacy slug token leaks, 20 topics per repo, 48,000 B card gate,
+  effective bpw 4.204927 (RANS4) and 3.117710 (RANS3), 103.260000 GiB
+  Engram-HiFi8, 220.140000 GiB TPU v6e-8 HBM with 0 DDR5 expert spills,
+  82.402500 GiB/GPU CUDA TP4 all-GDDR7, 107.800000 GiB/node Spark all-UMA,
+  4,608 B Warp32x2 SMEM, 0 B PTX stack/local, KVBLK v3 KDL cross-silicon parity
+  true, 5/5 Lean 4 theorems, 10 shared defs, 0 sorry, 48/48 mutants,
+  Clopper-Pearson LCB within 1e-6 of 0.05^(1/48) and >= 0.939497 - 1e-6,
+  O3==ASan true, all_pass true.
+
+  Real gate stamp (O3 and ASan identical):
+    [CA-STAGE-I-M5-GATE] status=PASS receipt=iso-audit-pack/receipts/stage_i_m5_wave13_1to1_github_fleet_receipt.json checks_passed=36/36 top_level_keys=30 sha512_prefix=859f7245d93c stage=verified status=PASS
+
+3. CONTRACT-PROSE ERRATUM (Clopper-Pearson 95% LCB)
+---------------------------------------------------
+  The 0444 anchor contract prose in STAGE_I_M5_FLEET_TARGET_CONTRACT.md prints
+  clopper_pearson_95_lcb(0.939526). The exact binomial all-pass lower bound is
+  0.05^(1/48) = 0.9394965906511057; the pre-staged authoritative receipt and the
+  M5 verifier both emit 0.939497. The gate therefore enforces the mathematically
+  exact bound: |value - pow(0.05, 1/48)| <= 1e-6 and value >= 0.939497 - 1e-6.
+  The 0444 contract file was NOT modified (permission 444 preserved); this
+  erratum is recorded here for the lead's seal documentation.
+
+4. REAL COMBINED RUN (26/26) AND BACKWARD COMPATIBILITY (25/25)
+---------------------------------------------------------------
+  Real run inputs: existing receipt set (h1, h2, h_nx, m1, m2, m2b, m3, m4),
+  the wave13 stage-i joint m2-m2b-m3 DHF ZIP with --require-dhf-zip, ISO
+  receipt, final 23-ISO conformity ledger, and the Stage I-M5 receipt.
+    O3:   exit=0 stderr_bytes=0, 26/26 PASS, crosswalk 23
+    ASan: exit=0 stderr_bytes=0, 26/26 PASS
+    stdout and JSON byte-identical O3 vs ASan (cmp -s IDENTICAL; parity.txt)
+  Backward-compat run (same inputs, --stage-i-m5-receipt omitted):
+    baseline (pre-change source, build_baseline.txt):
+          exit=0 stderr_bytes=0, 25/25 PASS
+    new O3:   exit=0 stderr_bytes=0, 25/25 PASS
+    new ASan: exit=0 stderr_bytes=0, 25/25 PASS
+    stdout and JSON byte-identical to baseline for both new builds.
+    crosswalk count with M4 only = 23; with neither flag = 22 (unchanged logic).
+  Real digests:
+    stdout sha256 1ee920bed231b10ba8da64fcea102f3f5143d5d6ce188aa087080a95c0a3d38a
+    JSON   sha256 c18dc290c2aebd9f21fa19638f0068f16715d14dc4882e528e7161c39c8e5dea
+  Backward-compat digests (baseline == new O3 == new ASan):
+    stdout sha256 3b7d35b8231a152841a2032fb68b9a3729b5e6d87d8440cd68f9bed7f1c72cf7
+    JSON   sha256 9bc094ca4df9e2003a0146771c7e4c2230d134c6e39774852fa7416843434ae5
+
+5. O3 == ASan/UBSan BYTE-IDENTITY
+---------------------------------
+  Builds (both exit 0, 0-byte stderr; build_o3.txt and build_asan.txt):
+    O3:   -std=c++17 -O3 -Wall -Wextra -Werror -Wno-unused-parameter
+          -ffp-contract=off -ffile-prefix-map=$(pwd)=. -fmacro-prefix-map=$(pwd)=.
+          -fPIE -pie -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1
+          -pthread tools/california_statutory_verifier.cpp
+          -o /dev/shm/ca_verifier_m5/ca_verifier_m5_o3 -lz
+    ASan: -std=c++17 -O1 -g -ffp-contract=off -fsanitize=address,undefined
+          -fno-sanitize-recover=all -fno-omit-frame-pointer plus same
+          warnings/hardening/link flags
+          -o /dev/shm/ca_verifier_m5/ca_verifier_m5_asan -lz
+    All ASan runs under ulimit -s 8192.
+  Real run stdout + JSON byte-identical; 0 AddressSanitizer, UBSan, or
+  LeakSanitizer findings; 0-byte stderr. Backward-compat run also byte-identical.
+
+6. NEGATIVE TAMPERED CONTROLS (12/12 REJECTED, O3 AND ASan)
+----------------------------------------------------------
+  12 distinct tampered receipts under controls/, generated deterministically by
+  generate_controls.sh (bash + sed, zero Python):
+    01_wrong_receipt_id            07_wrong_legacy_repoints
+    02_wrong_release_tag           08_wrong_topics
+    03_wrong_deepseek_count        09_wrong_readme_gate
+    04_wrong_clinical_count        10_wrong_smem_bytes
+    05_wrong_anchor_count          11_wrong_mutants_killed
+    06_wrong_total_active          12_all_pass_false
+  Every control is rejected by the CA-21E gate with exit 1, gate status FAIL,
+  the expected check id in [CA-STAGE-I-M5-FAIL] stderr, and JSON
+  overall_pass=false.
+    O3:   12/12 rejected (controls_matrix.tsv, controls_run.log)
+    ASan: 12/12 rejected (controls_matrix_asan.tsv, controls_run_asan.log)
+  CLI fail-closed probes: missing path argument -> exit 2 with
+  [CA-STATUTORY-FAIL] --stage-i-m5-receipt requires a receipt path argument;
+  nonexistent path -> exit 1 with receipt_readable failure; valid real receipt
+  -> exit 0 with stage_i_m5_gate_passed=true.
+
+7. DOCUMENTATION UPDATES (5 FILES, 26/26 GATES, 23-ISO, GEMINI.md v2.7)
+----------------------------------------------------------------------
+  iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md (43042 B):
+    * 25/25 -> 26/26; CA-01..CA-21D -> CA-01..CA-21E; 13 -> 21 synchronized
+      public fleet endpoints; added --stage-i-m5-receipt to the command block.
+    * New Stage I-M5 crosswalk row: 14-repo 1:1 E8-RANS{4,3} GitHub fleet across
+      Track 1 MI50+P150A, Track 2 TPU v6e, Track 3 CUDA 13.0; 30-key receipt;
+      48/48 mutants; 5/5 Lean 4 + nanoda; 29,792 B FIPS 205; 0 weight binaries;
+      >=48 KB cards.
+    * ADMT item and CC-2 gate row extended with CA-21E; 23-Standard scope kept.
+    * Preserved every substring required by CA-01..CA-17 (7124, ADMT, SB 942,
+      22757.2, QMSR, AI 600-1, 800-218A, 3110/3111, 12 AB 2013 rows, etc.).
+  iso-audit-pack/SOA_ISO27001_42001_IEC62304.md (31043 B):
+    * 23-standard scope kept; Stage I-M5 scope paragraph, Stage I-M5 section 3
+      row, A.6.2.4, A.8.15/A.8.16 and audit-binder rows updated for CA-21E and
+      the 30-key fleet receipt.
+  NOTICE (5655 B):
+    * M5 title/attribution (14-repo 1:1 fleet, multi-silicon parity, 30-key
+      receipt, 48/48 mutants, 5/5 Lean 4 + nanoda, 29,792 B FIPS 205, 26/26
+      gates CA-01..CA-21E); Apache-2.0 lineage, sole legal authorship,
+      non-affiliated tool-credit disclosure, FIPS 205 scope and reciprocity kept.
+  CITATION.cff (1189 B):
+    * M5 title/version/date/keywords; authors strictly one entry
+      `bespoke ontology (the kitchen)`.
+  README.md (57681 B, >= 48 KB):
+    * New Wave 13 Stage I-M5 (CA-21E) section with the 14-repo 1:1 fleet matrix,
+      26/26 gates, 48/48 mutants, 5/5 Lean 4 + nanoda, FIPS 205, BO-OPEN-018,
+      updated endpoint map (21/21), crosswalk row, commands, and digest ledger.
+    * Exact GEMINI.md v2.7 non-affiliation sentence retained verbatim.
+  Lexical validation on the two iso-audit-pack markdown files:
+    0 bang characters, 0 'comput', 0 'cyber', 0 standalone ---/***/___,
+    0 host-root path prefixes, 0 'Bespoke Ontology' / 'The Kitchen' / 'The kitchen'.
+  The updated ledger passes all 26 CA gates in the real run above.
+
+8. SIX TRACK 1 + ANCHOR STAGING TREES (README bytes, gate, FIPS lines)
+---------------------------------------------------------------------
+  All under /dev/shm/stage_i_m5_trees/. Each tree: 0 .py, 0 weight binaries,
+  0 files with /home or username, README >= 48,000 B, pre-seal iso_release_gate
+  10/10 PASS, 29,792 B FIPS 205 seal written strictly last, post-seal read-only
+  iso_release_gate 10/10 PASS, read-only FIPS verify UNSIGNED_COUNT=0 STATUS=PASS.
+
+  Tree                                  README B  Seal B  Files  FIPS read-only verify
+  dsv41-flash-1214-e8-rans4             83625     29792   753    UNSIGNED_COUNT=0 STATUS=PASS
+  dsv41-flash-1214-e8-rans3             83628     29792   753    UNSIGNED_COUNT=0 STATUS=PASS
+  embeddinggemma-biomed-e8-rans         83173     29792   754    UNSIGNED_COUNT=0 STATUS=PASS
+  cellgemma-e4b-e8-rans                 82131     29792   754    UNSIGNED_COUNT=0 STATUS=PASS
+  dsv41-flash-1214-e8-rans              84233     29792   753    UNSIGNED_COUNT=0 STATUS=PASS
+  as-uveitis-kolmogorov-concordance     88489     29792   339    UNSIGNED_COUNT=0 STATUS=PASS
+
+  Content per tree:
+    * Governance: LICENSE, NOTICE, CITATION.cff, GEMINI.md, README.md; Gemma
+      repos additionally ship HAI_DEF_TERMS.md and the Gemma Terms sentence.
+    * iso-audit-pack/ via m5_copy_iso_pack; formal/ via m5_copy_formal (0444
+      Challenge.lean preserved); Makefile; tools/iso_evidence_verifier.cpp,
+      tools/kolmogorov_dumitrescu_metrology_verifier.cpp,
+      tools/iso_conformance_pdf.cpp and the other Layer-10 artifacts.
+    * Track 1 bare-metal trees: src/, mi50/, p150/, tools/, stage_h/ (source +
+      evidence, no 20 GiB checkpoints, no historical cards, no weights),
+      stage_i_m5/ (fleet engine header, verifier, CUDA engine sources, docs,
+      patches, receipts, formal sources; no Track 2 .py runtime and no .lake),
+      stage_i_m4/, benchmarks/, config/, scripts/, Makefile.
+      stage_h/stage_h_cuda_warp32_e8_rans_moe.cu and .cuh are included.
+    * Umbrella dsv41-flash-1214-e8-rans: same root source stack plus the Wave 13
+      1:1 fleet index and cross-links in its README.
+    * as-uveitis-kolmogorov-concordance: uveitis Makefile, 4-study PDF,
+      concordance_as_uveitis_mc32.json, *.cpp, src/*.hpp, 5 PNG/SVG plates
+      (plate_01..plate_05), uveitis tools/ and receipts/, plus root governance,
+      iso-audit-pack/, formal/, stage_i_m5/ and stage_i_m4/.
+    * All six trees were staged with m5_copy_governance / m5_copy_iso_pack /
+      m5_copy_formal and sealed with m5_seal_and_verify "<tree>" 0 "<repo>".
+    * Tree README cards live in stage_i_m5/receipts/cards_github_fleet/tree_cards/
+      (sizes: 83625, 83628, 83173, 82131, 84233, 88489 B).
+
+9. SIX SYNCHRONIZED HF MODEL CARDS (stage_i_m5/hf_cards/)
+---------------------------------------------------------
+  All >= 48,000 B, HF YAML front matter, --no-dual-tag semantics
+  (RANS4 = finetune, RANS3 = quantized), 1:1 GitHub links, BO-OPEN-018 above the
+  fold, GEMINI.md v2.7 disclosure, Gemma Terms + HAI_DEF_TERMS on the Gemma
+  hubs, Wave 13 M5 facts, and 0 legacy frozen tokens (hlut4/hlut3/hlut2/wht128/
+  rarebal), 0 exclamation marks, 0 at-signs, 0 host-root paths.
+
+  Card                                                            Bytes   Relation
+  STAGE_I_M5_HF_DSV41_E8_RANS4_README.md                          84704   finetune
+  STAGE_I_M5_HF_DSV41_E8_RANS3_README.md                          84829   quantized
+  STAGE_I_M5_HF_EMBEDDINGGEMMA_BIOMED_E8_RANS4_README.md          80224   finetune
+  STAGE_I_M5_HF_EMBEDDINGGEMMA_BIOMED_E8_RANS3_README.md          80232   quantized
+  STAGE_I_M5_HF_CELLGEMMA_E4B_E8_RANS4_README.md                  79409   finetune
+  STAGE_I_M5_HF_CELLGEMMA_E4B_E8_RANS3_README.md                  79417   quantized
+
+  Hub bindings:
+    kapitoshkina-ai/DeepSeek-V4.1-Flash-1214-E8-RANS4 and -E8-RANS3
+    kapitoshkina-ai/EmbeddingGemma-Biomed-E8-RANS4 and -E8-RANS3
+    kapitoshkina-ai/CellGemma-E4B-E8-RANS4 and -E8-RANS3
+
+10. EVIDENCE MAP (stage_i_m5/receipts/cards_github_fleet/)
+----------------------------------------------------------
+  generate_controls.sh, run_controls.sh, run_real.sh, build_cards.sh,
+  stage_track1_trees.sh
+  controls/ (12 tampered receipts)
+  controls_matrix.tsv, controls_run.log                 (O3 controls)
+  controls_matrix_asan.tsv, controls_run_asan.log       (ASan controls)
+  real_o3/, real_asan/                                  (26-gate real run)
+  baseline_existing_set/, backward_compat_o3/, backward_compat_asan/
+  parity.txt, build_o3.txt, build_asan.txt, build_baseline.txt
+  gate_checks.txt, tree_summary.tsv, commands.txt, REPORT.txt (this file)
+  tree_cards/ (6 GitHub README cards)
+
+11. CAVEATS AND NOTES
+---------------------
+  11.1 standards_crosswalk_count is conditional: 23 when --stage-i-m5-receipt
+       (or --stage-i-m4-receipt) is supplied and 22 when neither is supplied.
+       This is what makes the two requirements compatible (23-ISO count for the
+       M5 run and byte-identical 25/25 backward compatibility for the legacy run).
+  11.2 Makefile wiring and bin/california_statutory_verifier rebuild are
+       lead-owned. The lead wired IM5_ARG and rebuilt bin at seal time; the O3
+       build produced here is byte-identical to that rebuilt binary.
+  11.3 No GitHub repository was created or pushed, no Hugging Face hub was
+       uploaded, and no git commit was made by this teammate. The 14-repo fleet
+       publish remains a lead step using the staged trees.
+  11.4 The 0444 contract prose Clopper-Pearson value 0.939526 is a typo for the
+       exact 0.05^(1/48) = 0.9394965906511057 bound; the contract was left
+       untouched at 0444 and the erratum is recorded in section 3 above.
+  11.5 The trees include the lead-owned iso-audit-pack (which contains historical
+       receipts with neutral engineering vocabulary); the 0 legacy frozen-token
+       rule applies to the README cards and HF cards, which are clean.
+  11.6 Tree READMEs are generated by build_cards.sh from the Stage H-NX base
+       cards with legacy tokens neutralized, Wave 13 blocks prepended, and the
+       current release tag / gate / BO-OPEN-018 applied. Card hygiene is verified
+       fail-closed at emit time (size, bang, at-sign, host paths, legacy tokens,
+       BO-OPEN-018, release tag, GEMINI v2.7 disclosure, FIPS seal, B=4..8,
+       103.26, KVBLKV03, Gemma Terms + HAI_DEF_TERMS on Gemma cards).
+  11.7 Source and evidence are uncommitted working-tree changes. No PII, no
+       host-root path prefixes, and no exclamation marks were introduced in the
+       report or evidence files. 0444 on the M5 contract and
+       stage_i_m5/formal/Challenge.lean was preserved.

@@ -1,0 +1,20 @@
+=== BESPOKEONTOLOGY STAGE F: P150A L1 + MI50 LDS SPLIT-SRAM BB144 SWEEP ===
+[S1] P150A Zero-Eviction DSV41 Bank-0 Fit : 16384 / 19392 B/core (5.156 MiB across 330 cores, PASS)
+[S2] P150A Biomed Co-Resident 4-Tile Fit  : 22.500 / 46.160 MiB free L1 (65536 B/core across 360 cores, PASS)
+[S3] 5x MI50 gfx906 On-Chip SRAM Budget   : 120.00 MiB total (75.00M VGPR + 18.75M LDS + 20.00M L2 + 6.25M L1)
+[S4] MI50 LDS OSD-2 Tableau Footprint     : 8192 B/WG -> 4 WGs/CU = 1200 concurrent OSD-2 solvers (0 B HBM2, PASS)
+[S5] Exhaustive BB144 Wt-1 & Wt-2 Audit   : Wt-1 1-Pass=144/144 | Wt-2 1-Pass=9216/10296 -> 2-Pass L1=10152/10296 -> Split-SRAM (P150A+MI50 LDS)=10296/10296 (100.000%)
+
+  p (%)  | Raw Syn!=0 | 1-Pass L1 Clear (OSD Cut) | 2-Pass L1 Clear (OSD Cut) | P150A+MI50-LDS P_L (Fails)
+---------+------------+---------------------------+---------------------------+----------------------------
+ 0.1000% |    13.31%  |   99.892% (  923.0x)  |   99.991% (10922.7x)  |  0.000e+00 (    0/65536)
+ 0.2500% |    30.19%  |   99.326% (  148.3x)  |   99.904% ( 1040.3x)  |  3.052e-05 (    2/65536)
+ 0.5000% |    51.54%  |   97.246% (   36.3x)  |   99.580% (  238.3x)  |  3.967e-04 (   26/65536)
+ 1.0000% |    76.37%  |   90.025% (   10.0x)  |   98.277% (   58.0x)  |  3.860e-03 (  253/65536)
+ 1.5625% |    89.50%  |   77.867% (    4.5x)  |   95.396% (   21.7x)  |  1.524e-02 (  999/65536)
+ 2.0000% |    94.64%  |   66.878% (    3.0x)  |   91.527% (   11.8x)  |  3.468e-02 ( 2273/65536)
+ 2.5000% |    97.35%  |   54.378% (    2.2x)  |   86.270% (    7.3x)  |  6.766e-02 ( 4434/65536)
+ 3.0000% |    98.80%  |   43.016% (    1.8x)  |   79.425% (    4.9x)  |  1.193e-01 ( 7820/65536)
+
+[S6] Split-SRAM 2-Pass + MI50 LDS Gate    : PASS
+[S7] Deterministic FNV-1a64 Sweep Digest  : 0x115aac36a4d81c8f

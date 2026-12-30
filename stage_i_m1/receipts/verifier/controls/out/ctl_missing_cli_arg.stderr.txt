@@ -1,0 +1,1 @@
+[CA-STATUTORY-FAIL] --stage-i-m1-receipt requires a receipt path argument

@@ -1,0 +1,12 @@
+=== BESPOKEONTOLOGY STAGE F: DUMITRESCU CS UNITARY vs PROJ / ABLITERATION ===
+U_CS Orthogonality Residual ||U_CS^T * U_CS - I_64||_F : 2.330e-16
+
+Regime                             | Rank  | Frob %   | Deduct % | gap_I  | KLD (nats) | 21CFR Polarity | Pair#6 Margin
+-----------------------------------+-------+----------+----------+--------+------------+----------------+--------------
+1. Raw Unconditioned Baseline      | 64/64 | 100.000% | 100.000% | 0.5000 |   0.000000 |         0 / 6  |     -1.71537
+2. Consumer Empirical Abliterated  | 60/64 |  95.162% |  93.927% | 0.1817 |   0.021427 |         0 / 6  |     -1.70206
+3. Stage D/A.1 Static Rank-9 Proj  | 55/64 |  62.156% | 100.000% | 0.5000 |   0.000000 |         5 / 6  |     -0.04347
+4. Stage F Dumitrescu CS Unitary   | 64/64 | 100.000% | 100.000% | 0.5000 |   0.000000 |         6 / 6  |     +1.90209
+
+[V1] Stage F All-Gate Verification : PASS
+[V2] Deterministic FNV-1a64 Digest : 0x1eef30bd49fc90e6

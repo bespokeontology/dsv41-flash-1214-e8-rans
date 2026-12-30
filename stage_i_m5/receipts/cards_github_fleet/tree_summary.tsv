@@ -1,0 +1,7 @@
+tree	README_bytes	seal_bytes	py	weights	haidef	gemma_terms	fips_verify
+dsv41-flash-1214-e8-rans4	83625	29792	0	0	no	0	UNSIGNED_COUNT=0 STATUS=PASS
+dsv41-flash-1214-e8-rans3	83628	29792	0	0	no	0	UNSIGNED_COUNT=0 STATUS=PASS
+embeddinggemma-biomed-e8-rans	83173	29792	0	0	yes	1	UNSIGNED_COUNT=0 STATUS=PASS
+cellgemma-e4b-e8-rans	82131	29792	0	0	yes	1	UNSIGNED_COUNT=0 STATUS=PASS
+dsv41-flash-1214-e8-rans	84233	29792	0	0	no	0	UNSIGNED_COUNT=0 STATUS=PASS
+as-uveitis-kolmogorov-concordance	88489	29792	0	0	no	0	UNSIGNED_COUNT=0 STATUS=PASS

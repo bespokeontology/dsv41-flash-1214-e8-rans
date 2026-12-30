@@ -1,0 +1,13 @@
+STAGE I-M2/M2B/M3 VERIFIER - ASAN/UBSAN BUILD EVIDENCE
+SOURCE: tools/california_statutory_verifier.cpp
+SOURCE_LINES: 3814
+SOURCE_SHA256: 9a93801f821739bfb57744a3a01e3fa91d16f4fa5ba18117833481baf726ddec
+COMMAND: g++ -std=c++17 -O1 -g -ffp-contract=off -fsanitize=address,undefined -fno-sanitize-recover=all -Wall -Wextra -Werror -Wno-unused-parameter -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. -fPIE -pie -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread tools/california_statutory_verifier.cpp -o /dev/shm/ca_verifier_work/ca_verifier_m2_asan -lz
+EXIT: 0
+STDERR_BYTES: 0
+BINARY: /dev/shm/ca_verifier_work/ca_verifier_m2_asan
+BINARY_BYTES: 10223664
+BINARY_SHA256: f9c9cbac4376bad8b1ab5c52b519a782457feb73d4edba4bf85ef5afe965ccbe
+BUILD_ID_SHA1: 4d5e4adb0847935c2e7bcca231cb22692b3afac5
+ELF: PIE x86-64 with debug_info; GNU_STACK RW (non-executable); FLAGS BIND_NOW; FLAGS_1 NOW PIE
+RUNTIME: ulimit -s 8192; -fno-sanitize-recover=all; no AddressSanitizer/UBSan/LeakSanitizer output observed

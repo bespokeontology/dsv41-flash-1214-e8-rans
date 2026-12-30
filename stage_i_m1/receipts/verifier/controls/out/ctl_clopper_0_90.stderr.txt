@@ -1,0 +1,2 @@
+[CA-STAGE-I-M1-FAIL] clopper_pearson_95_lcb_valid: clopper_pearson_95_lcb=0.9 (expected 0.05^(1/32)=0.910631801 within 1e-6, >= 0.910632 - 1e-6)
+[CA-STAGE-I-M1-FAIL] receipt=stage_i_m1/receipts/verifier/controls/ctl_clopper_0_90.json status=failed_conditions

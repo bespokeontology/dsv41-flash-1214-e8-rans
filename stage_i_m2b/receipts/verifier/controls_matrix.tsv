@@ -1,0 +1,13 @@
+control	flag	exit	gate_status	expected_check	observed_expected_check	stderr_bytes	json_overall_pass	result
+01_wrong_receipt_id	--stage-i-m2b-receipt	1	FAIL	receipt_id_eq_stage_i_m2b_ca21s_d8_coset_ca21a1_b4_arena_v2_1_0	yes	255	false	PASS
+02_wrong_release_tag	--stage-i-m2b-receipt	1	FAIL	release_tag_eq_v2_1_0_stage_i_m2b_ca21s_d8_coset_ca21a1_b4	yes	241	false	PASS
+03_numeric_mutated	--stage-i-m2b-receipt	1	FAIL	ca21s_w1_w3_steps_per_lane_eq_20	yes	204	false	PASS
+04_boolean_flipped_false	--stage-i-m2b-receipt	1	FAIL	ca21s_mhc_pre_moe_fused_pass_eq_true	yes	219	false	PASS
+05_threshold_below_bound	--stage-i-m2b-receipt	1	FAIL	gfx906_zero_scratch_kernels_min_ge_224	yes	247	false	PASS
+06_extra_unexpected_key	--stage-i-m2b-receipt	1	FAIL	no_unexpected_keys	yes	278	false	PASS
+07_missing_key	--stage-i-m2b-receipt	1	FAIL	required_keys_present	yes	356	false	PASS
+08_nested_object_value	--stage-i-m2b-receipt	1	FAIL	all_values_flat_scalars	yes	278	false	PASS
+09_truncated_malformed_json	--stage-i-m2b-receipt	1	FAIL	receipt_valid_json	yes	213	false	PASS
+10_duplicate_key	--stage-i-m2b-receipt	1	FAIL	receipt_valid_json	yes	229	false	PASS
+11_non_finite_number	--stage-i-m2b-receipt	1	FAIL	receipt_valid_json	yes	218	false	PASS
+12_all_pass_false	--stage-i-m2b-receipt	1	FAIL	all_pass_eq_true	yes	172	false	PASS

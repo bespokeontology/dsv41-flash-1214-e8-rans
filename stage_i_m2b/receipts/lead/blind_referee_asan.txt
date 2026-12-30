@@ -1,0 +1,2 @@
+[STAGE-I-M2B-BLIND-REFEREE] mutants=40/40 lcb95=0.927842 leak_bits=0 status=PASS
+[STAGE-I-M2B-VERIFIER] ca21s_ulp=0 fda_bla125433=8/8 sec_1_1_1_4=0.000480 venkov=240 csa2_collisions=0 b1_b4_b8_ulp=(0,0) radix_ulp=0 mutants=40/40 status=PASS

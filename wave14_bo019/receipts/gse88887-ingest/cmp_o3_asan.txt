@@ -1,0 +1,4 @@
+cmp -s verifier_o3.json verifier_asan.json
+rc=0
+cmp -s stdout_o3.txt stdout_asan.txt
+rc=0

@@ -1,0 +1,6 @@
+O3 build (new source):
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -Wno-unused-parameter -ffp-contract=off -ffile-prefix-map=$(pwd)=. -fmacro-prefix-map=$(pwd)=. -fPIE -pie -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread tools/california_statutory_verifier.cpp -o /dev/shm/ca_verifier_m5/ca_verifier_m5_o3 -lz
+exit=0
+stderr_bytes=0
+binary_sha256=3e1d54847db94fd0166767e12440007e39ea1b88dee33e074d97a9018aa75f7a
+source_sha256=1c347c743e72a02618d132c2ea72ab76ba92dc142e3926f7cd29275efa85d3b3

@@ -1,0 +1,1 @@
+[STAGE-I-M1] all_pass=true | B4_ctx=262144 | B8_ctx=131072 | TP3_delta=39624704 B | dev34_delta=0 B | ULP(B4,B8,perm)=(0,0,0) | FIFO_ratio=3.243x -> B4_ratio=1.015x | speedup=5.285x | agg_tok_s=(91.41, 129.18) | mutants=32/32 (LCB95=0.910632)

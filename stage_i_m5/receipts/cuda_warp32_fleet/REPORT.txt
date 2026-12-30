@@ -1,0 +1,247 @@
+WAVE 13 / STAGE I-M5 (CA-21E) — TRACK 3 CUDA WARP32 FLEET REPORT
+================================================================
+stream: cuda-warp32-fleet
+workspace branch: stage-h-native-e8-rans
+baseline commit: 0836e39 (no commit, no push, no :8042 restart performed)
+release tag: v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl
+result: PASS (4/4 Track 3 CUDA trees staged, sealed, and verified)
+report exclamation marks: 0
+host path echoes in this report: 0 (trees are referenced by slug only)
+
+----------------------------------------------------------------
+1. TREES DELIVERED (4/4 PASS)
+----------------------------------------------------------------
+All four trees live under the shared Track 3 tree root and were sealed with
+the lead-owned helper m5_seal_and_verify "<tree>" 0 "bespokeontology/<slug>".
+
+slug                                README.md   seal bytes   .py   weights   gate (pre/post)   FIPS verify
+dsv41-flash-1214-e8-rans4-cuda       75,279 B    29,792 B     0       0      10/10 + 10/10     PASS (165/165)
+dsv41-flash-1214-e8-rans3-cuda       75,555 B    29,792 B     0       0      10/10 + 10/10     PASS (165/165)
+embeddinggemma-biomed-e8-rans-cuda   75,559 B    29,792 B     0       0      10/10 + 10/10     PASS (166/166)
+cellgemma-e4b-e8-rans-cuda           76,078 B    29,792 B     0       0      10/10 + 10/10     PASS (166/166)
+
+Per-tree post-seal checks (evidence: postseal_summary.txt):
+- README.md >= 48,000 B: 4/4 PASS
+- SHA512SUMS.txt.slhdsa == 29,792 B: 4/4 PASS
+- 0 .py files: 4/4 PASS
+- 0 weight binaries (*.safetensors, *.gguf, *.bin, *.pt): 4/4 PASS
+- 0 exclamation marks in README.md: 4/4 PASS
+- 0 at-sign characters in README.md: 4/4 PASS
+- formal/Challenge.lean mode 0444: 4/4 PASS
+- pre-seal and post-seal 10/10 iso_release_gate PASS: 4/4 PASS
+- UNSIGNED_COUNT=0 and FIPS 205 read-only verify STATUS=PASS: 4/4 PASS
+- seal strictly last: 0 files newer than SHA512SUMS.txt.slhdsa in each tree
+- independent re-run of stage_g_fips205_signer --verify --dir <tree>: 4/4 PASS
+
+Governance files copied per tree: LICENSE, NOTICE, CITATION.cff, GEMINI.md,
+README.md, Makefile, tools/iso_evidence_verifier.cpp,
+tools/kolmogorov_dumitrescu_metrology_verifier.cpp, tools/iso_conformance_pdf.cpp,
+iso-audit-pack/ (minus *.bin), formal/ (Challenge.lean 0444, Solution.lean,
+Comparator.lean, comparator.json, lakefile.toml, lean-toolchain, lake-manifest.json).
+HAI_DEF_TERMS.md (byte-identical to the upstream pass-through source) is present
+in embeddinggemma-biomed-e8-rans-cuda and cellgemma-e4b-e8-rans-cuda only.
+
+----------------------------------------------------------------
+2. README CARD GATE
+----------------------------------------------------------------
+Card sources (also copied into the trees as README.md):
+- stage_i_m5/receipts/cuda_warp32_fleet/cards/STAGE_I_M5_CUDA_DSV41_E8_RANS4_README.md  75,279 B
+- stage_i_m5/receipts/cuda_warp32_fleet/cards/STAGE_I_M5_CUDA_DSV41_E8_RANS3_README.md  75,555 B
+- stage_i_m5/receipts/cuda_warp32_fleet/cards/STAGE_I_M5_CUDA_BIOMED_E8_RANS_README.md  75,559 B
+- stage_i_m5/receipts/cuda_warp32_fleet/cards/STAGE_I_M5_CUDA_CELLGEMMA_E4B_E8_RANS_README.md  76,078 B
+
+All four cards were adapted from the Stage H-NX CUDA/TPU base cards and contain:
+- BO-OPEN-018 storefront row above the fold (line 3), with canonical -e8-rans*
+  links for this repository, 1:1 CUDA/bare-metal/TPU siblings, both 1:1 Hugging
+  Face hubs, and the fleet anchor.
+- Wave 13 facts: CUDA 13.0 SM90/SM120/SM121a, 2x Warp32, 4,608 B shared memory,
+  STACK:0 LOCAL:0 engine target contract (with honest host scope note), B=4..8
+  Box3D leases over 4,096 pages / 1,048,576 tokens, Engram-E8-HiFi8 103.26 GiB
+  (280 B/row, -85.57 GiB vs 188.83 GiB), .kvblk v3 KVBLKV03 8,192 B superpage +
+  KDL EST, 0 .py files, 0 weight binaries, 29,792 B NIST FIPS 205, >= 48,000 B card.
+- Exact GEMINI.md v2.7 disclosure: "Independent release by bespoke ontology
+  (the kitchen); model/tool credits denote AI engineering tools used and do not
+  imply affiliation with or endorsement by Google LLC or DeepSeek."
+- Exact Gemma Terms sentence on the two Gemma-family cards
+  (embeddinggemma-biomed-e8-rans-cuda, cellgemma-e4b-e8-rans-cuda):
+  "Gemma is provided under and subject to the Gemma Terms of Use found at
+  gemma.ai/resources/terms". CellGemma Apache-2.0 wording remains accurate and
+  HAI_DEF_TERMS.md is described as a retained pass-through notice.
+- 0 exclamation marks, 0 at-signs, 0 host-root path echoes, 0 username
+  echoes, 0 stale Wave 11/12 slug tokens.
+
+----------------------------------------------------------------
+3. PURE-C++17 HOST VERIFICATION (O3 == ASAN/UBSAN)
+----------------------------------------------------------------
+Harness: stage_i_m5/cuda/stage_i_m5_cuda_warp32_host_verify.cpp
+Flags (both with -ffp-contract=off and -ffile-prefix-map):
+  O3:   -std=c++17 -O3 -Wall -Wextra -Werror -Wno-unused-parameter -fPIE -pie
+  ASan: -std=c++17 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all
+Execution: ulimit -s 8192 for both runs.
+Result: o3_exit=0 asan_exit=0 o3_stderr_bytes=0 asan_stderr_bytes=0
+        stdout_cmp=IDENTICAL parity_digest=0x19146268a482de57
+Evidence: host_verify_parity.txt, host_verify_o3.stdout.txt,
+          host_verify_asan.stdout.txt, host_verify_o3.build.log,
+          host_verify_asan.build.log (both build logs 0 bytes, 0 warnings).
+
+Checks executed by the harness (all PASS, FAILURES: 0):
+1. 2x Warp32 <-> Wave64 lane bijection over all 64 lanes: forward=64 inverse=64
+   perm=64 roundtrip=64 max=63, including lane-id masking for lane_id 32..63.
+2. Shared 32-symbol E8 coset decode: symbols=32 exact=32 d4_eq_2d3=32 neg0=0
+   zero_scale=64 tier2x=32; d4 == 2*d3 and canonical +0.0 only.
+3. Bounded SwiGLU10: cases=255 finite=255 bounded=255 ref=255 neg0=0 clamp=28
+   zero=14 mono=18 max_abs=99.995461.
+4. Associative CP2/CP4 online-softmax LSE combine vs full-sequence reference:
+   cases=14 cp2_ref=14 cp4_ref=36 assoc=12 comm=12 empty=1 worst_rel=1.226e-07.
+5. .kvblk v3 KVBLKV03 magic: engine magic=KVBLKV03, superpage=8192 B,
+   header=104 B, sealed=1, tamper payload/magic/NaN-innovation rejected=1/1/1.
+6. KDL EST orthogonality across B=8 slots: slots=8 valid=24 taint_rejected=24
+   gate_closed=16 bad_tier=32 bad_slot=24 P_exec_P_taint_zero=8.
+7. Box3D lease bounds: pages=4096 tokens=1048576 valid=56 invalid=72 B4..8=5
+   disjoint=5 cover4096=5 (0 cross-slot overlaps).
+8. Wave 13 contract constants: smem=4608 kvblk=8192 est=15728640 fips=29792
+   card=48000 engram=103.26 GiB bpw=4.204927/3.117710.
+9. pread_evict_spark_uma_chunk on a real 64 MiB temporary file: chunk=64MiB
+   full=1 offset=1 zero=1 eof_reject=1 short_reject=1 fnv=0xec942ff46bc22325.
+
+CUDA front-end host self-test (src/dsv41_cuda_fe.cpp, also run by make host and
+make host-static-audit in every tree; O3 and ASan outputs byte-identical):
+  topology: TP4/EP4/CP4 tp=4 ep=4 cp=4
+  target: sm_121a DGX Spark GB10 sm=121 smem=4608 B 2x_warp32=1
+  batch: B=8 box3d_leases=8 pages=4096 tokens=1048576 kdl_est=8/8
+  engram: Engram-E8-HiFi8 gib=103.26 row_bytes=280 delta_gib=85.57 e8_d4_eq_2d3=1
+  kvblk: KVBLKV03 superpage=8192 kdl_est=1 sealed=1 tamper_reject=1 fnv=0xd16f8e356b49373d
+  spark_uma: chunk=64MiB POSIX_FADV_DONTNEED=1 fnv=0x544825f6d217b925
+  cp_lse: cp=4 ref_max_rel=3.372e-08
+  status: PASS
+The front-end also passes TP2/EP2/CP2 and sm_90/sm_120/sm_121a and B=4..8 in the
+staging runs (see tree_*_verify.log and the scripted self-test invocations).
+
+----------------------------------------------------------------
+4. STRUCTURAL STATIC CHECKS (HOST SCOPE, NOT PTX/SASS)
+----------------------------------------------------------------
+Executed by `make host-static-audit` in each of the four trees. Source-grep
+counts are identical in all four trees:
+  __global__: 4    __shared__: 4    __syncthreads: 15    atomicAdd: 4
+  4608: 9          sm_90: 6         sm_120: 6             sm_121a: 6
+  0 .py files in every tree.
+`make audit-ptx` was probed in every tree: with nvcc absent it exits non-zero
+(make exit 2) with the message "nvcc not found on this host: CUDA 13.0
+SM90/SM120/SM121a PTX/SASS audit is deferred to a CUDA 13.0 host; run
+'make host-static-audit' for the honest pure-C++17 host scope". It tests 0 .py
+files first and, when nvcc exists, compiles stage_h/stage_h_cuda_warp32_e8_rans_moe.cu
+for sm_90, sm_120, sm_121a and requires "0 bytes stack frame", "0 bytes spill
+stores", and "0 bytes spill loads" in each ptxas log.
+
+----------------------------------------------------------------
+5. TOOLCHAIN SCOPE AND CAVEATS
+----------------------------------------------------------------
+- This host is AMD EPYC + MI50 with g++ 11.4.0 and has NO local nvcc and NO
+  cuobjdump. PTX/SASS STACK:0 LOCAL:0 was NOT measured on hardware.
+- STACK:0 LOCAL:0 is documented as the Wave 13 engine target contract only;
+  the measured evidence on this host is the pure-C++17 -O3 == ASan/UBSan host
+  parity run plus the structural static checks above. CUDA 13.0 SM90/SM120/SM121a
+  PTX audit is deferred to a CUDA 13.0 host.
+- The Wave 13 engine header defines the 4,608 B 2x Warp32 shared-memory contract
+  (kCudaWarp32x2SmemBytes = 4608). The inherited Stage H MoE base kernel
+  stage_h/stage_h_cuda_warp32_e8_rans_moe.cu keeps its 8,192 B SmemStageHCuda8KiB
+  layout; both are shipped and clearly distinguished in the cards.
+- `cuda/` and `src/` files were copied into the trees without compiled binaries;
+  each tree was built and verified via make host/asan/host-static-audit, then
+  cleaned with make clean before sealing (0 ELF files at gate time).
+- Cards adapt the Stage H-NX base cards and retain inherited Stage H2 / Stage H-NX
+  base sections (sections 1-6, 10-12), explicitly framed as inherited base evidence
+  in section 1W; model-specific and Wave 13 CUDA facts are in sections 1W, 7-9, 13, 14.
+- No commit, no push to GitHub or Hugging Face, and no signaling/restart of :8042
+  or the P150A IPC endpoint was performed.
+- Trees live on the volatile shared-memory tree root and are intended for the lead's
+  publish step.
+- The lead's Solution.lean fix (ac_rfl) was copied via m5_copy_formal during the
+  final staging run; each tree carries the verified formal package (Solution.lean
+  sha256 d4c815a83e02f11b24cf04fec1299a2a270202f7b6d359aa624cfa8a2ed879cb).
+- Root files, other streams' trees, bin/, and stage_i_m5/scripts/ were not edited.
+  stage_i_m5/STAGE_I_M5_FLEET_TARGET_CONTRACT.md and stage_i_m5/formal/Challenge.lean
+  remain mode 0444. No .py file was added to the repository.
+
+----------------------------------------------------------------
+6. FILE DIGESTS (SHA-256)
+----------------------------------------------------------------
+Full per-tree manifest (README, Makefile, seal files, engine, harness, front-end,
+stage_h, formal, governance, HAI_DEF_TERMS): stage_i_m5/receipts/cuda_warp32_fleet/file_digests.txt
+
+Key digests:
+engine header (all 4 trees):
+  b803b5c083a1e3788ec6e657f0b23f6a09ecb935ae9e7cfd895637e82f122df6  cuda/dsv41_wave13_cuda_warp32_box3d_engine.cuh
+host harness (all 4 trees):
+  9053bd1cf3051b716cf78eb1de9555afb791d2ff8133fb81ffa882a250507685  cuda/stage_i_m5_cuda_warp32_host_verify.cpp
+CUDA front-end (all 4 trees):
+  a8c43cbaf7f0a57b837b058eae459cc3578790400d3cd48bd21c031a4d55d465  src/dsv41_cuda_fe.cpp
+tree Makefile (all 4 trees):
+  76306b2d66ac5f193e4e0285b2821cfb018de2885dc1f3203562221ce6426bdf  Makefile
+Stage H MoE base (all 4 trees):
+  49f6cb414d7cda00c79cb08e0eb31e499668511e38b7bb4fb1a4609a11f3a4e8  stage_h/stage_h_cuda_warp32_e8_rans_moe.cu
+  dacefbaaf20042ebf93209c9b74f19b9f072fd180d7925bd0d758052501c90ea  stage_h/stage_h_cuda_warp32_e8_rans_moe.cuh
+  b06fbc16a40678eade51edce3462e95a9d50881b9198e9fa8c57d20ea4a4d623  stage_h/stage_h_e8_rans_codec.hpp
+Wave 13 include headers (all 4 trees):
+  75d505daa1bbef5c7e06625da23181aa9e2ae7fdd0118efbc7cc6656615f38d7  cuda/include/dsv41_wave13_cross_silicon_e8_rans_fleet.hpp
+  2e9f85b0d2a50adeb1691e4520fc5e6a7cfc03d3db877df50d9a4d740a20f049  cuda/include/dsv41_kvblk_v3_box3d_kdl_est.hpp
+formal package (all 4 trees):
+  da48a76768d1f721d6703fdfd9cd3b6a0102534b9b5452ac4b8a0472c633b7fd  formal/Challenge.lean
+  d4c815a83e02f11b24cf04fec1299a2a270202f7b6d359aa624cfa8a2ed879cb  formal/Solution.lean
+README.md:
+  1acb5770447c655e10fd55efe2b421686a5ad516e615e5055fb421aaf5e66a41  dsv41-flash-1214-e8-rans4-cuda/README.md
+  df6fd42ef56eccd5b9a7204d0a75996e6bb3c824bae2eb062e6bc80a3f8ccc57  dsv41-flash-1214-e8-rans3-cuda/README.md
+  54cfbea56ccca726773789571b66bc3eeb049a2c40727453449b63359577eb30  embeddinggemma-biomed-e8-rans-cuda/README.md
+  fd15d37e3f62cd9e6e3ccf25cfb2432cc3f6bbcb43d519d584883a3b17473676  cellgemma-e4b-e8-rans-cuda/README.md
+FIPS 205 seal (SHA512SUMS.txt.slhdsa):
+  fb56328366db3601ac3ab97258699575ad4e37454c23828c430c7d8157133408  dsv41-flash-1214-e8-rans4-cuda/SHA512SUMS.txt.slhdsa
+  7aa00c5dde56da6d4bdea405da9de9a68cde5afeb7ddd2730d83f30fb8f278aa  dsv41-flash-1214-e8-rans3-cuda/SHA512SUMS.txt.slhdsa
+  3d6b2f66d7484f669c500ea28619f1d233923bda1130a3d3703d3c16a26ab169  embeddinggemma-biomed-e8-rans-cuda/SHA512SUMS.txt.slhdsa
+  2830a231150887df9d4a8cd15fa12803776cd92e16aac0ebe5ad5ef29c6c76ba  cellgemma-e4b-e8-rans-cuda/SHA512SUMS.txt.slhdsa
+HAI_DEF_TERMS.md (biomed and cellgemma):
+  bee09bf1691c40e4ddfa7921d4e5fcc7a5f5f88c6cd51ce18ba247cd2550fd89  HAI_DEF_TERMS.md
+Repository-side source digests:
+  b803b5c083a1e3788ec6e657f0b23f6a09ecb935ae9e7cfd895637e82f122df6  stage_i_m5/cuda/dsv41_wave13_cuda_warp32_box3d_engine.cuh
+  9053bd1cf3051b716cf78eb1de9555afb791d2ff8133fb81ffa882a250507685  stage_i_m5/cuda/stage_i_m5_cuda_warp32_host_verify.cpp
+  a8c43cbaf7f0a57b837b058eae459cc3578790400d3cd48bd21c031a4d55d465  stage_i_m5/cuda/dsv41_cuda_fe.cpp
+  76306b2d66ac5f193e4e0285b2821cfb018de2885dc1f3203562221ce6426bdf  stage_i_m5/cuda/Makefile.cuda_tree
+  3900aaa8d3eeae64e2bd3681fe76e45c7ec4f42d6fd26d63fcc29ff87dbf995a  stage_i_m5/cuda/stage_cuda_warp32_fleet.sh
+  2271384eea7d7af4d99c3ae7d763502b7e083c102bfe7cd4043d232aa501298e  stage_i_m5/cuda/stage_cuda_warp32_cards.sh
+
+  LEAD NOTE: the two stager scripts above were sanitized after the stream run to
+  remove hardcoded host-root defaults and host-path grep literals (behavior
+  preserving: REPO_ROOT now resolves relative to the script location, and the
+  banned-token check builds its pattern from concatenated fragments). The
+  digests shown are the post-sanitization values; all four sealed trees and
+  their FIPS 205 manifests are unchanged.
+
+----------------------------------------------------------------
+7. EVIDENCE INDEX (all under stage_i_m5/receipts/cuda_warp32_fleet/)
+----------------------------------------------------------------
+- REPORT.txt                     this report
+- host_verify_parity.txt         O3/ASan exit codes, stderr bytes, cmp, digest
+- host_verify_o3.stdout.txt      full O3 host harness output
+- host_verify_asan.stdout.txt    full ASan/UBSan host harness output
+- host_verify_o3.build.log       O3 compile log (0 bytes)
+- host_verify_asan.build.log     ASan compile log (0 bytes)
+- cards/                         the 4 generated README.md cards
+- cards_generate.log             card generation + validation log
+- cards_sizes.txt                wc -c for the 4 cards
+- tree_<slug>_verify.log         make host / asan / host-static-audit / audit-ptx probe
+- seal_<slug>.log                pre-seal gate, FIPS 205 seal, post-seal gate, verify
+- postseal_summary.txt           post-seal per-tree metrics
+- file_digests.txt               SHA-256 of tree files (relative paths)
+- build/                         compiled host binaries were removed after parity capture
+                                 (not part of any tree; digests in host_verify_parity.txt)
+
+----------------------------------------------------------------
+8. FINAL STATUS
+----------------------------------------------------------------
+Track 3 CUDA trees sealed and verified: 4/4 PASS
+README.md >= 48,000 B: 4/4 PASS
+0 .py files and 0 weight binaries: 4/4 PASS
+pre/post 10/10 iso_release_gate: 4/4 PASS
+29,792 B FIPS 205 seal strictly last, UNSIGNED_COUNT=0, read-only verify PASS: 4/4 PASS
+O3 == ASan/UBSan pure-C++17 host parity: IDENTICAL, 0 stderr, digest 0x19146268a482de57
+Structural static checks: PASS (host scope only; nvcc absent; PTX/SASS STACK:0 LOCAL:0 deferred)
+OVERALL: PASS

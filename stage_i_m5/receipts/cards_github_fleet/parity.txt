@@ -1,0 +1,22 @@
+=== O3 vs ASan parity (26-gate real run) ===
+stdout: IDENTICAL
+json: IDENTICAL
+O3 exit=0 stderr_bytes=0
+ASan exit=0 stderr_bytes=0
+O3 stdout sha256: 1ee920bed231b10ba8da64fcea102f3f5143d5d6ce188aa087080a95c0a3d38a
+O3 json   sha256: c18dc290c2aebd9f21fa19638f0068f16715d14dc4882e528e7161c39c8e5dea
+ASan stdout sha256: 1ee920bed231b10ba8da64fcea102f3f5143d5d6ce188aa087080a95c0a3d38a
+ASan json   sha256: c18dc290c2aebd9f21fa19638f0068f16715d14dc4882e528e7161c39c8e5dea
+sanitizer_findings=0
+
+=== Backward compatibility (25-gate, --stage-i-m5-receipt omitted) ===
+stdout baseline vs new O3: IDENTICAL
+json baseline vs new O3: IDENTICAL
+stdout baseline vs new ASan: IDENTICAL
+json baseline vs new ASan: IDENTICAL
+baseline exit=0 stderr_bytes=0
+new O3   exit=0 stderr_bytes=0
+new ASan exit=0 stderr_bytes=0
+backward stdout sha256: 3b7d35b8231a152841a2032fb68b9a3729b5e6d87d8440cd68f9bed7f1c72cf7
+backward json   sha256: 9bc094ca4df9e2003a0146771c7e4c2230d134c6e39774852fa7416843434ae5
+sanitizer_findings_asan=0

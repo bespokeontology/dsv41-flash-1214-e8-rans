@@ -1,0 +1,83 @@
+STAGE I-M5 (CA-21E) STATUTORY VERIFIER AND FLEET - EXACT COMMANDS AND RESULTS
+Repo root: <REPO_ROOT> (branch stage-h-native-e8-rans, baseline 0836e39)
+Test binaries: /dev/shm/ca_verifier_m5/ (bin/california_statutory_verifier rebuilt by lead at 10:49 and byte-identical to the O3 build)
+All commands below run from <REPO_ROOT>. Zero Python in the verifier/control path.
+
+0. PRE-CHANGE BASELINE CAPTURE (before editing tools/california_statutory_verifier.cpp)
+   git show HEAD:tools/california_statutory_verifier.cpp > /dev/shm/ca_verifier_m5/baseline_source.cpp
+   g++ -std=c++17 -O3 -Wall -Wextra -Werror -Wno-unused-parameter \
+       -ffile-prefix-map=$(pwd)=. -fmacro-prefix-map=$(pwd)=. -fPIE -pie \
+       -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread \
+       /dev/shm/ca_verifier_m5/baseline_source.cpp -o /dev/shm/ca_verifier_m5/baseline_o3 -lz
+   exit=0, stderr_bytes=0
+   sha256(baseline_o3) = 43cf0b823cbb55117c79ede059d079ee8208c2da6ae8c7ce17cb6516dd85381b
+
+1. O3 BUILD (new source; build_o3.stderr.txt is 0 B)
+   g++ -std=c++17 -O3 -Wall -Wextra -Werror -Wno-unused-parameter -ffp-contract=off \
+       -ffile-prefix-map=$(pwd)=. -fmacro-prefix-map=$(pwd)=. -fPIE -pie \
+       -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread \
+       tools/california_statutory_verifier.cpp -o /dev/shm/ca_verifier_m5/ca_verifier_m5_o3 -lz
+   exit=0, stderr_bytes=0
+   sha256 = 3e1d54847db94fd0166767e12440007e39ea1b88dee33e074d97a9018aa75f7a
+   source sha256 = 1c347c743e72a02618d132c2ea72ab76ba92dc142e3926f7cd29275efa85d3b3
+   (bin/california_statutory_verifier sha256 = 3e1d54847db94fd0166767e12440007e39ea1b88dee33e074d97a9018aa75f7a, lead rebuild)
+
+2. ASAN/UBSAN BUILD (new source; build_asan.stderr.txt is 0 B)
+   g++ -std=c++17 -O1 -g -ffp-contract=off -fsanitize=address,undefined \
+       -fno-sanitize-recover=all -fno-omit-frame-pointer -Wall -Wextra -Werror \
+       -Wno-unused-parameter -ffile-prefix-map=$(pwd)=. -fmacro-prefix-map=$(pwd)=. \
+       -fPIE -pie -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread \
+       tools/california_statutory_verifier.cpp -o /dev/shm/ca_verifier_m5/ca_verifier_m5_asan -lz
+   exit=0, stderr_bytes=0
+   sha256 = 3871b97071ef53d8171d6152b31b7d0cab97c2c2940b237ef85d3db0dab93126
+   All ASan runs executed under: ulimit -s 8192
+
+3. REAL COMBINED RUN (26 gates; existing receipts + M4 receipt + M5 receipt; O3 and ASan)
+   bash stage_i_m5/receipts/cards_github_fleet/run_real.sh
+   Inputs:
+     --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md
+     --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json
+     --dhf-zip iso-audit-pack/dhf/dsh-session-dsv41-1214-wave13-stage-i-joint-m2-m2b-m3-sanitized.zip --require-dhf-zip
+     --stage-h1-clinical-receipt iso-audit-pack/receipts/stage_h1_clinical_bf16_vs_e8_rans4_vs_e8_rans3_receipt.json
+     --stage-h2-receipt iso-audit-pack/receipts/stage_h2_dsv41_native_e8_rans_receipt.json
+     --stage-h-nx-receipt iso-audit-pack/receipts/stage_h_nx_venkov_cvar_metrology_receipt.json
+     --stage-i-m1-receipt iso-audit-pack/receipts/stage_i_m1_continuous_batch_receipt.json
+     --stage-i-m2-receipt iso-audit-pack/receipts/stage_i_m2_engram_sdma_receipt.json
+     --stage-i-m2b-receipt iso-audit-pack/receipts/stage_i_m2b_ca21s_ca21a1_receipt.json
+     --stage-i-m3-receipt iso-audit-pack/receipts/stage_i_m3_p150a_eth_watchdog_receipt.json
+     --stage-i-m4-receipt iso-audit-pack/receipts/stage_i_m4_kvblk_v3_kdl_lean4_receipt.json
+     --stage-i-m5-receipt iso-audit-pack/receipts/stage_i_m5_wave13_1to1_github_fleet_receipt.json
+   O3:   exit=0 stderr_bytes=0, 26/26 PASS, M5 gate 36/36 checks, 30 keys, crosswalk 23
+   ASan: same command with ca_verifier_m5_asan under ulimit -s 8192
+         exit=0 stderr_bytes=0, 26/26 PASS
+   stdout and JSON byte-identical O3 vs ASan (cmp -s IDENTICAL; parity.txt)
+
+4. BACKWARD-COMPAT RUN (25 gates; same existing receipts + M4 receipt, --stage-i-m5-receipt OMITTED)
+   baseline_o3, new O3, and new ASan each run with the existing receipt set above and
+   --json stage_i_m5/receipts/cards_github_fleet/{baseline_existing_set,backward_compat_o3,backward_compat_asan}/receipt.json
+   baseline: exit=0 stderr_bytes=0, 25/25 PASS
+   new O3:   exit=0 stderr_bytes=0, 25/25 PASS
+   new ASan: exit=0 stderr_bytes=0, 25/25 PASS
+   stdout and JSON byte-identical to baseline for both new builds (backward_compat_diff in parity.txt)
+   crosswalk count with M4 only = 23 (and 22 with neither flag, unchanged)
+
+5. NEGATIVE CONTROLS (zero Python; 12 distinct tampered receipts)
+   bash stage_i_m5/receipts/cards_github_fleet/generate_controls.sh
+   VERIFIER_BIN=/dev/shm/ca_verifier_m5/ca_verifier_m5_o3 \
+       bash stage_i_m5/receipts/cards_github_fleet/run_controls.sh
+   ( ulimit -s 8192 && VERIFIER_BIN=/dev/shm/ca_verifier_m5/ca_verifier_m5_asan \
+       RUN_SUFFIX=_asan bash stage_i_m5/receipts/cards_github_fleet/run_controls.sh )
+   O3:   12/12 rejected (exit 1, CA-21E gate FAIL, expected check in stderr, JSON overall_pass=false)
+   ASan: 12/12 rejected, zero sanitizer findings
+   valid real receipt PASS; missing path arg exit 2; nonexistent path exit 1
+   (controls_matrix.tsv, controls_run.log, controls_matrix_asan.tsv, controls_run_asan.log)
+
+6. CARDS AND TREES
+   bash stage_i_m5/receipts/cards_github_fleet/build_cards.sh
+   bash stage_i_m5/receipts/cards_github_fleet/stage_track1_trees.sh
+   Each of the 6 trees: pre-seal iso_release_gate 10/10 PASS, FIPS 205 seal 29,792 B strictly last,
+   post-seal read-only iso_release_gate 10/10 PASS, FIPS read-only verify UNSIGNED_COUNT=0 STATUS=PASS.
+
+7. TRACKED BINARY
+   bin/california_statutory_verifier was rebuilt by the lead from this patched source; the O3 test
+   binary built here is byte-identical to it. Test binaries remain in /dev/shm/ca_verifier_m5/.

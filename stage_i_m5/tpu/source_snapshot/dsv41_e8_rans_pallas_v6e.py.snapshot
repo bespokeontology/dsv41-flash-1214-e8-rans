@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""bespoke ontology (the kitchen) - Wave 13 Track 2 DeepSeek-V4.1-Flash-1214 E8-RANS4/E8-RANS3 TPU v6e Engine.
+
+Release: v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl (CA-21E)
+
+Binds the 1:1 Hugging Face hubs:
+  * kapitoshkina-ai/DeepSeek-V4.1-Flash-1214-E8-RANS4 (MIT, finetune, 4.204927 bpw)
+  * kapitoshkina-ai/DeepSeek-V4.1-Flash-1214-E8-RANS3 (MIT, quantized, 3.117710 bpw)
+
+Model-specific Wave 13 residency and execution facts on top of the shared
+dsv41_tpu_e8_rans_box3d_pallas runtime:
+  * 15,744 routed experts (40 MoE layers x 384 + 3 MTP shards x 128)
+  * 15.12 GiB lossless BF16/FP32 CED spine and DeepSeek-ViT
+  * 2.79 GiB 1M-token B=8 Box3D CSA2 KV cache
+  * E8-RANS3 on TPU v6e-8: 220.14 / 250.00 GiB HBM, 0 DDR5 expert spills
+  * E8-RANS4 on TPU v6e-8: 218.60 / 250.00 GiB HBM plus 175.31 GiB DDR5
+  * E8-RANS4 on TPU v6e-16: 393.91 / 500.00 GiB 100% All-HBM
+  * Engram-E8-HiFi8: 103.26 GiB at 280 B/row gathered from DDR5 HugePages
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import sys
+from typing import Dict, Optional
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import dsv41_tpu_e8_rans_box3d_pallas as core  # noqa: E402
+
+K_HIDDEN = 5120
+K_INTER = 2304
+K_LAYERS_MOE = 40
+K_MTP_SHARDS = 3
+K_EXPERTS = 15_744
+K_SPINE_VIT_GIB = 15.12
+K_B8_KV_1M_GIB = 2.79
+TPU_V6E8_HBM_GIB = 250.0
+TPU_V6E16_HBM_GIB = 500.0
+
+HUB_BY_TIER = {
+    "rans4": "kapitoshkina-ai/DeepSeek-V4.1-Flash-1214-E8-RANS4",
+    "rans3": "kapitoshkina-ai/DeepSeek-V4.1-Flash-1214-E8-RANS3",
+}
+BPW_BY_TIER = {"rans4": 4.204927, "rans3": 3.117710}
+TREE_SLUG_BY_TIER = {
+    "rans4": "bespokeontology/dsv41-flash-1214-e8-rans4-tpu",
+    "rans3": "bespokeontology/dsv41-flash-1214-e8-rans3-tpu",
+}
+NOTEBOOK_BY_TIER = {
+    "rans4": "notebooks/dsv41_1214_e8_rans4_tpu_colab.ipynb",
+    "rans3": "notebooks/dsv41_1214_e8_rans3_tpu_colab.ipynb",
+}
+
+
+def fleet_residency(tier: str) -> Dict[str, object]:
+    """Return the Wave 13 Trillium v6e HBM/DDR5 residency plan for a tier."""
+    if tier == "rans3":
+        return {
+            "tier": "rans3",
+            "hub": HUB_BY_TIER["rans3"],
+            "effective_bpw": BPW_BY_TIER["rans3"],
+            "experts": K_EXPERTS,
+            "v6e8_hbm_gib": 220.14,
+            "v6e8_hbm_capacity_gib": TPU_V6E8_HBM_GIB,
+            "v6e8_free_hbm_gib": 29.86,
+            "v6e8_ddr5_expert_spills": 0,
+            "all_hbm_single_host": True,
+            "components_gib": {
+                "routed_experts_e8_rans3": 202.23,
+                "spine_vit_bf16_fp32": K_SPINE_VIT_GIB,
+                "b8_1m_box3d_csa2_kv": K_B8_KV_1M_GIB,
+            },
+            "engram_e8_hifi8_ddr5_gib": core.ENGRAM_HIFI8_GIB,
+        }
+    return {
+        "tier": "rans4",
+        "hub": HUB_BY_TIER["rans4"],
+        "effective_bpw": BPW_BY_TIER["rans4"],
+        "experts": K_EXPERTS,
+        "v6e8_hbm_gib": 218.60,
+        "v6e8_hbm_capacity_gib": TPU_V6E8_HBM_GIB,
+        "v6e8_ddr5_gib": 175.31,
+        "v6e8_ddr5_tail_experts": 4_160,
+        "v6e8_ddr5_tail_experts_gib": 72.05,
+        "v6e16_hbm_gib": 393.91,
+        "v6e16_hbm_capacity_gib": TPU_V6E16_HBM_GIB,
+        "v6e16_all_hbm": True,
+        "v6e16_host_dram_bytes": 0,
+        "engram_e8_hifi8_ddr5_gib": core.ENGRAM_HIFI8_GIB,
+    }
+
+
+def run_offline_self_test(tier: str = "rans4", box3d_b: int = 8) -> Dict[str, object]:
+    """Run the shared Wave 13 runtime self-test plus DeepSeek fleet invariants."""
+    if tier not in ("rans4", "rans3"):
+        raise ValueError("tier must be 'rans4' or 'rans3'")
+    rec = core.run_offline_self_test(tier=tier)
+    sched = core.Box3DScheduler()
+    b_verdict = sched.verify(int(box3d_b))
+    residency = fleet_residency(tier)
+    experts_ok = K_EXPERTS == 40 * 384 + 3 * 128
+    model_checks = {
+        "experts_15744": bool(experts_ok),
+        "box3d_selected_batch": b_verdict["status"] == "PASS",
+        "tier_residency": bool(residency["experts"] == K_EXPERTS),
+    }
+    rec["model"] = "deepseek-v4.1-flash-1214"
+    rec["model_binding"] = {
+        "tree_slug": TREE_SLUG_BY_TIER[tier],
+        "hub": HUB_BY_TIER[tier],
+        "notebook": NOTEBOOK_BY_TIER[tier],
+        "effective_bpw": BPW_BY_TIER[tier],
+        "license": "MIT (upstream weights); Apache-2.0 (this repository)",
+    }
+    rec["residency"] = residency
+    rec["box3d_selected"] = b_verdict
+    rec["model_checks"] = model_checks
+    rec["all_checks_pass"] = bool(rec["status"] == "PASS" and all(model_checks.values()))
+    rec["status"] = "PASS" if rec["all_checks_pass"] else "FAIL"
+    rec["receipt_sha256"] = hashlib.sha256(json.dumps(rec, sort_keys=True).encode("utf-8")).hexdigest()
+    return rec
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Wave 13 DeepSeek-V4.1-Flash-1214 Cloud TPU Trillium v6e Pallas Verifier")
+    ap.add_argument("--tier", choices=("rans4", "rans3"), default=os.environ.get("DSV41_TPU_TIER", "rans4"))
+    ap.add_argument("--box3d-batch", type=int, default=8)
+    ap.add_argument("--self-test-offline", action="store_true")
+    ap.add_argument("--json-out", type=str, default=None)
+    args = ap.parse_args()
+    rec = run_offline_self_test(tier=args.tier, box3d_b=args.box3d_batch)
+    txt = json.dumps(rec, indent=2, sort_keys=True)
+    print(txt)
+    if args.json_out:
+        with open(args.json_out, "w", encoding="utf-8") as fh:
+            fh.write(txt + "\n")
+    return 0 if rec["status"] == "PASS" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

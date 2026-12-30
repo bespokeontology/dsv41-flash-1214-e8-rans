@@ -1,0 +1,46 @@
+# Fail-closed control matrix (O3 binary) - CA-21A gate
+control=ctl_all_pass_false exit=1 ca21a_fail_line=1 stderr_fail_lines=2
+  [CA-STAGE-I-M1-GATE] status=FAIL receipt=stage_i_m1/receipts/verifier/controls/ctl_all_pass_false.json checks_passed=29/30 top_level_keys=24 sha512_prefix=af7ac8666ee2 stage=failed status=FAIL
+    [CA-STAGE-I-M1-FAIL] all_pass_eq_true: all_pass=false
+control=ctl_asan_false exit=1 ca21a_fail_line=1 stderr_fail_lines=2
+  [CA-STAGE-I-M1-GATE] status=FAIL receipt=stage_i_m1/receipts/verifier/controls/ctl_asan_false.json checks_passed=29/30 top_level_keys=24 sha512_prefix=74a5b363bd9d stage=failed status=FAIL
+    [CA-STAGE-I-M1-FAIL] asan_o3_byte_identical_eq_true: asan_o3_byte_identical=false
+control=ctl_b1_vs_b4_ulp_1 exit=1 ca21a_fail_line=1 stderr_fail_lines=2
+  [CA-STAGE-I-M1-GATE] status=FAIL receipt=stage_i_m1/receipts/verifier/controls/ctl_b1_vs_b4_ulp_1.json checks_passed=29/30 top_level_keys=24 sha512_prefix=ceba071e8066 stage=failed status=FAIL
+    [CA-STAGE-I-M1-FAIL] b1_vs_b4_max_ulp_diff_eq_0: b1_vs_b4_max_ulp_diff=1
+control=ctl_batched_ratio_1_09 exit=1 ca21a_fail_line=1 stderr_fail_lines=2
+  [CA-STAGE-I-M1-GATE] status=FAIL receipt=stage_i_m1/receipts/verifier/controls/ctl_batched_ratio_1_09.json checks_passed=29/30 top_level_keys=24 sha512_prefix=0408eba41caf stage=failed status=FAIL
+    [CA-STAGE-I-M1-FAIL] batched_b4_wait_to_service_ratio_le_1_08: batched_b4_wait_to_service_ratio=1.09 (expected finite in [0.0, 1.08])
+control=ctl_clopper_0_90 exit=1 ca21a_fail_line=1 stderr_fail_lines=2
+  [CA-STAGE-I-M1-GATE] status=FAIL receipt=stage_i_m1/receipts/verifier/controls/ctl_clopper_0_90.json checks_passed=29/30 top_level_keys=24 sha512_prefix=91e553d0af9b stage=failed status=FAIL
+    [CA-STAGE-I-M1-FAIL] clopper_pearson_95_lcb_valid: clopper_pearson_95_lcb=0.9 (expected 0.05^(1/32)=0.910631801 within 1e-6, >= 0.910632 - 1e-6)
+control=ctl_extra_key exit=1 ca21a_fail_line=1 stderr_fail_lines=3
+  [CA-STAGE-I-M1-GATE] status=FAIL receipt=stage_i_m1/receipts/verifier/controls/ctl_extra_key.json checks_passed=28/30 top_level_keys=25 sha512_prefix=557ffc9373bc stage=failed status=FAIL
+    [CA-STAGE-I-M1-FAIL] top_level_key_count_eq_24: top_level_keys=25 (expected 24)
+    [CA-STAGE-I-M1-FAIL] no_unexpected_keys: unexpected=unexpected_extra_key
+control=ctl_fifo_2_99 exit=1 ca21a_fail_line=1 stderr_fail_lines=2
+  [CA-STAGE-I-M1-GATE] status=FAIL receipt=stage_i_m1/receipts/verifier/controls/ctl_fifo_2_99.json checks_passed=29/30 top_level_keys=24 sha512_prefix=7d8f4f76697e stage=failed status=FAIL
+    [CA-STAGE-I-M1-FAIL] fifo_b1_wait_to_service_ratio_ge_3_0: fifo_b1_wait_to_service_ratio=2.99 (expected finite >= 3.0)
+control=ctl_malformed_truncated exit=1 ca21a_fail_line=1 stderr_fail_lines=2
+  [CA-STAGE-I-M1-GATE] status=FAIL receipt=stage_i_m1/receipts/verifier/controls/ctl_malformed_truncated.json checks_passed=0/1 top_level_keys=0 sha512_prefix=9f61d8774e98 stage=failed status=FAIL
+    [CA-STAGE-I-M1-FAIL] receipt_valid_json: invalid JSON: expected object key string at byte 57
+control=ctl_missing_key_overlaps exit=1 ca21a_fail_line=1 stderr_fail_lines=4
+  [CA-STAGE-I-M1-GATE] status=FAIL receipt=stage_i_m1/receipts/verifier/controls/ctl_missing_key_overlaps.json checks_passed=27/30 top_level_keys=23 sha512_prefix=6a068d56a355 stage=failed status=FAIL
+    [CA-STAGE-I-M1-FAIL] top_level_key_count_eq_24: top_level_keys=23 (expected 24)
+    [CA-STAGE-I-M1-FAIL] required_keys_present: missing=cross_slot_page_overlaps
+    [CA-STAGE-I-M1-FAIL] cross_slot_page_overlaps_eq_0: cross_slot_page_overlaps=missing
+control=ctl_mutants_killed_31 exit=1 ca21a_fail_line=1 stderr_fail_lines=3
+  [CA-STAGE-I-M1-GATE] status=FAIL receipt=stage_i_m1/receipts/verifier/controls/ctl_mutants_killed_31.json checks_passed=28/30 top_level_keys=24 sha512_prefix=541041046560 stage=failed status=FAIL
+    [CA-STAGE-I-M1-FAIL] mutants_killed_eq_32: mutants_killed=31
+    [CA-STAGE-I-M1-FAIL] mutants_killed_eq_mutants_total: mutants_killed=31 vs mutants_total=32 (expected 32 == 32, zero escapes)
+control=ctl_non_scalar_b_max_slots exit=1 ca21a_fail_line=1 stderr_fail_lines=3
+  [CA-STAGE-I-M1-GATE] status=FAIL receipt=stage_i_m1/receipts/verifier/controls/ctl_non_scalar_b_max_slots.json checks_passed=28/30 top_level_keys=24 sha512_prefix=b1e4316006af stage=failed status=FAIL
+    [CA-STAGE-I-M1-FAIL] all_values_flat_scalars: non_scalar=b_max_slots
+    [CA-STAGE-I-M1-FAIL] b_max_slots_eq_8: b_max_slots=not-a-number
+control=ctl_wrong_type_b_max_slots exit=1 ca21a_fail_line=1 stderr_fail_lines=2
+  [CA-STAGE-I-M1-GATE] status=FAIL receipt=stage_i_m1/receipts/verifier/controls/ctl_wrong_type_b_max_slots.json checks_passed=29/30 top_level_keys=24 sha512_prefix=abe170cf244e stage=failed status=FAIL
+    [CA-STAGE-I-M1-FAIL] b_max_slots_eq_8: b_max_slots=not-a-number
+--- missing CLI argument control ---
+control=ctl_missing_cli_arg exit=2 stderr=[CA-STATUTORY-FAIL] --stage-i-m1-receipt requires a receipt path argument
+--- nonexistent path control ---
+control=ctl_nonexistent_path exit=1 gate=[CA-STAGE-I-M1-GATE] status=FAIL receipt=stage_i_m1/receipts/verifier/controls/does_not_exist.json checks_passed=0/1 top_level_keys=0 sha512_prefix=not-supplied stage=failed status=FAIL

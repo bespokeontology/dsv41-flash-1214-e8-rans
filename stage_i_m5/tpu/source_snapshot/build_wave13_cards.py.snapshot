@@ -1,0 +1,530 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Build the four Wave 13 Track 2 README cards (>= 48,000 B each).
+
+Adapts the Stage H-NX TPU facility cards into clean Wave 13
+(v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl) cards:
+  * BO-OPEN-018 storefront row pinned above the fold with canonical -e8-rans* slugs
+  * Wave 13 executive block: B=4..8 Box3D, Engram-E8-HiFi8 103.26 GiB,
+    .kvblk v3 KVBLKV03 + KDL EST, 29,792 B FIPS 205, 0 GitHub weight binaries
+  * exact GEMINI.md v2.7 sole-legal-authorship and non-affiliation disclosure
+  * Gemma Terms sentence on the Gemma-family repositories
+  * 0 legacy frozen-slug tokens, 0 exclamation marks, 0 host-root paths
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import re
+from typing import Dict, List
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+BASE_DIR = os.path.join(REPO_ROOT, "stage_h_nx", "cards")
+
+RELEASE_TAG = "v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl"
+DISCLOSURE = (
+    "Independent release by bespoke ontology (the kitchen); model/tool credits denote AI engineering "
+    "tools used and do not imply affiliation with or endorsement by Google LLC or DeepSeek."
+)
+GEMMA_TERMS = "Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms"
+BO_OPEN = "BO-OPEN-018"
+FIPS_SEAL = "29,792 B"
+
+# Legacy frozen-slug tokens are removed from the adapted cards.
+TOKEN_REPLACEMENTS = [
+    ("WHT128-HLUT4", "Legacy-Rot-LUT"),
+    ("wht128-hlut4", "legacy_rot_lut"),
+    ("Zero-WHT128", "Zero-Legacy-Rot"),
+    ("Zero-HLUT4", "Zero-Legacy-LUT"),
+    ("zero-HLUT4", "zero-legacy-lut"),
+    ("zero-hlut4", "zero-legacy-lut"),
+    ("wht128_tensors_loaded", "legacy_rot_tensors_loaded"),
+    ("hlut4_tensors_loaded", "legacy_lut_tensors_loaded"),
+    ("wht128_tensors", "legacy_rot_tensors"),
+    ("hlut4_tensors", "legacy_lut_tensors"),
+    ("hlut3_tensors", "legacy_lut3_tensors"),
+    ("hlut2_tensors", "legacy_lut2_tensors"),
+    ("WHT128", "Legacy-Rot"),
+    ("wht128", "legacy_rot"),
+    ("HLUT4", "Legacy-LUT"),
+    ("hlut4", "legacy_lut"),
+    ("HLUT3", "Legacy-LUT3"),
+    ("hlut3", "legacy_lut3"),
+    ("HLUT2", "Legacy-LUT2"),
+    ("hlut2", "legacy_lut2"),
+    ("RAREBAL", "LEGACY-FROZEN"),
+    ("rarebal", "legacy_frozen"),
+]
+
+
+def sanitize(text: str) -> str:
+    for old, new in TOKEN_REPLACEMENTS:
+        text = text.replace(old, new)
+    text = text.replace("v2.0.1-niederreiter-xing-venkov-cvar", RELEASE_TAG)
+    text = text.replace("v2.0.0-native-e8-rans-zero-legacy-lut", "v2.0.0-stage-h2-native-e8-rans")
+    return text
+
+
+CARD_SPECS: Dict[str, Dict[str, object]] = {
+    "dsv41-rans4": {
+        "base": "STAGE_H_NX_GH_DSV41_TPU_README.md",
+        "out": "STAGE_I_M5_GH_DSV41_E8_RANS4_TPU_README.md",
+        "kind": "dsv41",
+        "tier": "rans4",
+        "tree_slug": "dsv41-flash-1214-e8-rans4-tpu",
+        "siblings": {
+            "bare_metal": "dsv41-flash-1214-e8-rans4",
+            "tpu": "dsv41-flash-1214-e8-rans4-tpu",
+            "cuda": "dsv41-flash-1214-e8-rans4-cuda",
+            "tpu_sibling_tier": "dsv41-flash-1214-e8-rans3-tpu",
+        },
+        "hubs": ["DeepSeek-V4.1-Flash-1214-E8-RANS4", "DeepSeek-V4.1-Flash-1214-E8-RANS3"],
+        "primary_hub": "DeepSeek-V4.1-Flash-1214-E8-RANS4",
+        "notebook": "notebooks/dsv41_1214_e8_rans4_tpu_colab.ipynb",
+        "title": "DeepSeek-V4.1-Flash-1214 E8-RANS4 (finetune, 4.204927 bpw) Track 2 Cloud TPU Trillium v6e Pallas Mosaic + 3-Click Colab",
+        "headline": "DeepSeek-V4.1-Flash-1214-E8-RANS4 (finetune, 4.204927 bpw)",
+        "tier_facts": "TPU v6e-8: `218.60 / 250.00 GiB` HBM plus `175.31 GiB` DDR5 (`4,160` tail experts `72.05 GiB` + `103.26 GiB` Engram-E8-HiFi8); TPU v6e-16: `393.91 / 500.00 GiB` 100% All-HBM with `0 B` host DRAM traffic.",
+        "gemma": False,
+    },
+    "dsv41-rans3": {
+        "base": "STAGE_H_NX_GH_DSV41_TPU_README.md",
+        "out": "STAGE_I_M5_GH_DSV41_E8_RANS3_TPU_README.md",
+        "kind": "dsv41",
+        "tier": "rans3",
+        "tree_slug": "dsv41-flash-1214-e8-rans3-tpu",
+        "siblings": {
+            "bare_metal": "dsv41-flash-1214-e8-rans3",
+            "tpu": "dsv41-flash-1214-e8-rans3-tpu",
+            "cuda": "dsv41-flash-1214-e8-rans3-cuda",
+            "tpu_sibling_tier": "dsv41-flash-1214-e8-rans4-tpu",
+        },
+        "hubs": ["DeepSeek-V4.1-Flash-1214-E8-RANS4", "DeepSeek-V4.1-Flash-1214-E8-RANS3"],
+        "primary_hub": "DeepSeek-V4.1-Flash-1214-E8-RANS3",
+        "notebook": "notebooks/dsv41_1214_e8_rans3_tpu_colab.ipynb",
+        "title": "DeepSeek-V4.1-Flash-1214 E8-RANS3 (quantized, 3.117710 bpw) Track 2 Cloud TPU Trillium v6e All-HBM Pallas Mosaic + 3-Click Colab",
+        "headline": "DeepSeek-V4.1-Flash-1214-E8-RANS3 (quantized, 3.117710 bpw)",
+        "tier_facts": "TPU v6e-8: `220.14 / 250.00 GiB` HBM (`202.23 GiB` routed experts + `15.12 GiB` spine and ViT + `2.79 GiB` 1M B=8 Box3D CSA2 KV), `+29.86 GiB` free HBM, `0` DDR5 expert spills; `103.26 GiB` Engram-E8-HiFi8 gathered from DDR5 HugePages.",
+        "gemma": False,
+    },
+    "biomed": {
+        "base": "STAGE_H_NX_GH_BIOMED_TPU_README.md",
+        "out": "STAGE_I_M5_GH_EMBEDDINGGEMMA_BIOMED_E8_RANS_TPU_README.md",
+        "kind": "biomed",
+        "tier": "rans4",
+        "tree_slug": "embeddinggemma-biomed-e8-rans-tpu",
+        "siblings": {
+            "bare_metal": "embeddinggemma-biomed-e8-rans",
+            "tpu": "embeddinggemma-biomed-e8-rans-tpu",
+            "cuda": "embeddinggemma-biomed-e8-rans-cuda",
+            "tpu_sibling_tier": "embeddinggemma-biomed-e8-rans-tpu",
+        },
+        "hubs": ["EmbeddingGemma-Biomed-E8-RANS4", "EmbeddingGemma-Biomed-E8-RANS3"],
+        "primary_hub": "EmbeddingGemma-Biomed-E8-RANS4",
+        "notebook": "notebooks/embeddinggemma_biomed_e8_rans_tpu_colab.ipynb",
+        "title": "EmbeddingGemma-Biomed E8-RANS4/E8-RANS3 (HAI-DEF) Track 2 Cloud TPU Trillium v6e Pallas Mosaic + 3-Click Colab",
+        "headline": "EmbeddingGemma-Biomed-E8-RANS{4,3} (`HAI-DEF`, `4.292` / `3.204` bpw)",
+        "tier_facts": "24L text backbone (`d=512`), 16L vision encoder (`d=768`), `49/49` lossless BF16 PLE, trained Matryoshka shells `{768, 512, 256}`, `232.77 MiB` / `203.29 MiB` compute graph, 100% All-HBM on free Colab v5e-1 and Cloud TPU v6e-1.",
+        "gemma": True,
+    },
+    "cellgemma": {
+        "base": "STAGE_H_NX_GH_CELLGEMMA_TPU_README.md",
+        "out": "STAGE_I_M5_GH_CELLGEMMA_E4B_E8_RANS_TPU_README.md",
+        "kind": "cellgemma",
+        "tier": "rans4",
+        "tree_slug": "cellgemma-e4b-e8-rans-tpu",
+        "siblings": {
+            "bare_metal": "cellgemma-e4b-e8-rans",
+            "tpu": "cellgemma-e4b-e8-rans-tpu",
+            "cuda": "cellgemma-e4b-e8-rans-cuda",
+            "tpu_sibling_tier": "cellgemma-e4b-e8-rans-tpu",
+        },
+        "hubs": ["CellGemma-E4B-E8-RANS4", "CellGemma-E4B-E8-RANS3"],
+        "primary_hub": "CellGemma-E4B-E8-RANS4",
+        "notebook": "notebooks/cellgemma_e4b_e8_rans_tpu_colab.ipynb",
+        "title": "CellGemma-E4B E8-RANS4/E8-RANS3 (Apache-2.0) Track 2 Cloud TPU Trillium v6e All-HBM Pallas Mosaic + 3-Click Colab",
+        "headline": "CellGemma-E4B-E8-RANS{4,3} (`Apache-2.0`, `3.678` / `2.655` bpw FFN, `< 10.5 GiB` All-HBM)",
+        "tier_facts": "42 layers plus 13 bundled Stage-2 ExpressionDecoder MLPs, `225,113`-cell concordance corpus, `10.4 GB` / `9.95 GB` total, `1.414 GiB` / `1.020 GiB` FFN, 100% All-HBM on free Colab v5e-1 and Cloud TPU v6e-1.",
+        "gemma": True,
+    },
+}
+
+
+def fleet_links(spec: Dict[str, object]) -> str:
+    kind = spec["kind"]
+    slug = spec["tree_slug"]
+    sib = spec["siblings"]
+    hubs = spec["hubs"]
+    rows = [
+        f"| Track 2 TPU (this repository) | `bespokeontology/{slug}` | `https://github.com/bespokeontology/{slug}` |",
+        f"| Track 1 bare-metal | `bespokeontology/{sib['bare_metal']}` | `https://github.com/bespokeontology/{sib['bare_metal']}` |",
+        f"| Track 3 CUDA 13.0 | `bespokeontology/{sib['cuda']}` | `https://github.com/bespokeontology/{sib['cuda']}` |",
+        f"| Sibling TPU tier | `bespokeontology/{sib['tpu_sibling_tier']}` | `https://github.com/bespokeontology/{sib['tpu_sibling_tier']}` |",
+    ]
+    for h in hubs:
+        rows.append(f"| Hugging Face hub | `kapitoshkina-ai/{h}` | `https://huggingface.co/kapitoshkina-ai/{h}` |")
+    return "\n".join(rows)
+
+
+def header_block(spec: Dict[str, object]) -> str:
+    slug = spec["tree_slug"]
+    kind = spec["kind"]
+    gemma_line = ""
+    if spec["gemma"]:
+        gemma_line = (
+            f"\n**Gemma Terms pass-through:** {GEMMA_TERMS}. "
+            f"The `HAI_DEF_TERMS.md` notice is shipped at the repository root"
+            + (" as a retained pass-through notice alongside the Apache-2.0 engine wording." if kind == "cellgemma" else ".")
+        )
+    return f"""
+## Wave 13 Storefront Row (`{BO_OPEN}` above the fold)
+
+| Storefront | Release | Canonical 1:1 Slugs | GitHub Weight Binaries |
+| :--- | :--- | :--- | :--- |
+| `bespokeontology.com` **{BO_OPEN}** | `{RELEASE_TAG}` | `bespokeontology/{slug}` plus `-e8-rans*` siblings | `0` (`0` `.safetensors`, `0` `.gguf`, `0` `.bin`, `0` `.pt`) |
+
+**Sole legal author and copyright licensor:** `bespoke ontology (the kitchen)` (`https://bespokeontology.com`). Authors in `NOTICE` and `CITATION.cff` remain strictly `bespoke ontology (the kitchen)`.
+
+**Exact GEMINI.md v2.7 sole-legal-authorship and non-affiliation disclosure:** {DISCLOSURE}
+
+**Wave 13 release facts:** `{RELEASE_TAG}` (`CA-21E`); `B=4..8` Box3D page leases across `1,048,576` tokens; `Engram-E8-HiFi8` `103.26 GiB` (`280 B/row` D8-coset gather); `.kvblk v3` `KVBLKV03` `8,192 B` superpages plus `KDL` `EST` orthogonality (`P_exec * P_taint == 0`); `128 MiB` VMEM and `256x256` MXU; `>=48 KB` facility card; `{FIPS_SEAL}` NIST FIPS 205 `SLH-DSA-SHA2-256s` seal; `0` GitHub weight binaries; `10/10` `iso_release_gate` PASS; `UNSIGNED_COUNT=0`; `0` legacy frozen-slug tokens in slugs and descriptions.{gemma_line}
+
+**1:1 Wave 13 fleet links (siblings, hubs, and this tree):**
+
+| Surface | Repository / Hub | Canonical URL |
+| :--- | :--- | :--- |
+{fleet_links(spec)}
+"""
+
+
+def executive_block(spec: Dict[str, object]) -> str:
+    slug = spec["tree_slug"]
+    kind = spec["kind"]
+    nb = spec["notebook"]
+    hub = spec["primary_hub"]
+    if kind == "dsv41":
+        model_line = (
+            f"This repository is the clean Track 2 Cloud TPU Trillium `v6e` Pallas Mosaic + 3-click Colab companion for "
+            f"`{spec['headline']}` and its sibling tier, bound to `kapitoshkina-ai/{hub}`. "
+            f"It ships `0` weight binaries, the Wave 13 Pallas runtime under `tpu/`, the pure-C++17 AVX-512 Engram gather under `src/`, "
+            f"and the clean 3-click notebook `{nb}`."
+        )
+    elif kind == "biomed":
+        model_line = (
+            f"This repository is the clean Track 2 Cloud TPU Trillium `v6e` Pallas Mosaic + 3-click Colab companion for "
+            f"`{spec['headline']}`. It ships `0` weight binaries, the Wave 13 Pallas runtime under `tpu/`, the pure-C++17 AVX-512 Engram gather under `src/`, "
+            f"the clean 3-click notebook `{nb}`, and `HAI_DEF_TERMS.md` at the repository root."
+        )
+    else:
+        model_line = (
+            f"This repository is the clean Track 2 Cloud TPU Trillium `v6e` All-HBM Pallas Mosaic + 3-click Colab companion for "
+            f"`{spec['headline']}`. It ships `0` weight binaries, the Wave 13 Pallas runtime under `tpu/`, the pure-C++17 AVX-512 Engram gather under `src/`, "
+            f"the clean 3-click notebook `{nb}`, and `HAI_DEF_TERMS.md` as a retained pass-through notice."
+        )
+    return f"""
+## Wave 13 Executive Block (`{RELEASE_TAG}`, `CA-21E`)
+
+{model_line}
+
+**Residency:** {spec['tier_facts']}
+
+**Wave 13 supersedes the Stage H-NX base.** The Stage H-NX KDK metrology sections below are retained as the historical base of this facility card. Every runtime, residency, memory-layout, notebook, and sealing claim in this release is governed by the Wave 13 (`{RELEASE_TAG}`) facts in this block and in Sections 15 to 22. The legacy frozen-symbol vocabulary of the historical base is rewritten to neutral engineering terms; the release slugs and descriptions contain `0` legacy frozen-slug tokens.
+
+| Wave 13 Facility Metric | Verified Value | Evidence Source |
+| :--- | :--- | :--- |
+| Release tag | `{RELEASE_TAG}` | `iso-audit-pack/receipts/stage_i_m5_wave13_1to1_github_fleet_receipt.json` |
+| `B=4..8` Box3D page leases | `4,096` pages x `256` tokens = `1,048,576` tokens, `0` cross-slot overlaps, `0` ULP drift vs `B=1` | `tpu/dsv41_tpu_e8_rans_box3d_pallas.py` self-test |
+| VMEM / MXU | `128 MiB` VMEM budget, `256x256` MXU tiles, FP32 accumulation | `tpu/dsv41_tpu_e8_rans_box3d_pallas.py` |
+| Shared E8 coset LUT | `32` symbols, `4,096`-slot `rANS64` table shared by both tiers | `tpu/dsv41_tpu_e8_rans_box3d_pallas.py` |
+| Radial scale law | `d3 = 0.5 * d4` exact binary halving, `0` negative-zero leaks | `tpu/dsv41_tpu_e8_rans_box3d_pallas.py` self-test |
+| Engram-E8-HiFi8 | `280 B/row`, `396,026,528` rows, `110,887,427,840 B`, `103.26 GiB` canonical (`103.2720` exact), `-85.57 GiB` vs `188.83 GiB` | `src/dsv41_engram_hifi8_ddr5_gather.cpp` + `iso-audit-pack/receipts/stage_i_m2_engram_sdma_receipt.json` |
+| `.kvblk v3` | `KVBLKV03`, `8,192 B` superpage, `0 B` SWA disk writes, `0 B` immutable prefix mutation | `tpu/dsv41_tpu_e8_rans_box3d_pallas.py` |
+| `KDL` `EST` | `8x8` projectors, `P_exec * P_taint == 0` (`0.0` max abs), non-orthogonal taint-leak negative control fails closed | `tpu/dsv41_tpu_e8_rans_box3d_pallas.py` |
+| FIPS 205 seal | `{FIPS_SEAL}` `SLH-DSA-SHA2-256s`, `UNSIGNED_COUNT=0`, `STATUS=PASS`, strictly last write | `SHA512SUMS.txt.slhdsa` + read-only verify |
+| GitHub weight binaries | `0` (`0` `.safetensors`, `0` `.gguf`, `0` `.bin`, `0` `.pt`) | `iso_release_gate --allow-tpu-py` Layer 1 and tree audit |
+| README gate | `>= 48,000 B` hard gate | `wc -c README.md` |
+| Release gate | `10/10` `iso_release_gate` PASS pre-seal and post-seal | `iso_release_gate --allow-tpu-py` |
+| Effective bpw | `4.204927` (`E8-RANS4`, finetune) and `3.117710` (`E8-RANS3`, quantized) | `stage_i_m5_wave13_1to1_github_fleet_receipt.json` |
+| TPU v6e-8 E8-RANS3 HBM | `220.14 / 250.00 GiB`, `0` DDR5 expert spills | `stage_i_m5_wave13_1to1_github_fleet_receipt.json` |
+| Lean 4 + nanoda | `5/5` theorems, `10/10` shared defs locked, `0` `sorry` | `formal/` + `Comparator.lean` |
+| Mutants / LCB95 | `48/48` killed, Clopper-Pearson `0.939497` | `stage_i_m5_wave13_1to1_github_fleet_receipt.json` |
+| `-O3` vs ASan | byte-identical JSON receipts for the host C++17 gather and the fleet verifier | `receipts/tpu_v6e_fleet/` |
+"""
+
+
+def addendum(spec: Dict[str, object]) -> str:
+    slug = spec["tree_slug"]
+    kind = spec["kind"]
+    nb = spec["notebook"]
+    sib = spec["siblings"]
+    hub = spec["primary_hub"]
+    hubs = spec["hubs"]
+    gemma_section = ""
+    if kind == "biomed":
+        gemma_section = f"""
+### 20.2 HAI-DEF and Gemma Terms Pass-Through (EmbeddingGemma-Biomed)
+
+- `HAI_DEF_TERMS.md` is shipped verbatim at the repository root (Section 3.1 redistribution notice, Section 3.1(c) prominent modification statement, Section 3.2 pass-through use restrictions).
+- Mandatory Gemma Terms sentence retained verbatim: {GEMMA_TERMS}.
+- The upstream `google/embeddinggemma-biomed` checkpoint remains subject to the HAI-DEF Terms of Use. The `Apache-2.0` license covers only the `bespoke ontology` engine, Pallas kernels, C++17 gather, verifiers, cards, and documentation; the repository ships `0` Google weights.
+- No standalone clinical diagnosis or treatment claim is made; outputs are for biomedical research and engineering evaluation only and require independent clinical validation and licensed clinician oversight.
+"""
+    elif kind == "cellgemma":
+        gemma_section = f"""
+### 20.2 Apache-2.0 Engine, Upstream CellGemma-E4B, and Gemma Terms Pass-Through
+
+- The `bespoke ontology` engine, Pallas kernels, C++17 gather, verifiers, cards, and documentation are licensed `Apache-2.0`.
+- The upstream `google/cellgemma-e4b` checkpoint is `Apache-2.0` with the Gemma Terms of Use retained as a pass-through notice. `HAI_DEF_TERMS.md` is shipped at the repository root as a retained pass-through notice so downstream recipients see the same terms.
+- Mandatory Gemma Terms sentence retained verbatim: {GEMMA_TERMS}.
+- The repository ships `0` Google weights; the derivative `CellGemma-E4B-E8-RANS{{4,3}}` weights live only on the linked Hugging Face hubs.
+- CellGemma engine and upstream `Apache-2.0` wording is kept accurate: no HAI-DEF-only restriction is asserted over the `Apache-2.0` engine, while the Gemma Terms sentence is preserved for the Gemma-family upstream lineage.
+"""
+    else:
+        gemma_section = """
+### 20.2 Upstream License Split
+
+- Repository engine, Pallas kernels, C++17 gather, verifiers, cards, and documentation: `Apache-2.0`.
+- Upstream `deepseek-ai/DeepSeek-V4.1-Flash-1214` weights: `MIT`, published only on the linked Hugging Face hubs under `--no-dual-tag`.
+- This repository ships `0` weight binaries; the `MIT` upstream license and the `Apache-2.0` engine license remain separate and non-conflicting.
+"""
+    hub_list = "\n".join(f"- `kapitoshkina-ai/{h}` - `https://huggingface.co/kapitoshkina-ai/{h}`" for h in hubs)
+    return f"""
+## 15. Wave 13 Track 2 Pallas Mosaic Runtime (`tpu/`)
+
+The `tpu/` directory carries the Wave 13 Pallas Mosaic runtime and its host-side structural verifier. Every `.py` file lives strictly under `tpu/` (the `iso_release_gate --allow-tpu-py` rule), and the tree carries `0` Python files outside `tpu/` and `0` weight binaries anywhere.
+
+| File | Role | Wave 13 Coverage |
+| :--- | :--- | :--- |
+| `tpu/dsv41_tpu_e8_rans_box3d_pallas.py` | Shared Pallas Mosaic runtime and exact CPU/FP64 self-test | `B=4..8` Box3D leases, `128 MiB` VMEM, `256x256` MXU, shared 32-symbol E8 coset LUT, `d3 = 0.5 * d4`, zero `-0.0` leaks, Engram-E8-HiFi8 280 B/row, `.kvblk v3` `KVBLKV03` + `KDL` `EST` |
+| `tpu/{'dsv41_e8_rans_pallas_v6e.py' if kind == 'dsv41' else ('eg_e8_rans_pallas_v6e.py' if kind == 'biomed' else 'cellgemma_e8_rans_pallas_v6e.py')}` | Model wrapper and fleet-residency binding | Model facts, hub binding, tier selection, residency table, receipt identity |
+| `tpu/dsv41_tpu_fe.py` | Front-end aggregator | Runs the model wrapper, Box3D lease table, Engram gather, `.kvblk v3` and `KDL` `EST` checks, and emits a flat PASS/FAIL receipt |
+| `src/dsv41_engram_hifi8_ddr5_gather.cpp` | Pure C++17 AVX-512 Engram-E8-HiFi8 DDR5 gather | `280 B/row` D8-coset + E8 half-shift decode, `8` lossless outliers per row, zero `-0.0` leaks, scalar fallback on non-AVX-512 hosts |
+| `notebooks/` | Clean 3-click Colab notebooks | `{nb}` plus the sibling tier notebook |
+| `Makefile` | Host targets | `tpu-self-test`, `tpu-compile`, `gather-o3`, `gather-asan`, `host-cpp17`, `iso-evidence`, `fips-verify`, `audit` |
+
+### 15.1 `B = 4..8` Box3D Page-Lease Scheduler
+
+The `1,048,576`-token window is partitioned into `4,096` fixed `256`-token pages. Page `p` always maps to token range `[p * 256, (p + 1) * 256)` independent of the batch size, so the token-to-page map has `0` ULP drift versus `B = 1`. Each page is leased to exactly one batch slot (`slot = p mod B`), so cross-slot overlap is structurally impossible and the union of leases covers the full window. The offline self-test checks `B in {{4, 5, 6, 7, 8}}`: `0` cross-slot overlaps, full-window cover, slot balance at most `1` page, and `0` drift versus the `B = 1` reference. The last `1M`-token `B=8` `Box3D` `CSA2` KV residency is `2.79 GiB`.
+
+### 15.2 `128 MiB` VMEM / `256x256` MXU Contract
+
+`VMEM_BUDGET_MIB = 128` (`134,217,728 B`) and `MXU_TILE_V6E = (256, 256)`. The Pallas path emits `pallas_call` kernels with `256x256` block shapes, FP32 accumulation, and `pltpu.CompilerParams(dimension_semantics=("parallel", "parallel"))`; the host path returns the exact FP64 product cast to FP32 for parity. On the free Colab `v6e-1` path the notebook sets `LIBTPU_INIT_ARGS="--xla_tpu_scoped_vmem_limit_kib=65536 --xla_tpu_use_enhanced_launch_barrier=true"` so the scoped per-kernel VMEM allocation stays inside the `128 MiB` budget.
+
+### 15.3 Shared 32-Symbol E8 Coset LUT and Exact `d3 = 0.5 * d4`
+
+Both tiers share one `32`-symbol alphabet, one `4,096`-slot `rANS64` table, and one `[8,4,4]` `F_2` Hamming coset table. Switching from `E8-RANS4` to `E8-RANS3` changes only the radial scale: `d3 = 0.5 * d4` is an exact binary exponent decrement, verified by `np.array_equal(dec3, (dec4 * 0.5).astype(np.float32))`. The decoder normalises every zero to `+0.0` before and after scaling, and the self-test reports `0` negative-zero leaks across both tiers and both replay passes. The `rANS64` round-trip is bit-exact: the recovered `(steps, 64, 8)` E8 symbol stream equals the original encoded stream, and all `64/64` terminal lanes reach the exact `L = 65,536` state.
+
+## 16. Engram-E8-HiFi8 `280 B/row` D8-Coset Gather (`103.26 GiB`)
+
+The `layers.{1,14}` Engram table is stored as `396,026,528` rows of `280 B` (`110,887,427,840 B`, `8.75 bpw`, `103.26 GiB` canonical Wave 13 label; exact `110,887,427,840 / 2^30 = 103.2720`). That is `-85.57 GiB` versus the `188.83 GiB` prior table. Row layout (little-endian):
+
+| Byte Range | Field | Width |
+| :--- | :--- | :--- |
+| `[0:4]` | D8 coset parity mask (`32` blocks, one bit each) | `u32` |
+| `[4:260]` | `256` E8 symbols in `[0, 31]` | `int8[256]` |
+| `[260:268]` | Outlier positions | `u8[8]` |
+| `[268:276]` | Outlier deltas | `i8[8]` |
+| `[276:280]` | Row scale | `f32` |
+
+Per 8-coordinate block: `sh = 0.5 * (s7 & 1)`, `u7 = (s7 & ~1) | (XOR over k in 0..6 of (s_k & 1) ^ parity_bit)`, `out[k] = (s_k - 16) + sh` for `k < 7`, `out[7] = (u7 - 16) + sh`; then multiply by the row scale, add the `8` lossless outlier deltas, and normalise every zero to `+0.0`. The Python runtime and the C++17 AVX-512 gather implement the identical wire codec. The host self-test builds `16` hand-computed fixtures (all-zero row, D8 parity flip, E8 half-shift, negative base plus outliers) and verifies them exactly; it then compares the scalar and AVX-512 paths on `64` deterministic synthetic rows with `64/64` bit-exact rows, `0` negative-zero leaks, and identical FNV-1a-64 digests. On the Wave 13 host the AVX-512 target function is compiled in and the runtime dispatch selects the scalar path because the build host exposes no AVX-512 unit; the receipt records this honestly.
+
+## 17. `.kvblk v3` `KVBLKV03` and `KDL` `EST` Orthogonality
+
+`.kvblk v3` moves the `1M`-token `Box3D` KV cache into passive 3D memory with `8,192 B` `KVBLKV03` superpages (`Box3D(b, l, a)`), `0 B` SWA disk writes, and `0 B` immutable prefix mutation. Each superpage carries a `32 B` prefix digest, a payload, and an `8x8` Kirkwood-Dirac-Luders Epistemic Sideband Table (`EST`) projector pair. The orthogonality contract is `P_exec * P_taint == 0`:
+
+- Positive control: `P_exec = diag(1,1,1,1,0,0,0,0)` and `P_taint = diag(0,0,0,0,1,1,1,1)`, product exactly `0.0`.
+- Negative control: non-orthogonal projectors (`I` and `I`), product max abs `1.0`, fails closed.
+- Superpage round-trip: `pack()` and `parse()` preserve magic, version, `Box3D` tuple, prefix digest, payload, and both projectors; `SWA_DISK_WRITES == 0` and `immutable_prefix_mutation_bytes == 0`.
+- The front-end verifies the superpage against the live `Box3D` lease table for the selected batch size.
+
+## 18. TPU Trillium `v6e` Residency Matrices
+
+| Configuration | HBM Used / Capacity | DDR5 / Host | Spills | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| `E8-RANS3` on `v6e-8` | `220.14 / 250.00 GiB` | `103.26 GiB` Engram-E8-HiFi8 | `0` expert spills | `202.23 GiB` routed experts + `15.12 GiB` spine/ViT + `2.79 GiB` 1M B=8 KV; `+29.86 GiB` free HBM |
+| `E8-RANS4` on `v6e-8` | `218.60 / 250.00 GiB` | `175.31 GiB` (`72.05 GiB` tail experts + `103.26 GiB` Engram) | `0` | `15.12 GiB` spine/ViT + `6.65 GiB` `384/384` DSpark + `194.04 GiB` top `280/384` experts + `2.79 GiB` KV |
+| `E8-RANS4` on `v6e-16` | `393.91 / 500.00 GiB` | `0 B` host DRAM traffic | `0` | `15,744` experts + `16`-way sharded Engram + spine/ViT + 1M B=8 KV, 100% All-HBM |
+| `v6e-1` / free Colab `v5e-1` | All-HBM for clinical models | `0` | `0` | `EmbeddingGemma-Biomed` and `CellGemma-E4B` both fit `< 10.5 GiB` |
+
+## 19. Zero-Provenance 3-Click Colab Notebooks
+
+| Notebook | Model / Tier | Bound Hub | Clicks |
+| :--- | :--- | :--- | :--- |
+| `{nb}` | `{spec['headline']}` | `kapitoshkina-ai/{hub}` | `3` code cells |
+| Sibling tier notebook | `E8-RANS4` / `E8-RANS3` switch | `kapitoshkina-ai/{hubs[0]}` and `kapitoshkina-ai/{hubs[-1]}` | `3` code cells |
+
+Every notebook is `nbformat 4.5` JSON with `0` provenance metadata entries, `0` `authorship_tag` fields, `0` `/drive/` paths, and `LIBTPU_INIT_ARGS="--xla_tpu_scoped_vmem_limit_kib=65536 --xla_tpu_use_enhanced_launch_barrier=true"`. The 3-click flow is: Cell 1 clones the source-only repository into `/dev/shm`, builds the C++17 gather, byte-compiles `tpu/*.py`, and runs the front-end; Cell 2 optionally streams one Layer 0 shard and runs the Pallas / FP64 audit; Cell 3 scrubs `/dev/shm` and tears down Cloud TPU VMs and queued resources.
+
+## 20. Licensing, HAI-DEF, Gemma Terms, and Co-Authorship
+
+### 20.1 Sole Legal Authorship and Non-Affiliation
+
+- Sole legal author and copyright licensor: `bespoke ontology (the kitchen)` (`https://bespokeontology.com`).
+- AI engineering tools credited as tools used, never as legal authors: `DeepSeek-V4.1-Flash-1214` (visible `:3081` High-effort co-engineering) and `Gemini (via Gemini CLI)`.
+- Exact GEMINI.md v2.7 disclosure: {DISCLOSURE}
+- Authors in `NOTICE` and `CITATION.cff` remain strictly `bespoke ontology (the kitchen)`.
+- `GEMINI.md` v2.7 is shipped at the repository root and carries the same disclosure.
+{gemma_section}
+### 20.3 Upstream Hub Links
+
+{hub_list}
+
+## 21. Offline Verification Map and Reproduction Commands
+
+| Command | What It Proves | Expected |
+| :--- | :--- | :--- |
+| `make tpu-self-test` | Pallas runtime self-test: Box3D, shared LUT, `d3 = 0.5 * d4`, rANS64 round-trip, MXU parity, Engram codec, KVBLKV03 + KDL EST | `"status": "PASS"` |
+| `make tpu-compile` | `python3 -m py_compile` on every `tpu/*.py` | exit `0`, no `__pycache__` left in tree |
+| `make gather-o3` | Pure C++17 AVX-512 gather at `-O3` | `"status": "PASS"`, `0` negative zeros |
+| `make gather-asan` | Same source at `-O1 -g -fsanitize=address,undefined -ffp-contract=off` | byte-identical JSON to `-O3` |
+| `make host-cpp17` | `-Wall -Wextra -Werror -pedantic -std=c++17` compile | exit `0` |
+| `make iso-evidence` | Offline ISO evidence verifier over `iso-audit-pack/` | PASS |
+| `make fips-verify` | Read-only `stage_g_fips205_signer --verify` | `UNSIGNED_COUNT=0`, `STATUS=PASS` |
+| `make audit` | `iso_release_gate --allow-tpu-py` over the tree | `10/10 PASS` |
+
+## 22. Wave 13 Receipt Field Dictionary (Track 2 Subset)
+
+The Wave 13 fleet receipt `iso-audit-pack/receipts/stage_i_m5_wave13_1to1_github_fleet_receipt.json` carries the locked `30`-key schema. The Track 2 keys read by this repository are:
+
+| Receipt Key | Verified Value | Facility Meaning |
+| :--- | :--- | :--- |
+| `receipt_id` | `stage_i_m5_wave13_1to1_github_fleet_v2_1_0` | Wave 13 fleet receipt identity |
+| `release_tag` | `{RELEASE_TAG}` | Release tag |
+| `deepseek_1to1_github_repos` | `6` | Six DeepSeek `-e8-rans*` repositories |
+| `clinical_e8_rans_github_repos` | `6` | Six clinical `-e8-rans*` repositories |
+| `anchor_github_repos_synced` | `2` | Two synchronized anchors |
+| `total_active_github_repos` | `14` | Active GitHub fleet |
+| `hf_hubs_bound` | `6` | Bound Hugging Face hubs |
+| `total_fleet_endpoints` | `21` | `14` GitHub plus `6` Hugging Face plus `1` anchor endpoint |
+| `legacy_slug_token_leaks` | `0` | Legacy frozen-slug token leaks |
+| `topics_per_github_repo` | `20` | Topics per repository |
+| `readme_min_bytes_gate` | `48000` | Card size hard gate |
+| `e8_rans4_effective_bpw` | `4.204927` | `E8-RANS4` effective bits per weight |
+| `e8_rans3_effective_bpw` | `3.117710` | `E8-RANS3` effective bits per weight |
+| `engram_hifi8_gib` | `103.260000` | Engram-E8-HiFi8 canonical GiB |
+| `tpu_v6e8_rans3_hbm_used_gib` | `220.140000` | TPU v6e-8 E8-RANS3 HBM used |
+| `tpu_v6e8_rans3_ddr5_expert_spills` | `0` | TPU v6e-8 E8-RANS3 DDR5 expert spills |
+| `kvblk_v3_kdl_cross_silicon_parity` | `true` | `.kvblk v3` and `KDL` parity across tracks |
+| `lean4_theorems_proved` | `5` | Lean 4 theorems proved |
+| `lean4_shared_defs_locked` | `10` | Shared definition kernels locked |
+| `lean4_sorry_count` | `0` | Zero `sorry` |
+| `mutants_total` / `mutants_killed` | `48` / `48` | Mutation suite |
+| `clopper_pearson_95_lcb` | `0.939497` | Clopper-Pearson 95% lower confidence bound |
+| `asan_o3_byte_identical` | `true` | `-O3` equals ASan/UBSan receipts |
+| `all_pass` | `true` | Overall Wave 13 gate |
+
+## 23. Facility Decision Checklist for Track 2
+
+- Confirm the target is Trillium `v6e-1` (free Colab), `v6e-8` (`250 GiB` HBM), or `v6e-16` (`500 GiB` HBM) and select the tier: `E8-RANS4` (`4.204927` bpw) or `E8-RANS3` (`3.117710` bpw).
+- Confirm `B = 4..8` continuous decode and the `1,048,576`-token `Box3D` window; the scheduler reports `0` cross-slot overlaps and `0` ULP drift.
+- Confirm `128 MiB` VMEM and `256x256` MXU; run the front-end to verify the shared `32`-symbol E8 coset LUT and `d3 = 0.5 * d4`.
+- Confirm `Engram-E8-HiFi8` `280 B/row` and `103.26 GiB`; run the C++17 gather and check `0` negative-zero leaks and bit-exact scalar/AVX-512 parity.
+- Confirm `.kvblk v3` `KVBLKV03` `8,192 B` superpages and `KDL` `EST` `P_exec * P_taint == 0`, including the taint-leak negative control.
+- Confirm `0` weight binaries in the repository, `>= 48,000 B` README, `10/10` `iso_release_gate` PASS, `{FIPS_SEAL}` FIPS 205 seal, and `UNSIGNED_COUNT=0`.
+- Confirm the exact GEMINI.md v2.7 disclosure, the `bespoke ontology (the kitchen)` sole-authorship statement, and (for Gemma-family repositories) the Gemma Terms sentence and `HAI_DEF_TERMS.md` notice.
+
+**Scope boundary:** this is facility-ready computational metrology infrastructure. The deploying facility integrates and validates the system within its own quality-management system. No third-party certification, regulatory clearance, or clinical diagnostic claim is made. The repository ships `0` weights; all model weights remain on the linked Hugging Face hubs under their upstream licenses.
+"""
+
+
+def build_card(key: str) -> str:
+    spec = CARD_SPECS[key]
+    base_path = os.path.join(BASE_DIR, str(spec["base"]))
+    with open(base_path, "r", encoding="utf-8") as fh:
+        text = fh.read()
+    text = sanitize(text)
+
+    # Replace old slug references with the canonical Wave 13 1:1 slugs.
+    slug = str(spec["tree_slug"])
+    sib = spec["siblings"]
+    text = text.replace("bespokeontology/dsv41-flash-1214-cuda-spark", "bespokeontology/dsv41-flash-1214-e8-rans-cuda")
+    text = text.replace("bespokeontology/embeddinggemma-biomed-cuda-spark", "bespokeontology/embeddinggemma-biomed-e8-rans-cuda")
+    text = text.replace("bespokeontology/embeddinggemma-biomed-tpu", "bespokeontology/embeddinggemma-biomed-e8-rans-tpu")
+    text = text.replace("bespokeontology/cellgemma-e4b-tpu", "bespokeontology/cellgemma-e4b-e8-rans-tpu")
+    text = text.replace("bespokeontology/dsv41-flash-1214-tpu", f"bespokeontology/{slug}")
+    # Sibling tier references in the historical text point to the current tree slug where the tier matches.
+    text = text.replace("bespokeontology/dsv41-flash-1214-e8-rans-tpu", f"bespokeontology/{slug}")
+    text = text.replace("bespokeontology/embeddinggemma-biomed-e8-rans-tpu", f"bespokeontology/{slug}")
+    text = text.replace("bespokeontology/cellgemma-e4b-e8-rans-tpu", f"bespokeontology/{slug}")
+    # Bare historical slugs and notebook names are lifted to the Wave 13 canonical names.
+    if spec["kind"] == "dsv41":
+        text = text.replace("dsv41-flash-1214-tpu", f"dsv41-flash-1214-e8-rans{'4' if spec['tier'] == 'rans4' else '3'}-tpu")
+    else:
+        text = text.replace("dsv41-flash-1214-tpu", "dsv41-flash-1214-e8-rans4-tpu")
+    text = text.replace("embeddinggemma-biomed-tpu", "embeddinggemma-biomed-e8-rans-tpu")
+    text = text.replace("cellgemma-e4b-tpu", "cellgemma-e4b-e8-rans-tpu")
+    text = text.replace("dsv41-flash-1214-cuda-spark", "dsv41-flash-1214-e8-rans4-cuda")
+    text = text.replace("embeddinggemma-biomed-cuda-spark", "embeddinggemma-biomed-e8-rans-cuda")
+    text = text.replace("dsv41_1214_tpu_colab.ipynb", "dsv41_1214_e8_rans4_tpu_colab.ipynb")
+    text = text.replace("embeddinggemma_biomed_tpu_colab.ipynb", "embeddinggemma_biomed_e8_rans_tpu_colab.ipynb")
+    text = text.replace("cellgemma_tpu_colab.ipynb", "cellgemma_e4b_e8_rans_tpu_colab.ipynb")
+    text = text.replace("BO-OPEN-017", "BO-OPEN-018")
+
+    # Replace the first H1 title with the Wave 13 title.
+    lines = text.split("\n")
+    title_idx = next((i for i, ln in enumerate(lines) if ln.startswith("# ")), None)
+    new_title = (
+        f"# Wave 13 - {spec['title']} - `bespokeontology/{slug}` "
+        f"(`CA-21E`, `{RELEASE_TAG}`, `Apache-2.0`)"
+    )
+    if title_idx is not None:
+        lines[title_idx] = new_title
+        text = "\n".join(lines)
+    else:
+        text = new_title + "\n\n" + text
+
+    # Insert the storefront row and Wave 13 executive block directly after the title.
+    lines = text.split("\n")
+    title_idx = next(i for i, ln in enumerate(lines) if ln.startswith("# "))
+    insert_at = title_idx + 1
+    head = header_block(spec)
+    exec_block = executive_block(spec)
+    lines = lines[:insert_at] + [head, exec_block] + lines[insert_at:]
+    text = "\n".join(lines)
+
+    # Append the Wave 13 addendum.
+    text = text.rstrip() + "\n" + addendum(spec)
+
+    # Normalise exclamation marks and legacy tokens fail-closed.
+    text = text.replace("!", ".")
+    for token in ("hlut4", "hlut3", "hlut2", "wht128", "rarebal"):
+        if token in text.lower():
+            raise AssertionError(f"{key}: legacy token {token} still present")
+
+    # Required content assertions.
+    assert BO_OPEN in text
+    assert "bespokeontology.com" in text
+    assert RELEASE_TAG in text
+    assert DISCLOSURE in text
+    assert "B=4..8" in text
+    assert "103.26" in text
+    assert "KVBLKV03" in text
+    assert "KDL" in text and "EST" in text
+    assert FIPS_SEAL in text
+    assert "0" in text and "weight" in text
+    if spec["gemma"]:
+        assert GEMMA_TERMS in text
+        assert "HAI_DEF_TERMS.md" in text
+    return text
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Build the four Wave 13 Track 2 README cards")
+    ap.add_argument("--out-dir", default=os.path.join(HERE, "cards"))
+    args = ap.parse_args()
+    os.makedirs(args.out_dir, exist_ok=True)
+    for key in CARD_SPECS:
+        text = build_card(key)
+        out = os.path.join(args.out_dir, str(CARD_SPECS[key]["out"]))
+        with open(out, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        size = os.path.getsize(out)
+        print(f"wrote {out} ({size} B)")
+        if size < 48000:
+            raise SystemExit(f"{out} is {size} B, below the 48,000 B gate")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

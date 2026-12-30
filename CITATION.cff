@@ -1,0 +1,131 @@
+cff-version: 1.2.0
+message: "If you use this software, formal Lean 4 proofs, or verified Wave 15.1 (CA-26 / BO-OPEN-021, v2.5.1), Wave 15 (CA-25, v2.5.0), Stage L (CA-24, v2.4.0), and Wave 14 (BO-OPEN-019 / BO-OPEN-020) computational metrology receipts, please cite it using the metadata below."
+title: "Wave 15.1 (CA-26 / BO-OPEN-021, v2.5.1-wave15-bo021-mtx-confounder-faers): 4-Pillar KDK/KDL Clinical-Trial Confounder, Pediatric FAERS Safety & Forward-NMR Methotrexate Deconvolution over Wave 15 All-Quant E8-RANS4 Silicon (47/47 CT.gov, 225,113 GEO Cells, 32/32 FAERS SHA-512, 6/6 Lean 4 + nanoda, 64/64 Mutants, 32/32 CA-26, 23-ISO, FIPS 205)"
+version: "v2.5.1-wave15-bo021-mtx-confounder-faers"
+date-released: "2026-12-30"
+license: Apache-2.0
+repository-code: "https://github.com/bespokeontology/dsv41-flash-1214-e8-rans"
+url: "https://bespokeontology.com/collections/applied-ontology-open-research"
+authors:
+  - name: "bespoke ontology (the kitchen)"
+    orcid: "https://orcid.org/0009-0008-1719-5277"
+    website: "https://bespokeontology.com"
+keywords:
+  - wave15-1-bo-open-021
+  - ca-26
+  - methotrexate-confounder-deconvolution
+  - faers-pediatric-pharmacovigilance
+  - cfr-21-201-57
+  - wave15-all-quant-e8-rans4
+  - ca-25
+  - ds41egr4-engram
+  - von-mises-kolmogorov
+  - venkov-e8-povm
+  - zero-host-enumeration-0-of-185
+  - stage-l-pass15
+  - ca-24
+  - bo-open-020
+  - wave14-bo019
+  - ca-23
+  - gse88887
+  - illuminate-kdl-rescue
+  - rotational-tnfr2-jak1
+  - nmrnet-e8-rans4
+  - stage-k-1m-flat-speed-spine
+  - ca-22s
+  - stage-j-kdk-kdl-speed
+  - ca-22
+  - stage-i-m5
+  - ca-21e
+  - e8-rans4
+  - e8-rans3
+  - passive-quantum-memory
+  - 23-iso
+  - iso-iec-4879-2024
+  - iso-5725-2-4-tier-oq
+  - 11-ccr-7200-admt
+  - e8-gosset-lattice
+  - rans-entropy-coding
+  - kolmogorov-pushkin
+  - lean4-verified
+  - nanoda-verified
+  - nist-fips-205-slh-dsa
+  - applied-ontology
+  - zero-pii
+references:
+  - type: article
+    title: "3D Passive Self-Correcting Quantum Memory via Multiscale Refinement"
+    authors:
+      - family-names: "Balasubramanian"
+        given-names: "S."
+      - family-names: "Davydova"
+        given-names: "M."
+      - family-names: "Lin"
+        given-names: "T.-C."
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2605.10943"
+  - type: article
+    title: "Robust Passive Quantum Memory in Three Dimensions, Part I: Welded Codes and Coarse Syndrome Contraction"
+    authors:
+      - family-names: "Hayden"
+        given-names: "Patrick"
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2611.21749"
+  - type: article
+    title: "Untrusted Monitoring and Same-Lineage Self-Recognition Limits in AI Control"
+    authors:
+      - family-names: "Gardner-Challis"
+        given-names: "K."
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2602.20628v2"
+  - type: article
+    title: "Multi-Agent Control-Flow Integrity and Shared-Filesystem Channel Quarantine"
+    authors:
+      - family-names: "Peters-Gill"
+        given-names: "R."
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2610.05640v1"
+  - type: article
+    title: "Allopoietic Institutional Infrastructure and Governance of Frontier Inference Harnesses"
+    authors:
+      - family-names: "Krier"
+        given-names: "S."
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2612.04545"
+  - type: article
+    title: "NMRNet: Unified 3D SE(3) deep representation for forward nuclear magnetic resonance chemical-shift prediction"
+    authors:
+      - family-names: "Xu"
+        given-names: "Fanjie"
+      - family-names: "Tang"
+        given-names: "Fujie"
+      - family-names: "Tian"
+        given-names: "Zhong-Qun"
+      - family-names: "Zhang"
+        given-names: "Linfeng"
+      - family-names: "E"
+        given-names: "Weinan"
+    journal: "Nature Computational Science"
+    volume: 5
+    issue: 4
+    start: 292
+    end: 300
+    year: 2025
+    doi: "10.1038/s43588-025-00783-z"
+  - type: report
+    title: "BO-OPEN-020: Kolmogorov-Luders Non-Commutative Translational Metrology for Failed-Phase-3 GSE88887 Rescue, Rotational TNFR2/JAK1 Tolerance & Forward-NMR Methotrexate Falsification"
+    authors:
+      - name: "bespoke ontology (the kitchen)"
+    year: 2026
+    doi: "10.5281/zenodo.25681409"
+    url: "https://zenodo.org/records/25681409"

@@ -1,0 +1,73 @@
+FINAL TRACK 2 AUDIT 2026-12-25T16:43:23Z
+
+== ownership / git status (my paths)
+?? stage_i_m5/receipts/tpu_v6e_fleet/
+?? stage_i_m5/tpu/
+
+== root governance untouched by this stream (mtime/hash)
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE
+b0d8bd613bfa112d9451c6c5293684b0b87ee275a9c595fe28e2964c185a4369  NOTICE
+3ca1ce66214af82314c1a6535ae4f84a98c840bd74b3491b8678ada9c4178e23  CITATION.cff
+10444565a4a47cac9001beb0bf355ecbaad46b514c248a0f22c94d62c2e8d828  GEMINI.md
+da48a76768d1f721d6703fdfd9cd3b6a0102534b9b5452ac4b8a0472c633b7fd  stage_i_m5/formal/Challenge.lean
+d4c815a83e02f11b24cf04fec1299a2a270202f7b6d359aa624cfa8a2ed879cb  stage_i_m5/formal/Solution.lean
+
+== tree hashes vs authored sources
+--- dsv41-flash-1214-e8-rans4-tpu
+README bytes=96698
+py under tpu=3
+py outside tpu=0
+weight binaries=0
+__pycache__=0
+seal bytes=29792
+HAI_DEF_TERMS=absent
+Challenge.lean mode=444
+README legacy tokens=0
+notebooks=dsv41_1214_e8_rans4_tpu_colab.ipynb 
+root entries=CITATION.cff formal GEMINI.md iso-audit-pack LICENSE Makefile notebooks NOTICE README.md SHA256SUMS.txt SHA512SUMS.txt SHA512SUMS.txt.slhdsa src tools tpu 
+--- dsv41-flash-1214-e8-rans3-tpu
+README bytes=96741
+py under tpu=3
+py outside tpu=0
+weight binaries=0
+__pycache__=0
+seal bytes=29792
+HAI_DEF_TERMS=absent
+Challenge.lean mode=444
+README legacy tokens=0
+notebooks=dsv41_1214_e8_rans3_tpu_colab.ipynb 
+root entries=CITATION.cff formal GEMINI.md iso-audit-pack LICENSE Makefile notebooks NOTICE README.md SHA256SUMS.txt SHA512SUMS.txt SHA512SUMS.txt.slhdsa src tools tpu 
+--- embeddinggemma-biomed-e8-rans-tpu
+README bytes=98222
+py under tpu=3
+py outside tpu=0
+weight binaries=0
+__pycache__=0
+seal bytes=29792
+HAI_DEF_TERMS=bee09bf1691c40e4ddfa7921d4e5fcc7a5f5f88c6cd51ce18ba247cd2550fd89
+Challenge.lean mode=444
+README legacy tokens=0
+notebooks=embeddinggemma_biomed_e8_rans_tpu_colab.ipynb 
+root entries=CITATION.cff formal GEMINI.md HAI_DEF_TERMS.md iso-audit-pack LICENSE Makefile notebooks NOTICE README.md SHA256SUMS.txt SHA512SUMS.txt SHA512SUMS.txt.slhdsa src tools tpu 
+--- cellgemma-e4b-e8-rans-tpu
+README bytes=97255
+py under tpu=3
+py outside tpu=0
+weight binaries=0
+__pycache__=0
+seal bytes=29792
+HAI_DEF_TERMS=bee09bf1691c40e4ddfa7921d4e5fcc7a5f5f88c6cd51ce18ba247cd2550fd89
+Challenge.lean mode=444
+README legacy tokens=0
+notebooks=cellgemma_e4b_e8_rans_tpu_colab.ipynb 
+root entries=CITATION.cff formal GEMINI.md HAI_DEF_TERMS.md iso-audit-pack LICENSE Makefile notebooks NOTICE README.md SHA256SUMS.txt SHA512SUMS.txt SHA512SUMS.txt.slhdsa src tools tpu 
+
+== final read-only gate and FIPS verify
+=== UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+[FIPS205-VERIFY] dir=dsv41-flash-1214-e8-rans4-tpu sig_bytes=29792 sig_ok=PASS files=162/162 UNSIGNED_COUNT=0 STATUS=PASS
+=== UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+[FIPS205-VERIFY] dir=dsv41-flash-1214-e8-rans3-tpu sig_bytes=29792 sig_ok=PASS files=162/162 UNSIGNED_COUNT=0 STATUS=PASS
+=== UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+[FIPS205-VERIFY] dir=embeddinggemma-biomed-e8-rans-tpu sig_bytes=29792 sig_ok=PASS files=163/163 UNSIGNED_COUNT=0 STATUS=PASS
+=== UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+[FIPS205-VERIFY] dir=cellgemma-e4b-e8-rans-tpu sig_bytes=29792 sig_ok=PASS files=163/163 UNSIGNED_COUNT=0 STATUS=PASS

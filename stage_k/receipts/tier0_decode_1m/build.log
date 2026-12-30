@@ -1,0 +1,88 @@
+STAGE K (CA-22S) AXIS 3 tier0-decode-1m - BUILD AND RUN LOG
+==========================================================
+Repository root: <REPO_ROOT> (relative paths only; no host-root echoes)
+Toolchain: g++ (C++17), Lean 4 v4.35.0 via elan, Rust nanoda_bin (<TOOLCHAIN>).
+All C++ binaries were written under /dev/shm only; no binary was written into the repo.
+
+1. C++ VERIFIER BUILDS (run from repository root)
+-------------------------------------------------
+O3 build:
+  g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off \
+      -ffile-prefix-map=$(pwd)=. -fmacro-prefix-map=$(pwd)=. \
+      -I. -Imi50 -Isrc \
+      stage_k/tools/stage_k_tier0_decode_1m_verifier.cpp \
+      -o /dev/shm/stage_k_tier0_o3
+  exit 0; 0 warnings; 0 errors.
+
+ASan/UBSan build:
+  g++ -std=c++17 -O3 -g -Wall -Wextra -Werror -ffp-contract=off \
+      -ffile-prefix-map=$(pwd)=. -fmacro-prefix-map=$(pwd)=. \
+      -fsanitize=address,undefined -fno-omit-frame-pointer \
+      -I. -Imi50 -Isrc \
+      stage_k/tools/stage_k_tier0_decode_1m_verifier.cpp \
+      -o /dev/shm/stage_k_tier0_asan
+  exit 0; 0 warnings; 0 errors. GCC emitted one informational
+  -fvar-tracking-assignments size note (not a warning or error).
+
+Header standalone -Werror check:
+  g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -I. -Imi50 -Isrc \
+      <smoke TU including mi50/dsv41_tier0_fp8_expert_cache.hpp> \
+      -o /dev/shm/tier0_smoke
+  exit 0; reported capacity=107, entry_bytes=77864,
+  heap_bytes_allocated=8388608, budget_bytes=8388608.
+
+2. VERIFIER RUNS (ulimit -s 8192)
+---------------------------------
+O3:
+  (ulimit -s 8192; /dev/shm/stage_k_tier0_o3 \
+      --out stage_k/receipts/tier0_decode_1m/verifier_o3.json \
+      --timing-out stage_k/receipts/tier0_decode_1m/timing_o3.txt \
+      > stage_k/receipts/tier0_decode_1m/verifier_o3.stdout \
+      2> stage_k/receipts/tier0_decode_1m/verifier_o3.stderr)
+  exit 0; stderr 0 bytes; all_pass true.
+
+ASan/UBSan:
+  (ulimit -s 8192; /dev/shm/stage_k_tier0_asan \
+      --out stage_k/receipts/tier0_decode_1m/verifier_asan.json \
+      --timing-out stage_k/receipts/tier0_decode_1m/timing_asan.txt \
+      > stage_k/receipts/tier0_decode_1m/verifier_asan.stdout \
+      2> stage_k/receipts/tier0_decode_1m/verifier_asan.stderr)
+  exit 0; stderr 0 bytes; no ASan/UBSan diagnostics; all_pass true.
+
+Blind referee (both builds):
+  /dev/shm/stage_k_tier0_o3 --blind-referee   -> "PASS", exit 0, stderr 0 bytes
+  /dev/shm/stage_k_tier0_asan --blind-referee -> "PASS", exit 0, stderr 0 bytes
+
+Byte-identical evidence:
+  cmp -s verifier_o3.stdout verifier_asan.stdout   -> exit 0
+  cmp -s verifier_o3.json   verifier_asan.json     -> exit 0
+  cmp -s verifier_o3.stdout verifier_o3.json       -> exit 0
+  cmp -s verifier_asan.stdout verifier_asan.json   -> exit 0
+  cmp -s blind_referee_o3.stdout blind_referee_asan.stdout -> exit 0
+  SHA-256 of all four report streams:
+    22bf17954995bb2c29a32a7bf1363fabc7422d0c928c8a93b008786a8769c775
+
+3. LEAN 4 + NANODA (run from stage_k/formal)
+-------------------------------------------
+  export PATH="$HOME/.elan/bin:$PATH"
+  lake build
+  exit 0 (1313 jobs). Build completed successfully.
+  lake env .lake/build/bin/comparator \
+      --nanoda <TOOLCHAIN>/nanoda_bin --solution Solution.lean
+  exit 0.
+  Output:
+    [COMPARATOR] 5/5 shared definition kernel ASTs identical (Challenge == Solution)
+    [COMPARATOR] PASS theorem BespokeOntology.StageK.tier0_fp8_cache_bitexact_equivalence | axioms=[]
+    [COMPARATOR] PASS theorem BespokeOntology.StageK.burst_m4_speculative_speedup_monotone | axioms=[Classical.choice]
+    [COMPARATOR] PASS theorem BespokeOntology.StageK.coalesced_sdma_fence_amortization | axioms=[]
+    [COMPARATOR] PASS theorem BespokeOntology.StageK.bounded_kvblk_1m_attention_flatness | axioms=[]
+    [COMPARATOR] PASS Solution.lean escape audit (0 forbidden tokens; Challenge.lean carries 4 specification sorry stubs)
+    [COMPARATOR] PASS independent Rust nanoda_bin kernel verification (rc=0)
+    [COMPARATOR] ALL_GATES_PASSED
+  Raw comparator and build logs are stored as lean_comparator.log and lean_build.log.
+
+4. LOG SANITIZATION
+-------------------
+All logs were checked for host-root paths, user names, private IPs, MAC addresses,
+GPU UUIDs, e-mail addresses and exclamation marks; none are present. No absolute
+toolchain path was written into any repository file or log.

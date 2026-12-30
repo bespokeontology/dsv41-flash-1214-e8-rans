@@ -1,0 +1,9 @@
+=== STAGE G LIVE 1x AMD INSTINCT MI50 (gfx906, 60 CUs) rANS64 + E8 GEMV RECEIPT ===
+  Devices / Arch / CUs            : 1x gfx906:sramecc+:xnack- (60 active CUs)
+  Live Occupancy (WGs/CU)         : 4wg=8 (8KiB) | 8wg=8 (480 WGs = 1920 Wave64) | coal=6 | 2x_1lds=4 (16KiB) | bf16=8
+  Phase-0 16x5120 Parity          : diffs(4wg/coal)=0/0 | digest=0x8addc57d025afb47
+  MoE 2048x5120 Parity            : diffs(4wg/8wg/coal)=0/0/0 | 2x_1lds max_abs_err=9.5367e-07 | neg_zero_leaks=0
+  MoE Rate (d=5120, 10.49M w/GPU) : stream=1.6541 bpw | packed=2.1041 bpw | coal=2.4396 bpw | 2x_1lds=2.5287 bpw
+  Live MI50 Timing (2048x5120)    : bf16=77.6490 us (270.0810 GB/s) | 8wg=117.5729 us (eff=178.3703 GB/s) | coal=92.6967 us (eff=226.2379 GB/s) | 2x_1lds=97.3679 us (phys=52.5919 GB/s, eff_bf16=215.3843 GB/s, eff_f32=430.7686 GB/s)
+  HBM2 Byte Compression vs BF16   : 4.6602x fewer HBM2 bytes | 2x_1lds speedup vs BF16 = 0.7975x
+  STATUS: PASS

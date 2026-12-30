@@ -1,0 +1,32 @@
+receipt_bytes_within_contract_bound	true	receipt_bytes=998 (expected 0 < bytes <= 2048)
+top_level_key_count_eq_26	true	top_level_keys=26 (expected 26)
+required_keys_present	true	all 26 required keys present
+no_unexpected_keys	true	0 unexpected keys
+all_values_flat_scalars	true	all values flat scalars
+receipt_id_eq_stage_i_m3_p150a_eth_360core_watchdog_v2_1_0_m3	true	receipt_id="stage_i_m3_p150a_eth_360core_watchdog_v2_1_0_m3"
+release_tag_eq_v2_1_0_stage_i_m3_p150a_eth_360core_watchdog	true	release_tag="v2.1.0-stage-i-m3-p150a-eth-360core-watchdog"
+p150a_cards_active_eq_3	true	p150a_cards_active=3
+tensix_cores_per_card_eth_eq_120	true	tensix_cores_per_card_eth=120
+tensix_cores_total_active_eq_360	true	tensix_cores_total_active=360
+active_l1_sram_total_bytes_eq_566231040	true	active_l1_sram_total_bytes=566231040
+allocatable_user_l1_per_core_bytes_eq_1499136	true	allocatable_user_l1_per_core_bytes=1499136
+hot_l1_shards_per_card_eq_10	true	hot_l1_shards_per_card=10
+hot_l1_shards_bytes_per_card_eq_139211520	true	hot_l1_shards_bytes_per_card=139211520
+kdl_est_l1_reserve_total_bytes_eq_15728640	true	kdl_est_l1_reserve_total_bytes=15728640
+per_core_l1_free_margin_bytes_eq_87792	true	per_core_l1_free_margin_bytes=87792
+brisc_stack_spill_bytes_eq_0	true	brisc_stack_spill_bytes=0
+spatial_throughput_gain_pct_eq_9_090909	true	spatial_throughput_gain_pct=9.090909 (expected 9.090909 within 1e-5)
+eth_vs_worker_dispatch_max_ulp_eq_0	true	eth_vs_worker_dispatch_max_ulp=0
+pinned_physical_cores_valid_eq_true	true	pinned_physical_cores_valid=true
+smt_sibling_overlap_count_eq_0	true	smt_sibling_overlap_count=0
+post_p150_tt_open_fds_eq_0	true	post_p150_tt_open_fds=0
+watchdog_timeout_ms_eq_2000	true	watchdog_timeout_ms=2000
+gfx906_s_memrealtime_ticks_2s_eq_50000000	true	gfx906_s_memrealtime_ticks_2s=50000000
+bar_zero_fault_detected_cleanly_eq_true	true	bar_zero_fault_detected_cleanly=true
+mutants_total_eq_36	true	mutants_total=36
+mutants_killed_eq_36	true	mutants_killed=36
+mutants_killed_eq_mutants_total	true	mutants_killed=36 vs mutants_total=36 (expected 36 == 36, zero escapes)
+clopper_pearson_95_lcb_valid	true	clopper_pearson_95_lcb=0.920153 (expected 0.05^(1/36)=0.92015349 within 1e-6, >= 0.920153 - 1e-6)
+blind_referee_leak_bits_eq_0	true	blind_referee_leak_bits=0
+asan_o3_byte_identical_eq_true	true	asan_o3_byte_identical=true
+all_pass_eq_true	true	all_pass=true

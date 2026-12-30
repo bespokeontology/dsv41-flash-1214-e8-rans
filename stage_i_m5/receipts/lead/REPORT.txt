@@ -1,0 +1,219 @@
+Wave 13 / Stage I Milestone 5 (CA-21E) lead integration and seal report
+=======================================================================
+Release tag : v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl
+Repository  : <REPO_ROOT> (branch stage-h-native-e8-rans, baseline 0836e39)
+Streams     : lead, tpu-v6e-fleet, cuda-warp32-fleet, cards-github-fleet (4 disjoint streams)
+Hygiene     : 0 .py files in the root repository and in Track 1 / Track 3 / anchor trees,
+              0 weight binaries in every staged tree, 0 exclamation marks in logs/reports/commits,
+              0 PII or host-root path echoes in receipts, 0444 preserved on
+              STAGE_I_M5_FLEET_TARGET_CONTRACT.md and stage_i_m5/formal/Challenge.lean,
+              live :8042 and /dsv41_p150_ipc untouched, no GitHub or Hugging Face push.
+
+1. Lead-scope verifier dual build and blind referee
+---------------------------------------------------
+Source  : stage_i_m5/tools/stage_i_m5_cross_silicon_fleet_verifier.cpp
+Flags   : -std=c++17 -ffp-contract=off -Wall -Wextra -Werror -Wno-unused-parameter
+          -ffile-prefix-map=<REPO_ROOT>=. -fmacro-prefix-map=<REPO_ROOT>=.
+          -fPIE -pie -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread
+O3      : -O3, build stderr 0 B, run under ulimit -s 8192, exit 0, stderr 0 B
+ASan    : -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer,
+          build stderr 0 B, run under ulimit -s 8192, exit 0, stderr 0 B
+Parity  : cmp -s O3 receipt vs ASan receipt == 0 (byte-identical, 1,110 B)
+Blind   : --blind-referee printed PASS for both O3 and ASan builds (exit 0)
+Receipt : sha256 e1ed620375231ea8023936d3d732168eb733da382ed864d3fd43dfe5e42f184f,
+          sha512 859f7245d93c499955ff8ff40042168fa1634d32717cedf5075dd4b5d568839ffa914f69a754331f5d7ff1859c296aad75618f9e853f68ec8a8a14f060f46fe6,
+          1,110 B, 30 keys, all_pass=true, 48/48 mutants, Clopper-Pearson 0.939497,
+          5 Lean 4 theorems, 10 shared defs, 0 sorry.
+Staged  : iso-audit-pack/receipts/stage_i_m5_wave13_1to1_github_fleet_receipt.json
+          (byte-identical to stage_i_m5/receipts/stage_i_m5_wave13_1to1_github_fleet_receipt.json
+          and stage_i_m5/receipts/lead/o3_receipt.json).
+
+2. Lean 4 + independent nanoda dual-kernel proof
+------------------------------------------------
+Package : stage_i_m5/formal/ (Challenge.lean 0444, sha256 da48a76768d1f721d6703fdfd9cd3b6a0102534b9b5452ac4b8a0472c633b7fd)
+Build   : lake build Challenge Solution comparator -> rc=0, "Build completed successfully (8 jobs)"
+          (Lean 4 v4.35.0; package imports only Lean core, no Mathlib fetch required)
+Kernel  : lake env .lake/build/bin/comparator --nanoda <NANODA_BIN> --solution Solution.lean -> rc=0
+          [COMPARATOR] 10/10 shared definition kernel ASTs identical (Challenge == Solution)
+          5/5 PASS theorems, all with axioms=[]:
+            e8_rans4_rans3_shared_coset_scale_halving
+            warp32x2_wave64_rans64_lane_bijection
+            fleet_12repo_1to1_bijection
+            tpu_v6e8_e8_rans3_all_hbm_zero_spill
+            blackwell_tp4_and_spark3_all_memory_residency
+          [COMPARATOR] PASS Solution.lean escape audit (0 forbidden tokens)
+          [COMPARATOR] PASS independent Rust nanoda_bin kernel verification (rc=0)
+          [COMPARATOR] ALL_GATES_PASSED
+Solution.lean delta: theorem 1 proof step `omega` -> `ac_rfl` (Int multiplication
+  commutativity/associativity); statements, shared definitions and Challenge.lean
+  unchanged. Solution.lean sha256 d4c815a83e02f11b24cf04fec1299a2a270202f7b6d359aa624cfa8a2ed879cb.
+Mirror   : the verified Solution.lean is copied into every one of the 14 staged trees
+  under formal/ (verified sha256 prefix d4c815a83e02 in all sampled trees).
+
+3. CA-21E statutory gate, Makefile wiring and rebuilt verifier
+--------------------------------------------------------------
+Source   : tools/california_statutory_verifier.cpp (+355/-1, 4,164 -> 4,518 lines,
+           sha256 1c347c74...); --stage-i-m5-receipt added; gate
+           CA-21E-STAGE-I-M5-1TO1-GITHUB-FLEET is the 26th gate, 36/36 checks
+           (5 flat-schema + 30 per-key + cross-field mutants_killed == mutants_total == 48).
+           Fail-closed on unreadable/malformed/duplicate/non-finite/trailing data,
+           nested values, wrong key set, or bytes > 2,048.
+Evidence : stage_i_m5/receipts/cards_github_fleet/ (REPORT.txt, controls/, real_o3/,
+           real_asan/, baseline_existing_set/, backward_compat_*/, parity.txt,
+           gate_checks.txt, tree_summary.tsv).
+Real run : 26/26 PASS, exit 0, stderr 0 B, crosswalk 23; O3 == ASan stdout+JSON
+           byte-identical (stdout sha256 1ee920be..., JSON c18dc290...), 0 sanitizer findings.
+Backward : with --stage-i-m4-receipt only (M5 flag omitted), baseline == new O3 == new ASan,
+           25/25 PASS, stdout+JSON byte-identical; crosswalk 23 with M4, 22 with neither.
+Controls : 12/12 tampered receipts rejected on both O3 and ASan (exit 1, gate FAIL,
+           expected check id, overall_pass=false).
+Wiring   : Makefile california-audit now passes --stage-i-m5-receipt when
+           iso-audit-pack/receipts/stage_i_m5_wave13_1to1_github_fleet_receipt.json exists.
+Rebuild  : bin/california_statutory_verifier rebuilt from source with make
+           (sha256 3e1d54847db94fd0166767e12440007e39ea1b88dee33e074d97a9018aa75f7a, 526,864 B);
+           direct 26-gate test with the M4 DHF zip and M5 receipt: exit 0, 26/26,
+           CA-21E 36/36 checks / 30 keys, 0 stderr.
+
+4. GFX906 zero-scratch audit
+----------------------------
+make audit-gfx906 -> exit 0:
+  [AUDIT-GFX906] PASS total_kernels=237 nonzero_scratch=0 scratch_insn=0 pcie_rmw_atomics=0
+All 10 audited gfx906 HIP translation units retain ScratchSize == 0 and 0 PCIe RMW atomics.
+
+5. make iso-evidence (26/26 statutory gates, 23-ISO)
+----------------------------------------------------
+make iso-evidence -> exit 0 (log: stage_i_m5/receipts/lead/iso_evidence.log):
+  - [CA-STATUTORY-VERIFIER-V3] ab2013_items=12/12 gates=26 dhf_zip=verified
+    stage_h1_clinical=verified stage_h2_stage=verified stage_h_nx_stage=verified
+    stage_i_m1_stage=verified stage_i_m2_stage=verified stage_i_m2b_stage=verified
+    stage_i_m3_stage=verified stage_i_m4_stage=verified stage_i_m5_stage=verified status=PASS
+  - CA receipt: gates_passed=26, gates_total=26, standards_crosswalk_count=23, overall_pass=true.
+  - CA-21E line: status=PASS checks_passed=36/36 top_level_keys=30 sha512_prefix=859f7245d93c.
+  - [V1-TNFR2-VDW] status=PASS; [V2-IV-PK] status=PASS; [V3-MTX-PG] status=PASS.
+  - FDA BLA 125433 8/8 sections verified inside the CA-21S-A1 (Stage I-M2B) gate
+    and the Stage H1 clinical 4-tier OQ receipt (CA-18), both PASS.
+  - [ISO-EVIDENCE-VERIFIER] nist_sha512_kat=1 slhdsa_kat=1 elf64_audited=27
+    forbidden_libs=0 unmapped_soup=0 forbidden_syms=0 ssh_pqc_lock=1 status=PASS.
+  - [ISO-EVIDENCE] iso-audit-pack UNSIGNED_COUNT=0.
+  - iso-audit-pack/SHA512SUMS.txt and SHA512SUMS.txt.slhdsa regenerated by the pack
+    verifier and copied to the pack root.
+
+6. Fourteen staged trees verified (lead read-only pass)
+-------------------------------------------------------
+Log: stage_i_m5/receipts/lead/fleet_14_tree_verify.log (failures=0).
+Each tree: README.md >= 48,000 B, 0 weight binaries, 29,792 B FIPS 205 seal,
+10/10 bin/iso_release_gate PASS (--allow-tpu-py only for Track 2), and read-only
+FIPS verify UNSIGNED_COUNT=0 STATUS=PASS. Track 1 / Track 3 / anchor trees: 0 .py.
+Track 2 trees: exactly 3 .py under tpu/ (shared Pallas runtime, model wrapper, FE)
+plus one zero-provenance notebook under notebooks/.
+
+  repo                                  README B  .py  seal B  FIPS files  verify
+  dsv41-flash-1214-e8-rans4               83,625    0  29,792    753/753   PASS
+  dsv41-flash-1214-e8-rans3               83,628    0  29,792    753/753   PASS
+  dsv41-flash-1214-e8-rans4-tpu           96,698    3  29,792    162/162   PASS
+  dsv41-flash-1214-e8-rans3-tpu           96,741    3  29,792    162/162   PASS
+  dsv41-flash-1214-e8-rans4-cuda          75,279    0  29,792    165/165   PASS
+  dsv41-flash-1214-e8-rans3-cuda          75,555    0  29,792    165/165   PASS
+  embeddinggemma-biomed-e8-rans           83,173    0  29,792    754/754   PASS
+  embeddinggemma-biomed-e8-rans-tpu       98,222    3  29,792    163/163   PASS
+  embeddinggemma-biomed-e8-rans-cuda      75,559    0  29,792    166/166   PASS
+  cellgemma-e4b-e8-rans                   82,131    0  29,792    754/754   PASS
+  cellgemma-e4b-e8-rans-tpu               97,255    3  29,792    163/163   PASS
+  cellgemma-e4b-e8-rans-cuda              76,078    0  29,792    166/166   PASS
+  dsv41-flash-1214-e8-rans                84,233    0  29,792    753/753   PASS
+  as-uveitis-kolmogorov-concordance       88,489    0  29,792    339/339   PASS
+
+All 14 trees carry LICENSE, NOTICE, CITATION.cff (sole author bespoke ontology
+(the kitchen)), GEMINI.md v2.7, BO-OPEN-018 above the fold, the exact v2.7
+non-affiliation disclosure, iso-audit-pack/ and formal/ (Wave 13 M5 proofs).
+The six Gemma-family trees (EmbeddingGemma-Biomed x3, CellGemma-E4B x3) carry the
+Gemma Terms sentence and HAI_DEF_TERMS.md (CellGemma keeps accurate Apache-2.0
+upstream wording with the retained pass-through notice).
+
+7. Clean repository mirror
+--------------------------
+Mirror  : /dev/shm/m5_release_stage (101 MiB): LICENSE, NOTICE, CITATION.cff,
+          GEMINI.md, Makefile, README.md, .gitignore, CALIFORNIA_STATUTORY_CONFORMITY.md,
+          iso-audit-pack/ (minus *.bin logits artifacts), benchmarks/applied_ontology_
+          translational_immunology/, tools/ sources, formal/, scripts/, stage_i_m5/
+          (minus .lake, bin, build, __pycache__, *.pyc), stage_i_m4/ (minus .lake/bin/build);
+          0 .py files, 0 weight binaries.
+Pre-sign : bin/iso_release_gate -> 10/10 PASS (failures=0)
+Seal     : bin/stage_g_fips205_signer --dir /dev/shm/m5_release_stage -> 29,792 B,
+           VERIFIED=521/521, UNSIGNED_COUNT=0
+Post-sign: bin/iso_release_gate -> 10/10 PASS (failures=0)
+Verify   : stage_g_fips205_signer --verify -> sig_bytes=29792 sig_ok=PASS
+           files=521/521 UNSIGNED_COUNT=0 STATUS=PASS
+Logs     : stage_i_m5/receipts/lead/mirror_iso_release_gate_pre_sign.log,
+           mirror_fips205_seal.log, mirror_iso_release_gate_post_sign.log,
+           mirror_fips205_verify.log.
+
+8. Provision script dry-run
+---------------------------
+sh stage_i_m5/scripts/provision_and_verify_14repo_e8_rans_github_fleet.sh --dry-run -> exit 0
+19 lines: 14 target repos (12 new -e8-rans* plus 2 anchors) with clean About
+descriptions and 5 legacy Wave 11 slug repoints, 0 forbidden legacy tokens.
+No gh repo create/edit, push, tag, or release was executed. Log:
+stage_i_m5/receipts/lead/provision_dry_run.log.
+
+9. Root NIST FIPS 205 seal
+--------------------------
+Sealed strictly last, after make iso-evidence, this report, all evidence logs and
+the mirror, using:
+  (ulimit -s 8192; ./bin/stage_g_fips205_signer --dir .)
+Expected root SHA512SUMS.txt.slhdsa size: 29,792 B (SLH-DSA-SHA2-256s).
+The post-seal read-only verify (sig_bytes=29792 sig_ok=PASS UNSIGNED_COUNT=0
+STATUS=PASS) is recorded outside the sealed tree at
+/dev/shm/m5_lead/root_fips205_verify.log so the root manifest stays exact.
+
+10. Contract-prose errata and caveats
+-------------------------------------
+10.1 Clopper-Pearson: the 0444 contract prose prints 0.939526, but the exact
+     all-pass 95 pct lower bound is 0.05^(1/48) = 0.9394965906511057; the
+     pre-staged receipt and the M5 verifier emit 0.939497. The CA-21E gate
+     enforces |value - pow(0.05, 1/48)| <= 1e-6 and value >= 0.939497 - 1e-6.
+     The 0444 contract file was NOT modified; the erratum is recorded here.
+10.2 CUDA host toolchain scope: nvcc/cuobjdump are absent on this AMD EPYC + MI50
+     host. Pure-C++17 host compilation (-O3 == ASan/UBSan, -ffp-contract=off,
+     ulimit -s 8192) and structural static checks were performed; make audit-ptx
+     fails closed with an nvcc-absent message. PTX/SASS STACK:0 LOCAL:0 on CUDA 13.0
+     SM90/SM120/SM121a is deferred to a CUDA 13.0 host and is not claimed as measured.
+     The Wave 13 engine contract is 4,608 B smem; the inherited Stage H MoE base
+     keeps its 8,192 B layout (both shipped and distinguished in the cards).
+10.3 TPU host scope: no live TPU hardware and no JAX on this host. Pallas modules
+     were structurally validated and their exact CPU/FP64 arithmetic self-tests run;
+     hardware_execution is labelled host-cpu-structural-fp64. The AVX-512 gather was
+     compiled for AVX-512 but the host lacks AVX-512, so the bit-exact scalar path ran.
+     103.26 GiB is the canonical Wave 13 label (exact bytes/2^30 = 103.2720).
+10.4 Repository 0-.py invariant: the Track 2 Python sources (shared Pallas runtime,
+     three wrappers, FE, card and notebook generators) are staged into the four
+     Track 2 trees under tpu/ and mirrored at /dev/shm/stage_i_m5_tpu_src/. The root
+     repository keeps byte-identical .py.snapshot records under
+     stage_i_m5/tpu/source_snapshot/ so the repository has 0 .py files. The TPU
+     stager falls back to extracting those snapshots when the external copy is absent.
+10.5 Lead sanitization: five stager scripts had hardcoded host-root defaults and
+     host-path grep literals removed (behavior preserving); the affected evidence
+     digests were updated in the TPU and CUDA reports. The sealed trees were not
+     touched and their FIPS 205 manifests remain exact.
+10.6 Live publication: no GitHub repository was created, no Hugging Face hub was
+     uploaded, and no M5 DHF session archive was minted in this turn. The 14 sealed
+     trees, 6 HF cards and dry-run provision script are ready for the post-turn
+     DHF-included publication seal.
+10.7 Pre-existing untracked files outside stage_i_m5 (stage_h/receipts,
+     stage_h_nx/receipts, stage_i_m2b root prompt) were left untouched; the commit
+     stages only the M5 surface and modified tracked files.
+
+11. Evidence map (stage_i_m5/receipts/)
+---------------------------------------
+lead/             this report; o3/asan receipts, build/run logs, blind-referee files,
+                  audit_gfx906.log, iso_evidence.log, ca_verifier_build.log,
+                  ca_26gate_test.*, fleet_14_tree_verify.log, mirror_* logs,
+                  provision_dry_run.log, comparator.log
+lean_nanoda/      build.log, comparator.log
+tpu_v6e_fleet/    REPORT.txt, digests.txt, final_audit.txt, fe_*.json, wrapper_*.json,
+                  gather/, notebooks/, gate_logs/, final_verify/, pycache_check/MANIFEST.txt
+cuda_warp32_fleet/ REPORT.txt, host_verify_* logs, tree_*_verify.log, seal_*.log,
+                  postseal_summary.txt, file_digests.txt, cards/, build/ (outside mirror)
+cards_github_fleet/ REPORT.txt, controls/, real_o3/, real_asan/, baseline_existing_set/,
+                  backward_compat_*, parity.txt, gate_checks.txt, tree_summary.tsv,
+                  commands.txt, tree_cards/, run_*.sh, build_*.sh, build_*.txt

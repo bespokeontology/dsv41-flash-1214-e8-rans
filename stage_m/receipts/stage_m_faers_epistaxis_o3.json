@@ -1,0 +1,2182 @@
+{
+  "receipt_id": "stage_m_faers_epistaxis_v1",
+  "pillar": "C",
+  "program": "stage_m_faers_pediatric_epistaxis_hepatic_verifier",
+  "schema_version": 1,
+  "faers_input_files": 32,
+  "faers_meta_files": 8,
+  "faers_reaction_files": 24,
+  "faers_pediatric_normal_plt_epistaxis_fraction": 0.77011494252873558,
+  "faers_pediatric_normal_plt_epistaxis_contract_expected": 0.5,
+  "faers_pediatric_normal_plt_epistaxis_contract_match": false,
+  "faers_pediatric_normal_plt_epistaxis_contract_mismatch_abs": 0.27011494252873558,
+  "faers_pediatric_normal_plt_epistaxis_numerator": 134,
+  "faers_pediatric_normal_plt_epistaxis_denominator": 174,
+  "faers_pediatric_normal_plt_epistaxis_exact_fraction": "134/174",
+  "faers_pediatric_alt_disproportionality_confirmed": true,
+  "faers_dual_immunosupp_infection_omega12_positive": true,
+  "faers_input_verification": {
+    "files_discovered": 32,
+    "manifest_faers_entries": 32,
+    "sha512_verified_count": 32,
+    "sha512_mismatch_count": 0,
+    "sha512_mismatches": [],
+    "sha512_missing_from_manifest": [],
+    "parse_error_count": 0,
+    "parse_errors": [],
+    "meta_files": 8,
+    "reaction_files": 24,
+    "meta_totals_present": 8,
+    "reaction_rows_total": 2400,
+    "meta_file_names": [
+      "faers_all_total_meta",
+      "faers_pediatric_total_meta",
+      "mtx_all_total_meta",
+      "mtx_epistaxis_total_meta",
+      "mtx_epistaxis_with_thrombocytopenia_meta",
+      "mtx_pediatric_epistaxis_total_meta",
+      "mtx_pediatric_epistaxis_with_thrombocytopenia_meta",
+      "mtx_pediatric_total_meta"
+    ],
+    "reaction_file_names": [
+      "adalimumab_no_mtx_reactions",
+      "adalimumab_pediatric_no_mtx_reactions",
+      "adalimumab_pediatric_plus_mtx_reactions",
+      "adalimumab_plus_mtx_reactions",
+      "etanercept_no_mtx_reactions",
+      "etanercept_pediatric_no_mtx_reactions",
+      "etanercept_pediatric_plus_mtx_reactions",
+      "etanercept_plus_mtx_reactions",
+      "faers_pediatric_background_reactions_top100",
+      "golimumab_no_mtx_reactions",
+      "golimumab_pediatric_no_mtx_reactions",
+      "golimumab_pediatric_plus_mtx_reactions",
+      "golimumab_plus_mtx_reactions",
+      "infliximab_no_mtx_reactions",
+      "infliximab_pediatric_no_mtx_reactions",
+      "infliximab_pediatric_plus_mtx_reactions",
+      "infliximab_plus_mtx_reactions",
+      "mtx_all_reactions_top100",
+      "mtx_oral_reactions_top100",
+      "mtx_pediatric_0_5_reactions",
+      "mtx_pediatric_12_17_reactions",
+      "mtx_pediatric_6_11_reactions",
+      "mtx_pediatric_reactions_top100",
+      "mtx_sc_reactions_top100"
+    ],
+    "sha512_all_verified": true,
+    "input_verification_pass": true
+  },
+  "faers_meta_totals": {
+    "faers_all_total": 21054159,
+    "faers_pediatric_total": 641798,
+    "mtx_all_total": 494399,
+    "mtx_pediatric_total": 29514,
+    "mtx_epistaxis_total": 2050,
+    "mtx_epistaxis_with_thrombocytopenia": 246,
+    "mtx_pediatric_epistaxis_total": 174,
+    "mtx_pediatric_epistaxis_with_thrombocytopenia": 40
+  },
+  "faers_epistaxis": {
+    "pediatric_normal_plt": {
+      "numerator": 134,
+      "denominator": 174,
+      "exact_fraction": "134/174",
+      "fraction": 0.77011494252873558,
+      "clopper_pearson_95_ci": [
+        0.70038939889715657,
+        0.83040175583810183
+      ],
+      "fisher_irwin_two_sided_p_vs_0p5": 4.6646003285329699e-13,
+      "contract_expected": 0.5,
+      "contract_match": false
+    },
+    "pediatric_with_thrombocytopenia": {
+      "numerator": 40,
+      "denominator": 174,
+      "fraction": 0.22988505747126436
+    },
+    "all_age_normal_plt": {
+      "numerator": 1804,
+      "denominator": 2050,
+      "exact_fraction": "1804/2050",
+      "fraction": 0.88,
+      "clopper_pearson_95_ci": [
+        0.86514326904748429,
+        0.8937600481797443
+      ]
+    },
+    "all_age_with_thrombocytopenia": {
+      "numerator": 246,
+      "denominator": 2050,
+      "fraction": 0.12
+    },
+    "derivation": "numerator = meta.results.total(epistaxis) - meta.results.total(epistaxis with thrombocytopenia); denominator = meta.results.total(epistaxis); exact integer subtraction"
+  },
+  "faers_hepatic_disproportionality": {
+    "statistic": "PRR (proportional reporting ratio) and ROR; background event count upper-bounded by the top-100 cutoff because the term is absent from the frozen background top-100 file",
+    "mtx_pediatric_total_reports": 29514,
+    "non_mtx_pediatric_total_reports": 612284,
+    "background_pediatric_total_reports": 641798,
+    "background_top100_cutoff": 3440,
+    "alt": {
+      "term": "ALANINE AMINOTRANSFERASE INCREASED",
+      "mtx_pediatric_count": 478,
+      "background_term_present": false,
+      "background_count_upper_bound": 3440,
+      "non_mtx_background_count_upper_bound": 2962,
+      "mtx_rate": 0.016195703733821239,
+      "non_mtx_background_rate_upper_bound": 0.0048376243703902111,
+      "prr": 3.3478630199051329,
+      "prr_95_ci_lower_bound": 2.9486804417390045,
+      "prr_95_ci_upper_bound": 3.7942008535502647,
+      "ror": 3.3865142984391818,
+      "fisher_irwin_two_sided_p": 9.769047820805957e-101,
+      "cp95_mtx_rate": [
+        0.014786450580604144,
+        0.017701312811121139
+      ],
+      "cp95_non_mtx_background_rate": [
+        0.0046653599781250055,
+        0.0050145991987805005
+      ]
+    },
+    "ast": {
+      "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+      "mtx_pediatric_count": 313,
+      "background_term_present": false,
+      "background_count_upper_bound": 3440,
+      "non_mtx_background_count_upper_bound": 3127,
+      "mtx_rate": 0.0106051365453683,
+      "non_mtx_background_rate_upper_bound": 0.0051071071594227515,
+      "prr": 2.0765447472159528,
+      "prr_95_ci_lower_bound": 1.7901753511576561,
+      "prr_95_ci_upper_bound": 2.4016091342794539,
+      "ror": 2.088084026893998,
+      "fisher_irwin_two_sided_p": 3.2970366625492632e-29,
+      "cp95_mtx_rate": [
+        0.0094679347536918944,
+        0.011840150369664959
+      ],
+      "cp95_non_mtx_background_rate": [
+        0.0049300904966858052,
+        0.0052888309223838026
+      ]
+    },
+    "confirmation_rule": "PRR > 1 for both ALT and AST, lower 95 percent bound > 1 for both, and Fisher-Irwin exact two-sided p < 0.05 for both",
+    "faers_pediatric_alt_disproportionality_confirmed": true
+  },
+  "faers_omega12": {
+    "definition": "Omega_12 = inverse-variance pooled log odds ratio (Haldane-Anscombe 0.5 shrinkage for zero cells) for the composite of serious/opportunistic infection and pediatric malignancy, anti-TNF + MTX versus anti-TNF monotherapy, in the four pediatric drug strata",
+    "serious_opportunistic_infection_terms": [
+      "SEPTIC SHOCK",
+      "SEPSIS",
+      "TUBERCULOSIS",
+      "HERPES ZOSTER",
+      "CYTOMEGALOVIRUS INFECTION",
+      "CYTOMEGALOVIRUS COLITIS",
+      "CYTOMEGALOVIRUS VIRAEMIA",
+      "CLOSTRIDIUM DIFFICILE INFECTION",
+      "PNEUMOCYSTIS JIROVECI PNEUMONIA",
+      "FUNGAL INFECTION",
+      "ASPERGILLUS INFECTION",
+      "OPPORTUNISTIC INFECTION",
+      "MENINGITIS",
+      "ENDOCARDITIS",
+      "OSTEOMYELITIS",
+      "OSTEOMYELITIS CHRONIC",
+      "BACTERIAL INFECTION"
+    ],
+    "pediatric_malignancy_terms": [
+      "CLEAR CELL RENAL CELL CARCINOMA",
+      "NEOPLASM MALIGNANT",
+      "MALIGNANT NEOPLASM",
+      "LYMPHOMA",
+      "LEUKAEMIA",
+      "LEUKEMIA",
+      "CANCER",
+      "TUMOUR MALIGNANT",
+      "TUMOR MALIGNANT",
+      "METASTATIC NEOPLASM"
+    ],
+    "benign_tumour_terms_excluded": [
+      "HAIR FOLLICLE TUMOUR BENIGN"
+    ],
+    "pneumonia_included_in_primary": false,
+    "census_denominator_note": "per-stratum reaction files omit meta.results.total; the sum of the 100 extracted reaction counts is used as a transparent census denominator proxy; event counts are top-100 censored",
+    "pediatric_strata": [
+      {
+        "drug": "adalimumab",
+        "stratum": "pediatric",
+        "combo_file": "adalimumab_pediatric_plus_mtx_reactions",
+        "mono_file": "adalimumab_pediatric_no_mtx_reactions",
+        "census_combo": 10682,
+        "census_mono": 17574,
+        "serious_opportunistic_infection_combo": 159,
+        "serious_opportunistic_infection_mono": 82,
+        "pediatric_malignancy_combo": 0,
+        "pediatric_malignancy_mono": 0,
+        "composite_combo": 159,
+        "composite_mono": 82,
+        "combo_infection_terms": [
+          {
+            "term": "SEPTIC SHOCK",
+            "count": 159
+          }
+        ],
+        "mono_infection_terms": [
+          {
+            "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+            "count": 82
+          }
+        ],
+        "combo_malignancy_terms": [],
+        "mono_malignancy_terms": [],
+        "shrinkage_log_odds_ratio": 1.1674069949250891,
+        "shrinkage_odds_ratio": 3.2136488177254079,
+        "shrinkage_or_ci95": [
+          2.4608663347632787,
+          4.1967085240577946
+        ],
+        "shrinkage_variance": 0.018542997374439714
+      },
+      {
+        "drug": "etanercept",
+        "stratum": "pediatric",
+        "combo_file": "etanercept_pediatric_plus_mtx_reactions",
+        "mono_file": "etanercept_pediatric_no_mtx_reactions",
+        "census_combo": 9407,
+        "census_mono": 15488,
+        "serious_opportunistic_infection_combo": 183,
+        "serious_opportunistic_infection_mono": 0,
+        "pediatric_malignancy_combo": 0,
+        "pediatric_malignancy_mono": 0,
+        "composite_combo": 183,
+        "composite_mono": 0,
+        "combo_infection_terms": [
+          {
+            "term": "SEPTIC SHOCK",
+            "count": 154
+          },
+          {
+            "term": "HERPES ZOSTER",
+            "count": 29
+          }
+        ],
+        "mono_infection_terms": [],
+        "combo_malignancy_terms": [],
+        "mono_malignancy_terms": [],
+        "shrinkage_log_odds_ratio": 6.4235966732098726,
+        "shrinkage_odds_ratio": 616.21545883245676,
+        "shrinkage_or_ci95": [
+          38.393784852500801,
+          9890.181266652633
+        ],
+        "shrinkage_variance": 2.0056225622717587
+      },
+      {
+        "drug": "golimumab",
+        "stratum": "pediatric",
+        "combo_file": "golimumab_pediatric_plus_mtx_reactions",
+        "mono_file": "golimumab_pediatric_no_mtx_reactions",
+        "census_combo": 646,
+        "census_mono": 574,
+        "serious_opportunistic_infection_combo": 4,
+        "serious_opportunistic_infection_mono": 14,
+        "pediatric_malignancy_combo": 0,
+        "pediatric_malignancy_mono": 0,
+        "composite_combo": 4,
+        "composite_mono": 14,
+        "combo_infection_terms": [
+          {
+            "term": "HERPES ZOSTER",
+            "count": 4
+          }
+        ],
+        "mono_infection_terms": [
+          {
+            "term": "HERPES ZOSTER",
+            "count": 5
+          },
+          {
+            "term": "CYTOMEGALOVIRUS COLITIS",
+            "count": 2
+          },
+          {
+            "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+            "count": 2
+          },
+          {
+            "term": "OSTEOMYELITIS CHRONIC",
+            "count": 5
+          }
+        ],
+        "combo_malignancy_terms": [],
+        "mono_malignancy_terms": [],
+        "shrinkage_log_odds_ratio": -1.306608826907415,
+        "shrinkage_odds_ratio": 0.27073661612773375,
+        "shrinkage_or_ci95": [
+          0.093453593339184543,
+          0.78432848532922428
+        ],
+        "shrinkage_variance": 0.29452828101731438
+      },
+      {
+        "drug": "infliximab",
+        "stratum": "pediatric",
+        "combo_file": "infliximab_pediatric_plus_mtx_reactions",
+        "mono_file": "infliximab_pediatric_no_mtx_reactions",
+        "census_combo": 10273,
+        "census_mono": 23524,
+        "serious_opportunistic_infection_combo": 159,
+        "serious_opportunistic_infection_mono": 254,
+        "pediatric_malignancy_combo": 50,
+        "pediatric_malignancy_mono": 0,
+        "composite_combo": 209,
+        "composite_mono": 254,
+        "combo_infection_terms": [
+          {
+            "term": "SEPTIC SHOCK",
+            "count": 159
+          }
+        ],
+        "mono_infection_terms": [
+          {
+            "term": "CYTOMEGALOVIRUS INFECTION",
+            "count": 54
+          },
+          {
+            "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+            "count": 200
+          }
+        ],
+        "combo_malignancy_terms": [
+          {
+            "term": "CLEAR CELL RENAL CELL CARCINOMA",
+            "count": 50
+          }
+        ],
+        "mono_malignancy_terms": [],
+        "shrinkage_log_odds_ratio": 0.64359498658902115,
+        "shrinkage_odds_ratio": 1.9033109723228203,
+        "shrinkage_or_ci95": [
+          1.5829114998907283,
+          2.2885629787985713
+        ],
+        "shrinkage_variance": 0.0088448747704424416
+      }
+    ],
+    "adult_strata_sensitivity": [
+      {
+        "drug": "adalimumab",
+        "stratum": "adult",
+        "combo_file": "adalimumab_plus_mtx_reactions",
+        "mono_file": "adalimumab_no_mtx_reactions",
+        "census_combo": 704263,
+        "census_mono": 964640,
+        "serious_opportunistic_infection_combo": 0,
+        "serious_opportunistic_infection_mono": 0,
+        "pediatric_malignancy_combo": 0,
+        "pediatric_malignancy_mono": 0,
+        "composite_combo": 0,
+        "composite_mono": 0,
+        "combo_infection_terms": [],
+        "mono_infection_terms": [],
+        "combo_malignancy_terms": [],
+        "mono_malignancy_terms": [],
+        "shrinkage_log_odds_ratio": 0.31460291716721578,
+        "shrinkage_odds_ratio": 1.3697153125215207,
+        "shrinkage_or_ci95": [
+          0.027178576203344049,
+          69.0293716388679
+        ],
+        "shrinkage_variance": 4.0000024565787067
+      },
+      {
+        "drug": "etanercept",
+        "stratum": "adult",
+        "combo_file": "etanercept_plus_mtx_reactions",
+        "mono_file": "etanercept_no_mtx_reactions",
+        "census_combo": 685910,
+        "census_mono": 793064,
+        "serious_opportunistic_infection_combo": 0,
+        "serious_opportunistic_infection_mono": 3224,
+        "pediatric_malignancy_combo": 0,
+        "pediatric_malignancy_mono": 0,
+        "composite_combo": 0,
+        "composite_mono": 3224,
+        "combo_infection_terms": [],
+        "mono_infection_terms": [
+          {
+            "term": "HERPES ZOSTER",
+            "count": 3224
+          }
+        ],
+        "combo_malignancy_terms": [],
+        "mono_malignancy_terms": [],
+        "shrinkage_log_odds_ratio": -8.6305964854098729,
+        "shrinkage_odds_ratio": 0.00017855810608866546,
+        "shrinkage_or_ci95": [
+          1.1166180842858991e-05,
+          0.0028553180087855156
+        ],
+        "shrinkage_variance": 2.0003128495954292
+      },
+      {
+        "drug": "golimumab",
+        "stratum": "adult",
+        "combo_file": "golimumab_plus_mtx_reactions",
+        "mono_file": "golimumab_no_mtx_reactions",
+        "census_combo": 475280,
+        "census_mono": 89436,
+        "serious_opportunistic_infection_combo": 0,
+        "serious_opportunistic_infection_mono": 1279,
+        "pediatric_malignancy_combo": 0,
+        "pediatric_malignancy_mono": 484,
+        "composite_combo": 0,
+        "composite_mono": 1763,
+        "combo_infection_terms": [],
+        "mono_infection_terms": [
+          {
+            "term": "SEPSIS",
+            "count": 372
+          },
+          {
+            "term": "TUBERCULOSIS",
+            "count": 412
+          },
+          {
+            "term": "HERPES ZOSTER",
+            "count": 495
+          }
+        ],
+        "combo_malignancy_terms": [],
+        "mono_malignancy_terms": [
+          {
+            "term": "NEOPLASM MALIGNANT",
+            "count": 484
+          }
+        ],
+        "shrinkage_log_odds_ratio": -9.8584883990544068,
+        "shrinkage_odds_ratio": 5.2301348721369414e-05,
+        "shrinkage_or_ci95": [
+          3.2700727631126556e-06,
+          0.0008365046518018567
+        ],
+        "shrinkage_variance": 2.000580564129399
+      },
+      {
+        "drug": "infliximab",
+        "stratum": "adult",
+        "combo_file": "infliximab_plus_mtx_reactions",
+        "mono_file": "infliximab_no_mtx_reactions",
+        "census_combo": 556243,
+        "census_mono": 433995,
+        "serious_opportunistic_infection_combo": 0,
+        "serious_opportunistic_infection_mono": 5841,
+        "pediatric_malignancy_combo": 0,
+        "pediatric_malignancy_mono": 0,
+        "composite_combo": 0,
+        "composite_mono": 5841,
+        "combo_infection_terms": [],
+        "mono_infection_terms": [
+          {
+            "term": "TUBERCULOSIS",
+            "count": 1677
+          },
+          {
+            "term": "HERPES ZOSTER",
+            "count": 2319
+          },
+          {
+            "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+            "count": 1845
+          }
+        ],
+        "combo_malignancy_terms": [],
+        "mono_malignancy_terms": [],
+        "shrinkage_log_odds_ratio": -9.6276121089839339,
+        "shrinkage_odds_ratio": 6.5884186390046824e-05,
+        "shrinkage_or_ci95": [
+          4.1204785644258453e-06,
+          0.0010534519105994365
+        ],
+        "shrinkage_variance": 2.0001753222862635
+      }
+    ],
+    "omega_12": 0.78702086832967399,
+    "omega_12_se": 0.07649822100521135,
+    "omega_12_odds_ratio": 2.1968419862977018,
+    "omega_12_odds_ratio_ci95": [
+      1.8909646775878182,
+      2.5521971774305143
+    ],
+    "omega_12_positive": true,
+    "mantel_haenszel_odds_ratio_shrunk": 3.1421118880655592,
+    "infection_only_log_odds_ratio": 0.62845315494450094,
+    "infection_only_odds_ratio": 1.8747084517731027,
+    "infection_only_ci95": [
+      1.6012501905424543,
+      2.1948673604584479
+    ],
+    "malignancy_only_log_odds_ratio": 2.3432325200429633,
+    "malignancy_only_odds_ratio": 10.414848414215385,
+    "malignancy_only_ci95": [
+      1.7977874032260457,
+      60.334757767487972
+    ],
+    "sensitivity_with_pneumonia_log_odds_ratio": 0.44151343833990825,
+    "sensitivity_with_pneumonia_odds_ratio": 1.5550589242784385,
+    "sensitivity_with_pneumonia_ci95": [
+      1.3807245082833151,
+      1.7514053263127962
+    ],
+    "adult_sensitivity_log_odds_ratio": -7.9881746131600657,
+    "adult_sensitivity_odds_ratio": 0.00033945315148762597,
+    "adult_sensitivity_ci95": [
+      7.7140565231952142e-05,
+      0.0014937464057776018
+    ],
+    "confirmation_rule": "Omega_12 > 0 and lower 95 percent confidence bound > 0",
+    "faers_dual_immunosupp_infection_omega12_positive": true
+  },
+  "faers_term_extraction_matrix": [
+    {
+      "file": "mtx_all_reactions_top100",
+      "rows_extracted": 100,
+      "census_sum": 1362992,
+      "top100_cutoff": 5684,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 12414,
+          "present_in_top100": true
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 18487,
+          "present_in_top100": true
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    },
+    {
+      "file": "mtx_oral_reactions_top100",
+      "rows_extracted": 100,
+      "census_sum": 759702,
+      "top100_cutoff": 3126,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 7850,
+          "present_in_top100": true
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 8463,
+          "present_in_top100": true
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    },
+    {
+      "file": "mtx_sc_reactions_top100",
+      "rows_extracted": 100,
+      "census_sum": 828819,
+      "top100_cutoff": 3176,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 8383,
+          "present_in_top100": true
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 9002,
+          "present_in_top100": true
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    },
+    {
+      "file": "mtx_pediatric_reactions_top100",
+      "rows_extracted": 100,
+      "census_sum": 50736,
+      "top100_cutoff": 214,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 734,
+          "present_in_top100": true
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 478,
+          "present_in_top100": true
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 313,
+          "present_in_top100": true
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 239,
+          "present_in_top100": true
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 506,
+          "present_in_top100": true
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 455,
+          "present_in_top100": true
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    },
+    {
+      "file": "mtx_pediatric_0_5_reactions",
+      "rows_extracted": 100,
+      "census_sum": 12550,
+      "top100_cutoff": 52,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 180,
+          "present_in_top100": true
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 154,
+          "present_in_top100": true
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 90,
+          "present_in_top100": true
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 52,
+          "present_in_top100": true
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 191,
+          "present_in_top100": true
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 119,
+          "present_in_top100": true
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    },
+    {
+      "file": "mtx_pediatric_6_11_reactions",
+      "rows_extracted": 100,
+      "census_sum": 16543,
+      "top100_cutoff": 69,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 240,
+          "present_in_top100": true
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 167,
+          "present_in_top100": true
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 102,
+          "present_in_top100": true
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 78,
+          "present_in_top100": true
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 99,
+          "present_in_top100": true
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 146,
+          "present_in_top100": true
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    },
+    {
+      "file": "mtx_pediatric_12_17_reactions",
+      "rows_extracted": 100,
+      "census_sum": 23619,
+      "top100_cutoff": 103,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 314,
+          "present_in_top100": true
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 157,
+          "present_in_top100": true
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 121,
+          "present_in_top100": true
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 131,
+          "present_in_top100": true
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 216,
+          "present_in_top100": true
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 190,
+          "present_in_top100": true
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    },
+    {
+      "file": "faers_pediatric_background_reactions_top100",
+      "rows_extracted": 100,
+      "census_sum": 866408,
+      "top100_cutoff": 3440,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 3694,
+          "present_in_top100": true
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 4148,
+          "present_in_top100": true
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 7304,
+          "present_in_top100": true
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    },
+    {
+      "file": "adalimumab_plus_mtx_reactions",
+      "rows_extracted": 100,
+      "census_sum": 704263,
+      "top100_cutoff": 3042,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 8090,
+          "present_in_top100": true
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 6118,
+          "present_in_top100": true
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    },
+    {
+      "file": "adalimumab_no_mtx_reactions",
+      "rows_extracted": 100,
+      "census_sum": 964640,
+      "top100_cutoff": 3770,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 10287,
+          "present_in_top100": true
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    },
+    {
+      "file": "adalimumab_pediatric_plus_mtx_reactions",
+      "rows_extracted": 100,
+      "census_sum": 10682,
+      "top100_cutoff": 36,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 159,
+          "present_in_top100": true
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    },
+    {
+      "file": "adalimumab_pediatric_no_mtx_reactions",
+      "rows_extracted": 100,
+      "census_sum": 17574,
+      "top100_cutoff": 57,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 72,
+          "present_in_top100": true
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 82,
+          "present_in_top100": true
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    },
+    {
+      "file": "etanercept_plus_mtx_reactions",
+      "rows_extracted": 100,
+      "census_sum": 685910,
+      "top100_cutoff": 2686,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 7787,
+          "present_in_top100": true
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 5328,
+          "present_in_top100": true
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    },
+    {
+      "file": "etanercept_no_mtx_reactions",
+      "rows_extracted": 100,
+      "census_sum": 793064,
+      "top100_cutoff": 2518,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 7385,
+          "present_in_top100": true
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 3224,
+          "present_in_top100": true
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    },
+    {
+      "file": "etanercept_pediatric_plus_mtx_reactions",
+      "rows_extracted": 100,
+      "census_sum": 9407,
+      "top100_cutoff": 28,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 154,
+          "present_in_top100": true
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 29,
+          "present_in_top100": true
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    },
+    {
+      "file": "etanercept_pediatric_no_mtx_reactions",
+      "rows_extracted": 100,
+      "census_sum": 15488,
+      "top100_cutoff": 39,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 52,
+          "present_in_top100": true
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 71,
+          "present_in_top100": true
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    },
+    {
+      "file": "golimumab_plus_mtx_reactions",
+      "rows_extracted": 100,
+      "census_sum": 475280,
+      "top100_cutoff": 1708,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 5928,
+          "present_in_top100": true
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 2901,
+          "present_in_top100": true
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    },
+    {
+      "file": "golimumab_no_mtx_reactions",
+      "rows_extracted": 100,
+      "census_sum": 89436,
+      "top100_cutoff": 332,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 3238,
+          "present_in_top100": true
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 495,
+          "present_in_top100": true
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    },
+    {
+      "file": "golimumab_pediatric_plus_mtx_reactions",
+      "rows_extracted": 100,
+      "census_sum": 646,
+      "top100_cutoff": 2,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 2,
+          "present_in_top100": true
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 4,
+          "present_in_top100": true
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    },
+    {
+      "file": "golimumab_pediatric_no_mtx_reactions",
+      "rows_extracted": 100,
+      "census_sum": 574,
+      "top100_cutoff": 2,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 2,
+          "present_in_top100": true
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 2,
+          "present_in_top100": true
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 12,
+          "present_in_top100": true
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 5,
+          "present_in_top100": true
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 2,
+          "present_in_top100": true
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    },
+    {
+      "file": "infliximab_plus_mtx_reactions",
+      "rows_extracted": 100,
+      "census_sum": 556243,
+      "top100_cutoff": 2267,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 7044,
+          "present_in_top100": true
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 4643,
+          "present_in_top100": true
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    },
+    {
+      "file": "infliximab_no_mtx_reactions",
+      "rows_extracted": 100,
+      "census_sum": 433995,
+      "top100_cutoff": 1590,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 4582,
+          "present_in_top100": true
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 2319,
+          "present_in_top100": true
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 1845,
+          "present_in_top100": true
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    },
+    {
+      "file": "infliximab_pediatric_plus_mtx_reactions",
+      "rows_extracted": 100,
+      "census_sum": 10273,
+      "top100_cutoff": 31,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 159,
+          "present_in_top100": true
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 50,
+          "present_in_top100": true
+        }
+      ]
+    },
+    {
+      "file": "infliximab_pediatric_no_mtx_reactions",
+      "rows_extracted": 100,
+      "census_sum": 23524,
+      "top100_cutoff": 54,
+      "terms": [
+        {
+          "term": "EPISTAXIS",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ALANINE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC ENZYME INCREASED",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATOTOXICITY",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "HEPATIC FUNCTION ABNORMAL",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "SEPTIC SHOCK",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "PNEUMONIA",
+          "count": 188,
+          "present_in_top100": true
+        },
+        {
+          "term": "HERPES ZOSTER",
+          "count": 0,
+          "present_in_top100": false
+        },
+        {
+          "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+          "count": 200,
+          "present_in_top100": true
+        },
+        {
+          "term": "CLEAR CELL RENAL CELL CARCINOMA",
+          "count": 0,
+          "present_in_top100": false
+        }
+      ]
+    }
+  ],
+  "contract_mismatches": [
+    "faers_pediatric_normal_plt_epistaxis_fraction_expected_0.5_derived_134_of_174"
+  ],
+  "faers_core_verification_pass": true,
+  "faers_all_checks_pass": true
+}

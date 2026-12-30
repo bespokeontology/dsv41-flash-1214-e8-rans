@@ -1,0 +1,14 @@
+=== WAVE 13 STAGE I-M5 CUDA WARP32 2x E8-RANS{4,3} PURE-C++17 HOST VERIFICATION ===
+scope: host C++17 only; nvcc/cuobjdump absent on this host; PTX/SASS STACK:0 LOCAL:0 deferred to CUDA 13.0 host
+[PASS] lane_bijection_64                  lanes=64 forward=64 inverse=64 perm=64 roundtrip=64 max=63
+[PASS] e8_coset_decode_32                 symbols=32 exact=32 d4_eq_2d3=32 neg0=0 zero_scale=64 tier2x=32
+[PASS] swiglu10_bounded                   cases=255 finite=255 bounded=255 ref=255 neg0=0 clamp=28 zero=14 mono=18 max_abs=99.995461
+[PASS] cp2_cp4_lse_combine                cases=14 cp2_ref=14 cp4_ref=36 assoc=12 comm=12 empty=1 worst_rel=1.226e-07
+[PASS] kvblk_v3_magic                     magic=KVBLKV03 engine=1 superpage=8192 hdr=104 sealed=1 tamper=1/1/1
+[PASS] kdl_est_b8_orthogonality           slots=8 valid=24 taint_rejected=24 gate_closed=16 bad_tier=32 bad_slot=24 P_execP_taint0=8
+[PASS] box3d_lease_bounds                 pages=4096 tokens=1048576 valid=56 invalid=72 B4..8=5 disjoint=5 cover4096=5
+[PASS] wave13_contract_constants          smem=4608 kvblk=8192 est=15728640 fips=29792 card=48000 engram=103.26GiB bpw=4.204927/3.117710
+[PASS] spark_uma_pread_64mib              chunk=64MiB full=1 offset=1 zero=1 eof_reject=1 short_reject=1 fnv=0xec942ff46bc22325
+FNV1A64_PARITY_DIGEST: 0x19146268a482de57
+FAILURES: 0
+STATUS: PASS

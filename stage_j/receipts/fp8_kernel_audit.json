@@ -1,0 +1,148 @@
+{
+  "receipt_id": "stage_j_fp8_kernel_audit_ca22_v2_2_0",
+  "branch": "stage-j-kdk-kdl-speed",
+  "base_tag": "v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl",
+  "vgpr_limit": 120,
+  "perm_build": {
+    "define": "DSV41_FP8_PERM_UNPACK",
+    "asm_path": "stage_j/receipts/fp8_kernels_perm.s",
+    "asm_sha256": "b4a7f89d1e701d13f7e12c29304b17830707ceb100c1d151efdf80b8118c3580",
+    "object_path": "/dev/shm/dsv41_mi50_kernels_stage_j.o",
+    "object_sha256": "faf3eea10035dc4235ea19926245ea5e6ccd5db40206a5d84aa661a8901ee4a7",
+    "device_object_path": "/dev/shm/dsv41_mi50_kernels_stage_j.device.o",
+    "device_object_sha256": "6066e415e7a03daf2b53131a57f8ef2e5afd8b80c5f13fc17324a21c8928547d",
+    "asm_command": "/opt/rocm/bin/hipcc --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 -O3 -std=c++17 --offload-arch=gfx906 -fno-gpu-rdc --cuda-device-only -Isrc -Imi50 -Istage_h -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. -DDSV41_FP8_PERM_UNPACK -S mi50/dsv41_mi50_kernels.hip -o /dev/shm/fp8_kernels_perm.s",
+    "object_command": "/opt/rocm/bin/hipcc --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 -O3 -std=c++17 --offload-arch=gfx906 -fno-gpu-rdc --cuda-device-only -Isrc -Imi50 -Istage_h -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. -DDSV41_FP8_PERM_UNPACK -c mi50/dsv41_mi50_kernels.hip -o /dev/shm/dsv41_mi50_kernels_stage_j.o",
+    "asm_exit_code": 0,
+    "object_exit_code": 0,
+    "kernels": {
+      "k_fp8_gemm_bm128_bn64": {
+        "vgpr": 119,
+        "sgpr": 47,
+        "private_segment_bytes": 0,
+        "group_segment_bytes": 13896,
+        "scratch_loads": 0,
+        "scratch_stores": 0,
+        "vgpr_spill_count": 0,
+        "sgpr_spill_count": 0,
+        "v_perm_b32": 4,
+        "v_and_b32": 45,
+        "v_lshrrev_b32": 39,
+        "v_and_or_b32": 5,
+        "v_dot2_f32_f16": 64,
+        "v_fma": 32,
+        "v_fmac": 32,
+        "ds_read": 29,
+        "ds_write": 18,
+        "vgpr_within_limit": true
+      },
+      "k_fp8_grouped_wo_a_bm128_bn64": {
+        "vgpr": 110,
+        "sgpr": 37,
+        "private_segment_bytes": 0,
+        "group_segment_bytes": 13896,
+        "scratch_loads": 0,
+        "scratch_stores": 0,
+        "vgpr_spill_count": 0,
+        "sgpr_spill_count": 0,
+        "v_perm_b32": 4,
+        "v_and_b32": 46,
+        "v_lshrrev_b32": 39,
+        "v_and_or_b32": 5,
+        "v_dot2_f32_f16": 32,
+        "v_fma": 32,
+        "v_fmac": 32,
+        "ds_read": 27,
+        "ds_write": 15,
+        "vgpr_within_limit": true,
+        "note": "Gated p-loop unroll 1 under DSV41_FP8_PERM_UNPACK keeps VGPR at 110 with 0 scratch; the default macro-off path keeps unroll 2 and the pre-existing 122 VGPR baseline."
+      }
+    },
+    "embedding_instruction_mix_per_pair": [
+      "v_perm_b32 (selectors 0x01010000 / 0x03030202 in SGPR)",
+      "v_and_b32_e32 0x80008000",
+      "v_lshrrev_b32_e32 shift right by 1",
+      "v_and_or_b32 mask 0x3f803f80 plus OR of sign bits"
+    ],
+    "scratch_size_zero": true,
+    "vgpr_all_within_limit": true
+  },
+  "default_build": {
+    "define": "undefined",
+    "asm_path": "/dev/shm/fp8_kernels_default.s",
+    "asm_sha256": "d2723007ad522d438bc488505e56072d51ec2f24b394f256d366edb980a90b20",
+    "baseline_asm_sha256": "d2723007ad522d438bc488505e56072d51ec2f24b394f256d366edb980a90b20",
+    "object_path": "/dev/shm/dsv41_mi50_kernels_stage_j_default.o",
+    "object_sha256": "6fc5f1209c26e6d620ba62d71363c7980a5654bba28d06120924ea079115d6b9",
+    "device_object_path": "/dev/shm/dsv41_mi50_kernels_stage_j_default.device.o",
+    "device_object_sha256": "9d9710b6ad5964a5f09fa8f1b4d41eb19d95ce6c130ed505613555b0d476c463",
+    "asm_command": "/opt/rocm/bin/hipcc --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 -O3 -std=c++17 --offload-arch=gfx906 -fno-gpu-rdc --cuda-device-only -Isrc -Imi50 -Istage_h -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. -S mi50/dsv41_mi50_kernels.hip -o /dev/shm/fp8_kernels_default.s",
+    "object_command": "/opt/rocm/bin/hipcc --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 -O3 -std=c++17 --offload-arch=gfx906 -fno-gpu-rdc --cuda-device-only -Isrc -Imi50 -Istage_h -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. -c mi50/dsv41_mi50_kernels.hip -o /dev/shm/dsv41_mi50_kernels_stage_j_default.o",
+    "asm_exit_code": 0,
+    "object_exit_code": 0,
+    "kernels": {
+      "k_fp8_gemm_bm128_bn64": {
+        "vgpr": 119,
+        "sgpr": 44,
+        "private_segment_bytes": 0,
+        "scratch_loads": 0,
+        "scratch_stores": 0,
+        "v_perm_b32": 0,
+        "v_dot2_f32_f16": 64,
+        "body_sha256_equals_baseline": true,
+        "body_lines": 2796
+      },
+      "k_fp8_grouped_wo_a_bm128_bn64": {
+        "vgpr": 122,
+        "sgpr": 34,
+        "private_segment_bytes": 0,
+        "scratch_loads": 0,
+        "scratch_stores": 0,
+        "v_perm_b32": 0,
+        "v_dot2_f32_f16": 64,
+        "body_sha256_equals_baseline": true,
+        "body_lines": 1434
+      }
+    },
+    "entire_asm_byte_identical_to_baseline": true,
+    "scratch_size_zero": true
+  },
+  "host_device_werror_build": {
+    "command_default": "/opt/rocm/bin/hipcc --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 -O3 -std=c++17 --offload-arch=gfx906 -fno-gpu-rdc -Werror -Isrc -Imi50 -Istage_h -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. -c mi50/dsv41_mi50_kernels.hip -o /dev/shm/fp8_hostdev_default.o",
+    "command_perm": "/opt/rocm/bin/hipcc --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 -O3 -std=c++17 --offload-arch=gfx906 -fno-gpu-rdc -Werror -Isrc -Imi50 -Istage_h -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. -DDSV41_FP8_PERM_UNPACK -c mi50/dsv41_mi50_kernels.hip -o /dev/shm/fp8_hostdev_perm.o",
+    "default_exit_code": 0,
+    "perm_exit_code": 0,
+    "unused_function_guard": "the three Stage J perm helpers are wrapped in #ifdef DSV41_FP8_PERM_UNPACK"
+  },
+  "gfx906_audit": {
+    "command": "make audit-gfx906",
+    "log": "stage_j/receipts/fp8_audit_gfx906.log",
+    "exit_code": 0,
+    "target_file": "mi50/dsv41_mi50_kernels.hip",
+    "target_file_kernels": 152,
+    "total_kernels": 237,
+    "nonzero_scratch_kernels": 0,
+    "scratch_insn": 0,
+    "pcie_rmw_atomics": 0,
+    "result": "PASS"
+  },
+  "verifier_cross_check": {
+    "verifier_json": "stage_j/receipts/fp8_verifier_o3.json",
+    "gfx906_kernel_asm_checked": true,
+    "gfx906_nonzero_scratch_kernels": 0,
+    "gfx906_pcie_rmw_atomics": 0,
+    "gfx906_fp8_gemm_bm128_bn64_vgpr": 119,
+    "gfx906_fp8_grouped_wo_a_bm128_bn64_vgpr": 110,
+    "gfx906_fp8_perm_macro_mentions": 6,
+    "gfx906_fp8_epilogue_256_mentions": 2,
+    "all_pass": true
+  },
+  "fail_closed_check": {
+    "command": "/dev/shm/fp8_verifier_o3 --kernels-asm /dev/shm/does_not_exist.s",
+    "exit_code": 1,
+    "gfx906_kernel_asm_checked": false,
+    "all_pass": false
+  },
+  "asm_evidence_file": "stage_j/receipts/fp8_kernel_asm_evidence.txt",
+  "all_pass": true
+}

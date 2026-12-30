@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Emit the four Wave 13 Track 2 zero-attribution 3-click Colab notebooks.
+
+Outputs (tree-relative, mirrored under stage_i_m5/tpu/notebooks/):
+  notebooks/dsv41_1214_e8_rans4_tpu_colab.ipynb
+  notebooks/dsv41_1214_e8_rans3_tpu_colab.ipynb
+  notebooks/embeddinggemma_biomed_e8_rans_tpu_colab.ipynb
+  notebooks/cellgemma_e4b_e8_rans_tpu_colab.ipynb
+
+Every notebook is clean nbformat 4.5 JSON with zero provenance metadata, zero
+authorship tags, zero /drive/ paths, the LIBTPU_INIT_ARGS scoped VMEM limit,
+and a 3-click flow: clone+build, stream+run, scrub+teardown.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from typing import Dict, List
+
+NB_META = {
+    "accelerator": "TPU",
+    "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+    "language_info": {"name": "python", "version": "3.12.0"},
+}
+
+VMEM_ARGS = "--xla_tpu_scoped_vmem_limit_kib=65536 --xla_tpu_use_enhanced_launch_barrier=true"
+
+MODELS: Dict[str, Dict[str, str]] = {
+    "dsv41": {
+        "repo": "bespokeontology/dsv41-flash-1214-e8-rans4-tpu",
+        "repo_r3": "bespokeontology/dsv41-flash-1214-e8-rans3-tpu",
+        "hub_r4": "kapitoshkina-ai/DeepSeek-V4.1-Flash-1214-E8-RANS4",
+        "hub_r3": "kapitoshkina-ai/DeepSeek-V4.1-Flash-1214-E8-RANS3",
+        "wrapper": "tpu/dsv41_e8_rans_pallas_v6e.py",
+        "model_arg": "dsv41",
+        "title": "DeepSeek-V4.1-Flash-1214 E8-RANS4/E8-RANS3",
+        "shard_r4": "experts_e8_rans4/e8_rans4_layer_00.safetensors",
+        "shard_r3": "experts_e8_rans3/e8_rans3_layer_00.safetensors",
+        "license_line": "Apache-2.0 engine and verifiers; upstream weights MIT on the linked Hugging Face hubs",
+        "extra_md": "15,744 routed experts, 15.12 GiB lossless spine and DeepSeek-ViT, 2.79 GiB 1M B=8 Box3D CSA2 KV, 103.26 GiB Engram-E8-HiFi8 DDR5 gather.",
+        "hbm_r4": "v6e-8 218.60 / 250.00 GiB HBM plus 175.31 GiB DDR5; v6e-16 393.91 / 500.00 GiB 100% All-HBM",
+        "hbm_r3": "v6e-8 220.14 / 250.00 GiB HBM with 0 DDR5 expert spills",
+    },
+    "biomed": {
+        "repo": "bespokeontology/embeddinggemma-biomed-e8-rans-tpu",
+        "repo_r3": "bespokeontology/embeddinggemma-biomed-e8-rans-tpu",
+        "hub_r4": "kapitoshkina-ai/EmbeddingGemma-Biomed-E8-RANS4",
+        "hub_r3": "kapitoshkina-ai/EmbeddingGemma-Biomed-E8-RANS3",
+        "wrapper": "tpu/eg_e8_rans_pallas_v6e.py",
+        "model_arg": "biomed",
+        "title": "EmbeddingGemma-Biomed E8-RANS4/E8-RANS3",
+        "shard_r4": "e8_rans4/embeddinggemma_biomed_e8_rans4.safetensors",
+        "shard_r3": "e8_rans3/embeddinggemma_biomed_e8_rans3.safetensors",
+        "license_line": "Apache-2.0 engine and verifiers; upstream weights HAI-DEF Terms of Use (HAI_DEF_TERMS.md shipped)",
+        "extra_md": "24L text backbone, 16L vision encoder, 49/49 lossless BF16 PLE, trained Matryoshka shells {768, 512, 256}, 128d rejected fail-closed.",
+        "hbm_r4": "232.77 MiB compute graph, 100% All-HBM on v5e-1 / v6e-1",
+        "hbm_r3": "203.29 MiB compute graph, 100% All-HBM on v5e-1 / v6e-1",
+    },
+    "cellgemma": {
+        "repo": "bespokeontology/cellgemma-e4b-e8-rans-tpu",
+        "repo_r3": "bespokeontology/cellgemma-e4b-e8-rans-tpu",
+        "hub_r4": "kapitoshkina-ai/CellGemma-E4B-E8-RANS4",
+        "hub_r3": "kapitoshkina-ai/CellGemma-E4B-E8-RANS3",
+        "wrapper": "tpu/cellgemma_e8_rans_pallas_v6e.py",
+        "model_arg": "cellgemma",
+        "title": "CellGemma-E4B E8-RANS4/E8-RANS3",
+        "shard_r4": "e8_rans4/cellgemma_e4b_e8_rans4.safetensors",
+        "shard_r3": "e8_rans3/cellgemma_e4b_e8_rans3.safetensors",
+        "license_line": "Apache-2.0 engine and derivative weights; upstream CellGemma-E4B Apache-2.0 with Gemma Terms pass-through notice",
+        "extra_md": "42 layers plus 13 bundled Stage-2 ExpressionDecoder MLPs, 225,113-cell concordance corpus, 100% All-HBM below 10.5 GiB on free Colab v5e-1 and v6e-1.",
+        "hbm_r4": "10.4 GB total, 1.414 GiB FFN, 100% All-HBM on v5e-1 / v6e-1",
+        "hbm_r3": "9.95 GB total, 1.020 GiB FFN, 100% All-HBM on v5e-1 / v6e-1",
+    },
+}
+
+GEMMA_TERMS = "Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms"
+DISCLOSURE = (
+    "Independent release by bespoke ontology (the kitchen); model/tool credits denote AI engineering "
+    "tools used and do not imply affiliation with or endorsement by Google LLC or DeepSeek."
+)
+
+
+def _code_cell(src: str) -> Dict[str, object]:
+    lines = src.splitlines(keepends=True)
+    return {
+        "cell_type": "code",
+        "execution_count": None,
+        "metadata": {},
+        "outputs": [],
+        "source": lines,
+    }
+
+
+def _md_cell(src: str) -> Dict[str, object]:
+    lines = src.splitlines(keepends=True)
+    return {"cell_type": "markdown", "metadata": {}, "source": lines}
+
+
+def build_notebook(model: str, tier: str) -> Dict[str, object]:
+    m = MODELS[model]
+    repo = m["repo"] if tier == "rans4" or model != "dsv41" else m["repo_r3"]
+    hub = m["hub_r4"] if tier == "rans4" else m["hub_r3"]
+    shard = m["shard_r4"] if tier == "rans4" else m["shard_r3"]
+    hbm = m["hbm_r4"] if tier == "rans4" else m["hbm_r3"]
+    tier_label = "E8-RANS4" if tier == "rans4" else "E8-RANS3"
+    bpw = {"dsv41": {"rans4": "4.204927", "rans3": "3.117710"}, "biomed": {"rans4": "4.292", "rans3": "3.204"}, "cellgemma": {"rans4": "3.678", "rans3": "2.655"}}[model][tier]
+
+    intro = f"""# {m['title']} - Wave 13 Cloud TPU Trillium `v6e` Pallas Mosaic + 3-Click Colab (`{tier_label}`)
+
+**Release:** `v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl` | **Repository:** `{repo}` | **Bound hub:** `{hub}` | **Effective bpw:** `{bpw}`
+**License:** {m['license_line']}
+**Facility facts:** `B=4..8` Box3D page leases across `1,048,576` tokens, `128 MiB` VMEM / `256x256` MXU, shared 32-symbol E8 coset LUT with `d3 = 0.5 * d4`, `Engram-E8-HiFi8` `280 B/row` D8-coset gather at `103.26 GiB`, `.kvblk v3` `KVBLKV03` `8,192 B` superpages with `KDL` `EST` orthogonality (`P_exec * P_taint == 0`), `29,792 B` FIPS 205 seal, `0` weight binaries in the repository.
+{m['extra_md']}
+**Residency:** {hbm}
+
+{GEMMA_TERMS if model in ('biomed', 'cellgemma') else 'DeepSeek-V4.1-Flash-1214 weights remain MIT on the linked Hugging Face hubs.'}
+
+{DISCLOSURE}
+
+This notebook is a clean 3-click flow: Cell 1 clones the source-only repository into `/dev/shm` and builds the host gather and Python structural checks; Cell 2 streams one shard (optional, network permitting) and runs the Pallas Mosaic / FP64 audit; Cell 3 scrubs `/dev/shm` and tears down any Cloud TPU resources. Set `TIER` in Cell 2 to switch between `E8-RANS4` and `E8-RANS3`.
+"""
+
+    cell1 = f"""# Cell 1: Clone the source-only Track 2 repository into /dev/shm and build host verifiers
+import os, subprocess, sys
+os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
+os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
+os.environ["LIBTPU_INIT_ARGS"] = "{VMEM_ARGS}"
+REPO = "/dev/shm/{model}_wave13_tpu"
+if not os.path.isdir(REPO):
+    subprocess.check_call(["git", "clone", "--depth", "1", "https://github.com/{repo}.git", REPO])
+# Build the pure-C++17 Engram-E8-HiFi8 DDR5 gather (AVX-512 target function, scalar fallback).
+subprocess.check_call([
+    "g++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-Werror", "-pedantic",
+    "-ffile-prefix-map=" + REPO + "=.",
+    REPO + "/src/dsv41_engram_hifi8_ddr5_gather.cpp",
+    "-o", "/dev/shm/{model}_engram_gather",
+])
+gather_out = subprocess.check_output(["/dev/shm/{model}_engram_gather", "--rows", "64"], text=True)
+print(gather_out)
+assert '"status": "PASS"' in gather_out
+assert '"engram_hifi8_gib": 103.26' in gather_out
+# Structural check of every tpu/*.py module and the Wave 13 front-end.
+for fn in sorted(os.listdir(REPO + "/tpu")):
+    if fn.endswith(".py"):
+        subprocess.check_call([sys.executable, "-m", "py_compile", REPO + "/tpu/" + fn])
+fe_out = subprocess.check_output([
+    sys.executable, REPO + "/tpu/dsv41_tpu_fe.py",
+    "--model", "{m['model_arg']}", "--tier", "{tier}", "--box3d-batch", "8", "--engram-rows", "64",
+], text=True)
+print(fe_out)
+assert '"status": "PASS"' in fe_out
+print("Cell 1 complete: gather and Wave 13 front-end PASS")
+"""
+
+    cell2 = f"""# Cell 2: Optional Layer 0 shard stream into /dev/shm and TPU Pallas / FP64 audit
+import os, subprocess, sys, urllib.request
+TIER = "{tier_label}"  # set to "E8-RANS3" to test the sibling tier on the same code path
+HUB = "{m['hub_r4']}" if TIER == "E8-RANS4" else "{m['hub_r3']}"
+SHARD = "{shard}" if TIER == "E8-RANS4" else "{m['shard_r3']}"
+SHM = "/dev/shm/{model}_e8_weights"
+os.makedirs(SHM, exist_ok=True)
+LOCAL_SHARD = os.path.join(SHM, os.path.basename(SHARD))
+URL = "https://huggingface.co/" + HUB + "/resolve/main/" + SHARD
+have_shard = False
+try:
+    if not os.path.isfile(LOCAL_SHARD):
+        subprocess.check_call(["curl", "-fsSL", "-C", "-", URL, "-o", LOCAL_SHARD])
+    have_shard = os.path.getsize(LOCAL_SHARD) > 0
+except Exception as exc:
+    print("Shard stream skipped (offline or hub access unavailable):", type(exc).__name__)
+tier_arg = "rans4" if TIER == "E8-RANS4" else "rans3"
+wrapper = "/dev/shm/{model}_wave13_tpu/{m['wrapper']}"
+audit = subprocess.check_output([
+    sys.executable, wrapper, "--tier", tier_arg, "--box3d-batch", "8",
+], text=True)
+print(audit)
+assert '"status": "PASS"' in audit
+print("Cell 2 complete: TIER=" + TIER + " shard_present=" + str(have_shard) + " Pallas/FP64 audit PASS")
+"""
+
+    cell3 = f"""# Cell 3: Zero-idle-spend cleanup (/dev/shm scrub + Cloud TPU VM and queued-resource teardown)
+import shutil, subprocess
+for p in ("/dev/shm/{model}_wave13_tpu", "/dev/shm/{model}_e8_weights"):
+    shutil.rmtree(p, ignore_errors=True)
+for b in ("/dev/shm/{model}_engram_gather",):
+    try:
+        import os
+        os.remove(b)
+    except OSError:
+        pass
+if shutil.which("gcloud"):
+    for z in ("us-east5-a", "us-east5-b", "europe-west4-a"):
+        subprocess.run(["gcloud", "compute", "tpus", "tpu-vm", "delete", "dsv41-flash-1214-tpu", "--zone=" + z, "--quiet"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+        subprocess.run(["gcloud", "compute", "tpus", "queued-resources", "delete", "dsv41-flash-1214-tpu", "--zone=" + z, "--quiet", "--force"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+print("Cleanup complete: /dev/shm scrubbed and 0 residual Cloud TPU nodes.")
+"""
+
+    return {
+        "nbformat": 4,
+        "nbformat_minor": 5,
+        "metadata": {
+            "accelerator": NB_META["accelerator"],
+            "colab": {"name": f"{m['title']} - Wave 13 Cloud TPU Trillium v6e 3-Click Colab"},
+            "kernelspec": NB_META["kernelspec"],
+            "language_info": NB_META["language_info"],
+        },
+        "cells": [_md_cell(intro), _code_cell(cell1), _code_cell(cell2), _code_cell(cell3)],
+    }
+
+
+NOTEBOOK_SPECS = [
+    ("dsv41_1214_e8_rans4_tpu_colab.ipynb", "dsv41", "rans4"),
+    ("dsv41_1214_e8_rans3_tpu_colab.ipynb", "dsv41", "rans3"),
+    ("embeddinggemma_biomed_e8_rans_tpu_colab.ipynb", "biomed", "rans4"),
+    ("cellgemma_e4b_e8_rans_tpu_colab.ipynb", "cellgemma", "rans4"),
+]
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Emit Wave 13 Track 2 3-click Colab notebooks")
+    ap.add_argument("--out-dir", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "notebooks"))
+    args = ap.parse_args()
+    os.makedirs(args.out_dir, exist_ok=True)
+    for name, model, tier in NOTEBOOK_SPECS:
+        nb = build_notebook(model, tier)
+        text = json.dumps(nb, indent=1, ensure_ascii=False)
+        path = os.path.join(args.out_dir, name)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(text + "\n")
+        # Fail-closed zero-attribution invariants.
+        assert "provenance" not in text.lower(), name
+        assert "authorship_tag" not in text.lower(), name
+        assert "/drive/" not in text, name
+        assert VMEM_ARGS in text, name
+        print(f"wrote {path} ({len(text)} B)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

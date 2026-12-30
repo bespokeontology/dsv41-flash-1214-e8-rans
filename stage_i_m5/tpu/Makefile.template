@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: Apache-2.0
+# Wave 13 / Stage I-M5 Track 2 (CA-21E) facility Makefile.
+# Tree: @@TREE_SLUG@@ | Model: @@MODEL@@ | Tier: @@TIER@@ | Release: v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl
+#
+# Targets:
+#   tpu-compile    byte-compile every tpu/*.py module and clean __pycache__
+#   tpu-self-test  run the Wave 13 Pallas runtime and front-end structural self-test
+#   tpu-fe         run the model-specific wrapper self-test
+#   gather-o3      build and run the pure-C++17 AVX-512 Engram-E8-HiFi8 gather at -O3
+#   gather-asan    build and run the same gather at -O1 -g -fsanitize=address,undefined
+#   host-cpp17     strict -Wall -Wextra -Werror -pedantic C++17 host build and run
+#   iso-evidence   run the external ISO evidence verifier when available
+#   fips-verify    run the read-only FIPS 205 seal verify when available
+#   audit          run the external 10-layer iso_release_gate when available
+#   clean          remove build outputs and __pycache__
+
+MODEL ?= @@MODEL@@
+TIER ?= @@TIER@@
+WRAPPER ?= @@WRAPPER@@
+BUILD_DIR ?= /dev/shm/dsv41_tpu_build
+PYTHON ?= python3
+CXX ?= g++
+CXXSTD := -std=c++17
+WARN := -Wall -Wextra -Werror -pedantic
+MAP := -ffile-prefix-map=$(CURDIR)=. -ffile-prefix-map=$(BUILD_DIR)=.
+GATHER_SRC := src/dsv41_engram_hifi8_ddr5_gather.cpp
+GATHER_O3 := $(BUILD_DIR)/dsv41_engram_hifi8_gather_o3
+GATHER_ASAN := $(BUILD_DIR)/dsv41_engram_hifi8_gather_asan
+
+.PHONY: tpu-compile tpu-self-test tpu-fe gather-o3 gather-asan host-cpp17 iso-evidence fips-verify audit clean
+
+tpu-compile:
+	$(PYTHON) -m py_compile tpu/*.py
+	rm -rf tpu/__pycache__ __pycache__
+
+tpu-self-test:
+	$(PYTHON) tpu/dsv41_tpu_fe.py --model $(MODEL) --tier $(TIER) --box3d-batch 8 --engram-rows 64
+	rm -rf tpu/__pycache__ __pycache__
+
+tpu-fe:
+	$(PYTHON) $(WRAPPER) --tier $(TIER) --box3d-batch 8
+	rm -rf tpu/__pycache__ __pycache__
+
+gather-o3:
+	mkdir -p $(BUILD_DIR)
+	$(CXX) $(CXXSTD) -O3 $(WARN) $(MAP) $(GATHER_SRC) -o $(GATHER_O3)
+	$(GATHER_O3) --rows 64 --json-out $(BUILD_DIR)/gather_o3.json
+
+gather-asan:
+	mkdir -p $(BUILD_DIR)
+	$(CXX) $(CXXSTD) -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -ffp-contract=off $(WARN) $(MAP) $(GATHER_SRC) -o $(GATHER_ASAN)
+	$(GATHER_ASAN) --rows 64 --json-out $(BUILD_DIR)/gather_asan.json
+	cmp $(BUILD_DIR)/gather_o3.json $(BUILD_DIR)/gather_asan.json
+
+host-cpp17:
+	mkdir -p $(BUILD_DIR)
+	$(CXX) $(CXXSTD) -O2 $(WARN) $(MAP) $(GATHER_SRC) -o $(BUILD_DIR)/dsv41_engram_hifi8_gather_host
+	$(BUILD_DIR)/dsv41_engram_hifi8_gather_host --rows 32
+
+iso-evidence:
+	@if command -v iso_evidence_verifier >/dev/null 2>&1; then iso_evidence_verifier iso-audit-pack; else echo "iso_evidence_verifier not on PATH; run the external ISO evidence runner"; fi
+
+fips-verify:
+	@if command -v stage_g_fips205_signer >/dev/null 2>&1; then ulimit -s 8192 && stage_g_fips205_signer --verify --dir .; else echo "stage_g_fips205_signer not on PATH; run the external FIPS 205 verify runner"; fi
+
+audit:
+	@if command -v iso_release_gate >/dev/null 2>&1; then iso_release_gate --allow-tpu-py .; else echo "iso_release_gate not on PATH; run the external 10-layer gate"; fi
+
+clean:
+	rm -rf tpu/__pycache__ __pycache__ $(GATHER_O3) $(GATHER_ASAN) $(BUILD_DIR)/dsv41_engram_hifi8_gather_host $(BUILD_DIR)/gather_o3.json $(BUILD_DIR)/gather_asan.json

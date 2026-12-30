@@ -1,0 +1,14 @@
+# TPU byte-compile evidence manifest (py_compile outputs produced outside the sealed trees, then removed from the repository)
+# sha256  bytes  name
+bbd237d4dccbd9b5ad389d3f2d410c12e4a7dd2b6e150aebe38f818c1d575627  4317  cellgemma-e4b-e8-rans-tpu_cellgemma_e8_rans_pallas_v6e.py.pyc
+951a5cf7e2f8e8b5ae0a2632998262e13db0ae11fa7d7a3a505995257246f1b4  33799  cellgemma-e4b-e8-rans-tpu_dsv41_tpu_e8_rans_box3d_pallas.py.pyc
+5294777c5a1bc7e773a1922be71939e8047153e2a7de8754cbe78f29ad2b22f0  7052  cellgemma-e4b-e8-rans-tpu_dsv41_tpu_fe.py.pyc
+806da9f947bd88d3c33598a636aa90e63a05b4b5d2e3e8b675404e90a84b521b  5102  dsv41-flash-1214-e8-rans3-tpu_dsv41_e8_rans_pallas_v6e.py.pyc
+6c97864064363e513c532592caf3d729c0a04536c7eccfcc66f524d3d903cff4  33803  dsv41-flash-1214-e8-rans3-tpu_dsv41_tpu_e8_rans_box3d_pallas.py.pyc
+5043c5aead3888fa1171d667c92841ba47fa699dddb6d92b1daef1c5eb53c7bc  7056  dsv41-flash-1214-e8-rans3-tpu_dsv41_tpu_fe.py.pyc
+9dbe32c78a465a95fbc91e218f3153515f26288cdc83eb0641cf64c229ce43d0  5102  dsv41-flash-1214-e8-rans4-tpu_dsv41_e8_rans_pallas_v6e.py.pyc
+699421655c0895603e1d61610c6e8ebaebf7f825cd204e1b7d52bc37b722c4a0  33803  dsv41-flash-1214-e8-rans4-tpu_dsv41_tpu_e8_rans_box3d_pallas.py.pyc
+7702c0528608ef84aca380ac859e16ab2f49376aabff61ab45c3ecf49a76d410  7056  dsv41-flash-1214-e8-rans4-tpu_dsv41_tpu_fe.py.pyc
+518be69733c08c61ddf5f2e8b8799108fda078a7f442e7f64245e54441ff0a4d  33807  embeddinggemma-biomed-e8-rans-tpu_dsv41_tpu_e8_rans_box3d_pallas.py.pyc
+35eea281c0cac560883925f5b1f904ad191ef466d9d91a00cab38f84ea9f12f8  7060  embeddinggemma-biomed-e8-rans-tpu_dsv41_tpu_fe.py.pyc
+80ef44fd4d1d7e84fec7f2cf5761a8c9a74b614e4315a8e88f8ec8475f258150  5462  embeddinggemma-biomed-e8-rans-tpu_eg_e8_rans_pallas_v6e.py.pyc

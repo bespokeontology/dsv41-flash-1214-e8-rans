@@ -1,0 +1,23 @@
+{
+  "schema_version": "wave15_engram_e8_rans4_v1",
+  "format_magic": "DS41EGR4",
+  "num_shards": 12,
+  "total_rows": 768022850,
+  "engram_disk_bytes_total": 103946323291,
+  "engram_disk_gib_total": 96.807557,
+  "engram_effective_bpw": 4.229461,
+  "engram_q_rms": 3.150000,
+  "engram_table_mean_sqnr_db": 21.539391,
+  "engram_table_min_head_sqnr_db": 21.484765,
+  "engram_table_mean_cosine": 0.996510,
+  "l1_mean_sqnr_db": 21.545600,
+  "l14_mean_sqnr_db": 21.533182,
+  "max_pkt_bytes": 137,
+  "raw_fallback_rows": 0,
+  "roundtrip_errors": 0,
+  "engram_wkv_e8_rans4_matrices": 6,
+  "l1_so256_sha256": "3c52978eb14dbfda02b452ef3e59d1d813fc361832c416d76de1dd8d58d844b4",
+  "l14_so256_sha256": "e9f740123acfbf6cecf33b7b0b6713827881ed2066e4f37bb96fc516aeb36ad8",
+  "elapsed_s": 352.499233,
+  "all_pass": true
+}

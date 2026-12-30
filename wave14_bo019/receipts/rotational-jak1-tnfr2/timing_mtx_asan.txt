@@ -1,0 +1,7 @@
+phase=e8_rans4 seconds=0.000059
+phase=rules_25 seconds=0.000797
+phase=tox_ocular seconds=0.000000
+phase=nx_cvar seconds=0.088493
+phase=anchors seconds=0.000000
+phase=audit_mutants seconds=0.003557
+phase=total seconds=0.093610

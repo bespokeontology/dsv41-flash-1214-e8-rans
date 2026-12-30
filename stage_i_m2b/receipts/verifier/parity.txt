@@ -1,0 +1,38 @@
+O3 vs ASan/UBSan BYTE-IDENTITY EVIDENCE
+--- single-stage real receipt runs ---
+[stage_i_m2]
+b8eb41e90f3477b17aadadb1116a38c56ddbe15d2c0abb32cb47f23ffc181fbb  /dev/shm/ca_verifier_work/evidence/stage_i_m2/real_o3/stdout.txt
+b8eb41e90f3477b17aadadb1116a38c56ddbe15d2c0abb32cb47f23ffc181fbb  /dev/shm/ca_verifier_work/evidence/stage_i_m2/real_asan/stdout.txt
+71ed06ec3723cae64581eff7425d252c993cb7e4b80b1df93c9d5ee8f2658d80  /dev/shm/ca_verifier_work/evidence/stage_i_m2/real_o3/receipt.json
+71ed06ec3723cae64581eff7425d252c993cb7e4b80b1df93c9d5ee8f2658d80  /dev/shm/ca_verifier_work/evidence/stage_i_m2/real_asan/receipt.json
+stdout_byte_identical: yes
+json_byte_identical: yes
+o3_exit: 0 asan_exit: 0
+o3_stderr_bytes: 0 asan_stderr_bytes: 0
+[stage_i_m2b]
+8eb43c1e303c903e59b8e358755bc73dd5a663dbc0b25a34fa29a76a55b598eb  /dev/shm/ca_verifier_work/evidence/stage_i_m2b/real_o3/stdout.txt
+8eb43c1e303c903e59b8e358755bc73dd5a663dbc0b25a34fa29a76a55b598eb  /dev/shm/ca_verifier_work/evidence/stage_i_m2b/real_asan/stdout.txt
+0afb946fc7cc068e3596ecf9686454eed567f4d1f421dd169dbdf8b3cfba435e  /dev/shm/ca_verifier_work/evidence/stage_i_m2b/real_o3/receipt.json
+0afb946fc7cc068e3596ecf9686454eed567f4d1f421dd169dbdf8b3cfba435e  /dev/shm/ca_verifier_work/evidence/stage_i_m2b/real_asan/receipt.json
+stdout_byte_identical: yes
+json_byte_identical: yes
+o3_exit: 0 asan_exit: 0
+o3_stderr_bytes: 0 asan_stderr_bytes: 0
+[stage_i_m3]
+cfd27f43462897f46476344ffc23c74736742569b21fd06903aac76c75f4f4d1  /dev/shm/ca_verifier_work/evidence/stage_i_m3/real_o3/stdout.txt
+cfd27f43462897f46476344ffc23c74736742569b21fd06903aac76c75f4f4d1  /dev/shm/ca_verifier_work/evidence/stage_i_m3/real_asan/stdout.txt
+fd5608c42cd5ba4a32d0a22ab7f041571f906ea607704dd9181c9d8844cf8a15  /dev/shm/ca_verifier_work/evidence/stage_i_m3/real_o3/receipt.json
+fd5608c42cd5ba4a32d0a22ab7f041571f906ea607704dd9181c9d8844cf8a15  /dev/shm/ca_verifier_work/evidence/stage_i_m3/real_asan/receipt.json
+stdout_byte_identical: yes
+json_byte_identical: yes
+o3_exit: 0 asan_exit: 0
+o3_stderr_bytes: 0 asan_stderr_bytes: 0
+--- combined run (h1+h2+hnx+m1+dhf+new m2/m2b/m3) ---
+d8223ed3ca8010f8a7b640a474db1f517f7dc74a59a3f92db19e1d1f207334d3  /dev/shm/ca_verifier_work/evidence/combined_real_o3/stdout.txt
+d8223ed3ca8010f8a7b640a474db1f517f7dc74a59a3f92db19e1d1f207334d3  /dev/shm/ca_verifier_work/evidence/combined_real_asan/stdout.txt
+5f9c03b2ea23660df84dbe255ee4ec8351f30044f1f41cb505f2c79bd34898f7  /dev/shm/ca_verifier_work/evidence/combined_real_o3/receipt.json
+5f9c03b2ea23660df84dbe255ee4ec8351f30044f1f41cb505f2c79bd34898f7  /dev/shm/ca_verifier_work/evidence/combined_real_asan/receipt.json
+combined_stdout_byte_identical: yes
+combined_json_byte_identical: yes
+combined_o3_exit: 0 combined_asan_exit: 0
+combined_o3_stderr_bytes: 0 combined_asan_stderr_bytes: 0

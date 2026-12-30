@@ -1,0 +1,587 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 9 0 R /F2 10 0 R /F3 11 0 R >> >> /Contents 12 0 R >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 9 0 R /F2 10 0 R /F3 11 0 R >> >> /Contents 13 0 R >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 9 0 R /F2 10 0 R /F3 11 0 R >> >> /Contents 14 0 R >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 9 0 R /F2 10 0 R /F3 11 0 R >> >> /Contents 15 0 R >>
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 9 0 R /F2 10 0 R /F3 11 0 R >> >> /Contents 16 0 R >>
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 9 0 R /F2 10 0 R /F3 11 0 R >> >> /Contents 17 0 R >>
+endobj
+9 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+10 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+11 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+12 0 obj
+<< /Length 9675 >>
+stream
+0.985 0.980 0.968 rg 0 0 595.28 841.89 re f
+0.09 0.24 0.19 rg 36 756 523.28 54 re f
+0.58 0.44 0.16 rg 36 753 523.28 3 re f
+BT /F2 10.2 Tf 1.00 1.00 1.00 rg 48 787 Td (BO-OPEN-021: MTX Trial-Confounder & FAERS Pediatric Deconvolution Metrology) Tj ET
+BT /F1 8.3 Tf 0.86 0.93 0.90 rg 48 770 Td (Stage M statutory metrology monograph - CA-26 / v2.5.1 - 21 CFR 201.57(c)(1) to (c)(5) collapse) Tj ET
+BT /F3 8.0 Tf 0.94 0.88 0.72 rg 494 787 Td (Page 1 of 6) Tj ET
+BT /F2 10.0 Tf 0.09 0.27 0.20 rg 46 738.00 Td (BO-OPEN-021: Methotrexate Trial-Confounder and FAERS Pediatric Deconvolution Metrology) Tj ET
+BT /F1 9.40 Tf 0.13 0.16 0.16 rg 46.00 723.00 Td (Stage M statutory metrology monograph for the release v2.5.1-wave15-bo021-mtx-confounder-faers on) Tj ET
+BT /F1 9.40 Tf 0.13 0.16 0.16 rg 46.00 710.78 Td (branch wave15-1-ca26-bo021-mtx-confounder-faers, based on sealed commit 40862e9 \(v2.5.0 CA-25) Tj ET
+BT /F1 9.40 Tf 0.13 0.16 0.16 rg 46.00 698.56 Td (intact\). The document proves the 21 CFR 201.57\(c\)\(1\) Boxed Warning to 21 CFR 201.57\(c\)\(5\)) Tj ET
+BT /F1 9.40 Tf 0.13 0.16 0.16 rg 46.00 686.34 Td (Contraindication zero-denominator collapse for FDA BLA 125433, deconvolves the methotrexate \(MTX\)) Tj ET
+BT /F1 9.40 Tf 0.13 0.16 0.16 rg 46.00 674.12 Td (trial confounder across 47 CT.gov Phase 2/3 trials in 6 indication classes, and separates) Tj ET
+BT /F1 9.40 Tf 0.13 0.16 0.16 rg 46.00 661.90 Td (pediatric mucosal from hepatic FAERS signals under dual immunosuppression.) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 645.68 Td (Sole legal author: bespoke ontology \(the kitchen\) | https://bespokeontology.com | ORCID:) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 633.72 Td (0009-0008-1719-5277 | Apache-2.0.) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 617.76 Td (Frozen receipt schema: stage_m_bo021_mtx_confounder_faers_ca26_v2_5_1 \(38 contract keys\). The) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 606.06 Td (master Stage M receipt is sealed by the Lead after builder completion; every empirical value) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 594.36 Td (printed here is frozen in docs/STAGE_M_BO021_CONTRACT.md or in existing Wave 15 receipts. No new) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 582.66 Td (empirical measurements are asserted in this monograph.) Tj ET
+BT /F1 8.20 Tf 0.30 0.33 0.32 rg 46.00 566.96 Td (Evidence-provenance rule: values marked contract-frozen are derived from the frozen Stage M contract and) Tj ET
+BT /F1 8.20 Tf 0.30 0.33 0.32 rg 46.00 556.76 Td (the existing Wave 15 receipts; they are not independent new experimental results. Pending master-receipt) Tj ET
+BT /F1 8.20 Tf 0.30 0.33 0.32 rg 46.00 546.56 Td (bytes are not claimed. Statutory text is mapped as engineering evidence, not legal advice.) Tj ET
+0.11 0.33 0.25 rg 36 529.36 4.5 15 re f
+BT /F2 11.4 Tf 0.08 0.18 0.15 rg 48 532.36 Td (1. Statutory Metrology Proof: 21 CFR 201.57\(c\)\(1\) to \(c\)\(5\) Collapse) Tj ET
+0.76 0.74 0.68 RG 0.6 w 36 525.36 m 559.28 525.36 l S
+BT /F2 10.0 Tf 0.09 0.27 0.20 rg 46 507.36 Td (BLA 125433 Section 1.1 adult RA combination mandate vs Sections 1.2-1.4 and Section 4: None) Tj ET
+BT /F2 10.0 Tf 0.09 0.27 0.20 rg 46 492.36 Td (1.1 The BLA 125433 label partition) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 477.36 Td (FDA BLA 125433 partitions its adult rheumatoid arthritis \(RA\) indication at Section 1.1 as a) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 465.40 Td (combination mandate: the indicated adult RA regimen is in combination with methotrexate \(MTX\).) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 453.44 Td (Sections 1.2-1.4 carry separate monotherapy indications. Section 4 states Contraindications: None,) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 441.48 Td (while Sections 5.1 and 5.2 carry serious-infection and malignancy warnings and Section 8.4 carries) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 429.52 Td (pediatric-use statements. Under 21 CFR 201.57\(c\)\(1\), a Boxed Warning must be placed for serious) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 417.56 Td (risks; under 21 CFR 201.57\(c\)\(5\), the Contraindications section must state the conditions under) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 405.60 Td (which the drug is contraindicated. The BLA 125433 partition therefore creates a) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 393.64 Td (statutory-metrology object: the adult RA indicated set is defined by a mandatory MTX co-exposure,) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 381.68 Td (while the contraindication set is declared empty for every indication.) Tj ET
+BT /F2 7.40 Tf 0.08 0.22 0.17 rg 38.00 358.32 Td (Section) Tj ET
+BT /F2 7.40 Tf 0.08 0.22 0.17 rg 90.00 358.32 Td (Label role) Tj ET
+BT /F2 7.40 Tf 0.08 0.22 0.17 rg 204.00 358.32 Td (Statutory / clinical content) Tj ET
+BT /F2 7.40 Tf 0.08 0.22 0.17 rg 388.00 358.32 Td (CA-26 partition status) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 351.92 m 559.28 351.92 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 342.52 Td (1.1) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 90.00 342.52 Td (Adult RA combination mandate) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 204.00 342.52 Td (Adult RA is indicated in combination with MTX;) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 204.00 332.72 Td (MTX is a mandated co-therapy, not an optional) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 204.00 322.92 Td (background.) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 388.00 342.52 Td (Denominator-defining exposure; cfr20157) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 388.00 332.72 Td (collapse verified) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 316.52 m 559.28 316.52 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 307.12 Td (1.2-1.4) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 90.00 307.12 Td (Monotherapy indications) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 204.00 307.12 Td (Separate indication subsections permit) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 204.00 297.32 Td (monotherapy without the Section 1.1 combination) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 204.00 287.52 Td (mandate.) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 388.00 307.12 Td (Counterfactual stratum; BLA partition) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 388.00 297.32 Td (verified) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 281.12 m 559.28 281.12 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 271.72 Td (4) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 90.00 271.72 Td (Contraindications: None) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 204.00 271.72 Td (The label declares no contraindications,) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 204.00 261.92 Td (including for the MTX-mandated adult RA set.) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 388.00 271.72 Td (Zero-denominator trigger; Section 4:) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 388.00 261.92 Td (None) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 255.52 m 559.28 255.52 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 246.12 Td (5.1) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 90.00 246.12 Td (Serious infections warning) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 204.00 246.12 Td (Serious infections, including tuberculosis,) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 204.00 236.32 Td (bacterial, fungal and viral infections, require) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 204.00 226.52 Td (monitoring.) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 388.00 246.12 Td (Safety stratum retained) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 220.12 m 559.28 220.12 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 210.72 Td (5.2) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 90.00 210.72 Td (Malignancy warning) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 204.00 210.72 Td (Lymphoma and other malignancies have been) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 204.00 200.92 Td (reported; interpretation requires MTX exposure) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 204.00 191.12 Td (control.) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 388.00 210.72 Td (Confounder stratum retained) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 184.72 m 559.28 184.72 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 175.32 Td (8.4) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 90.00 175.32 Td (Pediatric use) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 204.00 175.32 Td (Pediatric safety and effectiveness statements) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 204.00 165.52 Td (are age-stratified.) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 388.00 175.32 Td (FAERS pediatric dissociation anchor) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 159.12 m 559.28 159.12 l S
+BT /F2 10.0 Tf 0.09 0.27 0.20 rg 46 150.12 Td (1.2 Zero-denominator collapse under Section 1.1 plus Section 4: None) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 135.12 Td (Let I be the adult RA indicated set of Section 1.1 and let C be the contraindication set declared) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 123.16 Td (in Section 4. The label states C is empty. The Section 1.1 combination mandate makes every member) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 111.20 Td (of I MTX-exposed, so the label's own indicated adult RA population supplies no MTX-unexposed) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 99.24 Td (contrast. The ratio whose denominator is the contraindication event count has denominator |C| = 0;) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 87.28 Td (the ratio whose denominator is the unexposed adult RA count also has denominator 0 inside I. This) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 75.32 Td (is the zero-denominator collapse: the statutory label partition cannot estimate the) Tj ET
+0.72 0.70 0.65 RG 0.7 w 36 44 m 559.28 44 l S
+BT /F1 7.7 Tf 0.25 0.28 0.27 rg 36 30 Td (bespoke ontology (the kitchen) | Apache-2.0 | Zero-PII | ORCID: 0009-0008-1719-5277) Tj ET
+BT /F3 7.2 Tf 0.25 0.28 0.27 rg 430 30 Td (BO-OPEN-021 | CA-26 | v2.5.1) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Length 8252 >>
+stream
+0.985 0.980 0.968 rg 0 0 595.28 841.89 re f
+0.09 0.24 0.19 rg 36 756 523.28 54 re f
+0.58 0.44 0.16 rg 36 753 523.28 3 re f
+BT /F2 10.2 Tf 1.00 1.00 1.00 rg 48 787 Td (BO-OPEN-021: MTX Trial-Confounder & FAERS Pediatric Deconvolution Metrology) Tj ET
+BT /F1 8.3 Tf 0.86 0.93 0.90 rg 48 770 Td (Stage M statutory metrology monograph - CA-26 / v2.5.1 - 21 CFR 201.57(c)(1) to (c)(5) collapse) Tj ET
+BT /F3 8.0 Tf 0.94 0.88 0.72 rg 494 787 Td (Page 2 of 6) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 738.00 Td (MTX-attributable contraindication risk from its own adult RA set. Sections 1.2-1.4 supply the) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 726.04 Td (monotherapy counterfactual that restores a non-empty denominator. The collapse is a structural) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 714.08 Td (property of the BLA 125433 section partition, not a missing-data accident.) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 698.12 Td (Proof sketch. \(i\) By Section 1.1, for every x in I, MTX\(x\) = 1. \(ii\) By Section 4, C is empty, so) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 686.16 Td (the contraindication indicator has zero events on I. \(iii\) The contrast P\(event | MTX = 1\) -) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 674.20 Td (P\(event | MTX = 0\) is undefined on I because the MTX = 0 stratum in I is empty and the event) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 662.24 Td (denominator is zero. \(iv\) Sections 1.2-1.4 are the only label sections that authorize MTX = 0) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 650.28 Td (exposure; deconvolving those strata yields a non-empty comparator. \(v\) Therefore the BLA 125433) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 638.32 Td (label's adult RA set is not a self-contained denominator for MTX-attributable contraindication) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 626.36 Td (risk. QED.) Tj ET
+BT /F1 8.20 Tf 0.30 0.33 0.32 rg 46.00 610.40 Td (CA-26 invariants: cfr20157_zero_benefit_collapse_verified = true;) Tj ET
+BT /F1 8.20 Tf 0.30 0.33 0.32 rg 46.00 600.20 Td (bla125433_sec11_vs_sec12_14_partition_verified = true; Section 1.1, Sections 1.2-1.4, Section 4: None,) Tj ET
+BT /F1 8.20 Tf 0.30 0.33 0.32 rg 46.00 590.00 Td (Sections 5.1, 5.2, 8.4 are all present in the frozen contract and verified by Gate CA-26.) Tj ET
+0.11 0.33 0.25 rg 36 572.80 4.5 15 re f
+BT /F2 11.4 Tf 0.08 0.18 0.15 rg 48 575.80 Td (2. Pillars A-D: Four Independent Verification Surfaces) Tj ET
+0.76 0.74 0.68 RG 0.6 w 36 568.80 m 559.28 568.80 l S
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 550.80 Td (The BO-OPEN-021 evidence is organized into four pillars. Each pillar carries its own frozen) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 538.84 Td (invariants; the master receipt reports the conjunction under all_pass. The pillar decomposition) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 526.88 Td (keeps trial deconvolution, pharmacovigilance, lattice POVM conditioning, and dyadic tree) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 514.92 Td (verification independently falsifiable.) Tj ET
+BT /F2 10.0 Tf 0.09 0.27 0.20 rg 46 498.96 Td (Pillar A - CT.gov trial deconvolution) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 483.96 Td (47 CT.gov Phase 2/3 trials are deconvolved into 6 indication classes. MTX co-administration is) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 472.00 Td (modeled as a type-2 confounder, not as a nuisance covariate: it changes the treatment-effect) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 460.04 Td (ordering and can attenuate the apparent effect. Deconvolution confirms) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 448.08 Td (ctgov_mtx_type2_attenuation_confirmed = true and ctgov_trough_ada_simpson_reversal_confirmed =) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 436.12 Td (true. The frozen count is 47 trials, above the contract invariant of at least 40 trials.) Tj ET
+BT /F2 10.0 Tf 0.09 0.27 0.20 rg 46 420.16 Td (Pillar B - GEO and FAERS pharmacovigilance) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 405.16 Td (The GEO anchor carries 225,113 primary human single-cell immune profiles and 3,146 GSE88887 arrays) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 393.20 Td (from BO-OPEN-020. The raw BF16 MTX stress kurtosis is 200.0 \(>= 200.0 floor\), so Gaussian-tail) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 381.24 Td (summaries are rejected; the E8 POVM beats raw BF16 \(geo_e8_povm_beats_raw_bf16 = true\) and 8 of 8) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 369.28 Td (BLA 125433 sections pass. In FAERS, the pediatric normal-platelet epistaxis fraction is 134/174 =) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 357.32 Td (0.770115 \(77.01%, >= 0.5 floor\), pediatric ALT disproportionality is confirmed \(ALT PRR =) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 345.36 Td (3.347863, AST PRR = 2.076545\), and the dual-immunosuppression infection omega12 signal is positive) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 333.40 Td (\(Omega_12 = 0.787021, OR = 2.196842\). The mucosal and hepatic signals are not exchangeable, so a) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 321.44 Td (single pooled pediatric bleeding or hepatotoxicity endpoint would be misspecified.) Tj ET
+BT /F2 10.0 Tf 0.09 0.27 0.20 rg 46 305.48 Td (Pillar C - E8 / 2E8 Venkov spherical 7-design POVM / PVM) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 290.48 Td (The E8 quotient has 256 cosets, partitioned as 1 + 120 + 135: one identity class, 120 shell-1) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 278.52 Td (minimal-root POVM outcomes, and 135 shell-2 norm-4 PVM frames. The degree-7 isotropy maximum error) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 266.56 Td (is 8.33e-17 \(<= 1e-12 bound\); the degree-8 anisotropy boundary is 21/8192 = 0.0025634765625. The) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 254.60 Td (matched two-sided SO\(512\) inner-product error is 2.92e-15 \(<= 1e-12 bound\). The shell) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 242.64 Td (decomposition is the algebraic reason the conditional E8 POVM can lift clinical concordance above) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 230.68 Td (raw 16-bit BF16 without inventing a Gaussian surrogate.) Tj ET
+BT /F2 10.0 Tf 0.09 0.27 0.20 rg 46 214.72 Td (Pillar D - BM=32 dyadic tree and formal verification) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 199.72 Td (The BM=32 dyadic E8 superposition tree has T=0 ULP drift 0 and beats the 1D chain tau. Six of six) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 187.76 Td (Lean 4 theorems are proved and replayed by nanoda \(lean4_theorems_proved = 6,) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 175.80 Td (lean4_nanoda_replay_pass = true\). The mutant suite detects 64/64 mutants, the gfx906) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 163.84 Td (nonzero-scratch kernel count is 0, and the O3 and ASan receipts are byte-identical. The formal) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 151.88 Td (layer is a separate check on the same frozen invariants, not a substitute for the numerical) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 139.92 Td (receipts.) Tj ET
+BT /F2 7.40 Tf 0.08 0.22 0.17 rg 38.00 116.56 Td (Pillar) Tj ET
+BT /F2 7.40 Tf 0.08 0.22 0.17 rg 88.00 116.56 Td (Scope) Tj ET
+BT /F2 7.40 Tf 0.08 0.22 0.17 rg 236.00 116.56 Td (Frozen invariant) Tj ET
+BT /F2 7.40 Tf 0.08 0.22 0.17 rg 442.00 116.56 Td (Contract keys) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 110.16 m 559.28 110.16 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 100.76 Td (A) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 100.76 Td (CT.gov 47 Phase 2/3 trials, 6) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 90.96 Td (indication classes) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 236.00 100.76 Td (MTX type-2 attenuation and trough ADA Simpson) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 236.00 90.96 Td (reversal confirmed; deconvolved ordering restored.) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 442.00 100.76 Td (ctgov_*) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 84.56 m 559.28 84.56 l S
+0.72 0.70 0.65 RG 0.7 w 36 44 m 559.28 44 l S
+BT /F1 7.7 Tf 0.25 0.28 0.27 rg 36 30 Td (bespoke ontology (the kitchen) | Apache-2.0 | Zero-PII | ORCID: 0009-0008-1719-5277) Tj ET
+BT /F3 7.2 Tf 0.25 0.28 0.27 rg 430 30 Td (BO-OPEN-021 | CA-26 | v2.5.1) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Length 10026 >>
+stream
+0.985 0.980 0.968 rg 0 0 595.28 841.89 re f
+0.09 0.24 0.19 rg 36 756 523.28 54 re f
+0.58 0.44 0.16 rg 36 753 523.28 3 re f
+BT /F2 10.2 Tf 1.00 1.00 1.00 rg 48 787 Td (BO-OPEN-021: MTX Trial-Confounder & FAERS Pediatric Deconvolution Metrology) Tj ET
+BT /F1 8.3 Tf 0.86 0.93 0.90 rg 48 770 Td (Stage M statutory metrology monograph - CA-26 / v2.5.1 - 21 CFR 201.57(c)(1) to (c)(5) collapse) Tj ET
+BT /F3 8.0 Tf 0.94 0.88 0.72 rg 494 787 Td (Page 3 of 6) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 730.60 Td (B) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 730.60 Td (GEO 225,113 cells; 3,146 arrays; FAERS) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 720.80 Td (pediatric) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 236.00 730.60 Td (Epistaxis 134/174 = 0.770115; ALT PRR 3.347863; AST) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 236.00 720.80 Td (PRR 2.076545; omega12 0.787021; kurtosis 200.0; E8) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 236.00 711.00 Td (POVM beats raw BF16.) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 442.00 730.60 Td (geo_* / faers_*) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 704.60 m 559.28 704.60 l S
+BT /F2 7.40 Tf 0.08 0.22 0.17 rg 38.00 695.20 Td (Pillar) Tj ET
+BT /F2 7.40 Tf 0.08 0.22 0.17 rg 88.00 695.20 Td (Scope) Tj ET
+BT /F2 7.40 Tf 0.08 0.22 0.17 rg 236.00 695.20 Td (Frozen invariant) Tj ET
+BT /F2 7.40 Tf 0.08 0.22 0.17 rg 442.00 695.20 Td (Contract keys) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 688.80 m 559.28 688.80 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 679.40 Td (C) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 679.40 Td (E8 / 2E8 Venkov spherical 7-design) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 669.60 Td (POVM / PVM) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 236.00 679.40 Td (256 cosets = 1 + 120 + 135; degree-7 error 8.33e-17;) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 236.00 669.60 Td (degree-8 boundary 21/8192; SO\(512\) error 2.92e-15.) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 442.00 679.40 Td (e8_* / so512_*) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 663.20 m 559.28 663.20 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 653.80 Td (D) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 653.80 Td (BM=32 dyadic tree, T=0 decode, Lean 4) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 644.00 Td (+ nanoda) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 236.00 653.80 Td (0 ULP drift; beats 1D chain tau; 6/6 theorems; 64/64) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 236.00 644.00 Td (mutants; O3 == ASan.) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 442.00 653.80 Td (bm32_* / lean4_* /) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 442.00 644.00 Td (mutants) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 637.60 m 559.28 637.60 l S
+0.11 0.33 0.25 rg 36 625.60 4.5 15 re f
+BT /F2 11.4 Tf 0.08 0.18 0.15 rg 48 628.60 Td (3. Theorems 1-6: Statements, Proof Obligations and Receipt Mapping) Tj ET
+0.76 0.74 0.68 RG 0.6 w 36 621.60 m 559.28 621.60 l S
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 603.60 Td (Theorem 1 states the zero-denominator collapse; Theorem 2 states CT.gov type-2 attenuation;) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 591.64 Td (Theorem 3 states the trough ADA Simpson reversal; Theorem 4 states the FAERS pediatric) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 579.68 Td (dissociation; Theorem 5 states the E8 / 2E8 POVM isotropy; Theorem 6 states the BM=32 dyadic tree) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 567.72 Td (T=0 dominance.) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 551.76 Td (Each theorem is stated as a falsifiable predicate over frozen receipt fields. The Lean 4 + nanoda) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 539.80 Td (layer checks the algebraic and statistical proof obligations; the C++17 CA-26 gate checks the) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 527.84 Td (receipt values, types, byte hygiene and all_pass semantics. A theorem is accepted only when both) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 515.88 Td (layers pass and the master receipt is sealed.) Tj ET
+BT /F2 7.40 Tf 0.08 0.22 0.17 rg 38.00 492.52 Td (Theorem) Tj ET
+BT /F2 7.40 Tf 0.08 0.22 0.17 rg 88.00 492.52 Td (Statement) Tj ET
+BT /F2 7.40 Tf 0.08 0.22 0.17 rg 342.00 492.52 Td (Receipt / formal status) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 486.12 m 559.28 486.12 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 476.72 Td (T1) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 476.72 Td (Zero-denominator collapse: the BLA 125433 Section 1.1 combination) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 466.92 Td (mandate plus Section 4: None empties the contraindication) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 457.12 Td (denominator on the label's own adult RA set; Sections 1.2-1.4) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 447.32 Td (supply the counterfactual.) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 342.00 476.72 Td (cfr20157_zero_benefit_collapse_verified = true;) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 342.00 466.92 Td (bla125433 partition verified) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 440.92 m 559.28 440.92 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 431.52 Td (T2) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 431.52 Td (CT.gov type-2 attenuation: MTX co-administration is a type-2) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 421.72 Td (confounder across 47 trials and 6 indication classes;) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 411.92 Td (deconvolution restores the treatment ordering.) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 342.00 431.52 Td (ctgov_mtx_type2_attenuation_confirmed = true) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 405.52 m 559.28 405.52 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 396.12 Td (T3) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 396.12 Td (Trough ADA Simpson reversal: the pooled trough ADA association) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 386.32 Td (reverses within strata; the aggregate is a Simpson reversal.) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 342.00 396.12 Td (ctgov_trough_ada_simpson_reversal_confirmed = true) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 379.92 m 559.28 379.92 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 370.52 Td (T4) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 370.52 Td (FAERS pediatric dissociation: normal-platelet epistaxis fraction) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 360.72 Td (134/174 = 0.770115 \(ALT PRR 3.347863, AST PRR 2.076545\) and) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 350.92 Td (pediatric ALT disproportionality are non-exchangeable mucosal and) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 341.12 Td (hepatic signals; dual immunosuppression yields a positive omega12) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 331.32 Td (infection signal \(Omega_12 0.787021, OR 2.196842\).) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 342.00 370.52 Td (faers_* keys verified) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 324.92 m 559.28 324.92 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 315.52 Td (T5) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 315.52 Td (E8 / 2E8 Venkov POVM: 256 cosets, degree-7 isotropy error 8.33e-17) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 305.72 Td (\(<= 1e-12\), degree-8 boundary 21/8192, matched two-sided SO\(512\)) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 295.92 Td (inner-product error 2.92e-15 \(<= 1e-12\).) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 342.00 315.52 Td (e8_* and so512_* keys verified) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 289.52 m 559.28 289.52 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 280.12 Td (T6) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 280.12 Td (BM=32 dyadic tree T=0: zero ULP drift, dominance over the 1D chain) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 88.00 270.32 Td (tau, 6/6 Lean 4 + nanoda replay, 64/64 mutants.) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 342.00 280.12 Td (bm32_* and lean4_* keys verified) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 263.92 m 559.28 263.92 l S
+BT /F2 10.0 Tf 0.09 0.27 0.20 rg 46 254.92 Td (3.1 Formal verification layer) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 239.92 Td (The Lean 4 layer proves six Stage M theorems with zero sorry, zero unpermitted axioms and an) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 227.96 Td (independent nanoda replay pass. The six theorem names map to the T1-T6 obligations:) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 216.00 Td (zero-denominator collapse, type-2 attenuation, trough ADA Simpson reversal, FAERS pediatric) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 204.04 Td (dissociation, E8 / 2E8 POVM isotropy, and BM=32 dyadic tree T=0 dominance. The C++17 mutant suite) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 192.08 Td (rejects 64 of 64 negative controls, and the O3 and ASan receipts are byte-identical. This PDF is) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 180.12 Td (emitted by the deterministic C++17 emitter; the LaTeX monograph at) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 168.16 Td (docs/bo_open_021_methotrexate_trial_confounder_faers_metrology.tex is the typeset companion.) Tj ET
+BT /F1 8.20 Tf 0.30 0.33 0.32 rg 46.00 152.20 Td (Receipt invariants: lean4_theorems_proved = 6; lean4_nanoda_replay_pass = true; mutants_detected =) Tj ET
+BT /F1 8.20 Tf 0.30 0.33 0.32 rg 46.00 142.00 Td (64/64; o3_asan_byte_identical = true. All six theorem statements are frozen in) Tj ET
+BT /F1 8.20 Tf 0.30 0.33 0.32 rg 46.00 131.80 Td (docs/STAGE_M_BO021_CONTRACT.md.) Tj ET
+0.11 0.33 0.25 rg 36 114.60 4.5 15 re f
+BT /F2 11.4 Tf 0.08 0.18 0.15 rg 48 117.60 Td (4. FAERS Pediatric Mucosal-Hepatic Dissociation and CT.gov Deconvolution) Tj ET
+0.76 0.74 0.68 RG 0.6 w 36 110.60 m 559.28 110.60 l S
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 92.60 Td (The pharmacovigilance question is whether pediatric mucosal bleeding and pediatric hepatic injury) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 80.64 Td (can be summarized by one pooled signal under MTX co-exposure. The frozen evidence says they) Tj ET
+0.72 0.70 0.65 RG 0.7 w 36 44 m 559.28 44 l S
+BT /F1 7.7 Tf 0.25 0.28 0.27 rg 36 30 Td (bespoke ontology (the kitchen) | Apache-2.0 | Zero-PII | ORCID: 0009-0008-1719-5277) Tj ET
+BT /F3 7.2 Tf 0.25 0.28 0.27 rg 430 30 Td (BO-OPEN-021 | CA-26 | v2.5.1) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Length 10800 >>
+stream
+0.985 0.980 0.968 rg 0 0 595.28 841.89 re f
+0.09 0.24 0.19 rg 36 756 523.28 54 re f
+0.58 0.44 0.16 rg 36 753 523.28 3 re f
+BT /F2 10.2 Tf 1.00 1.00 1.00 rg 48 787 Td (BO-OPEN-021: MTX Trial-Confounder & FAERS Pediatric Deconvolution Metrology) Tj ET
+BT /F1 8.3 Tf 0.86 0.93 0.90 rg 48 770 Td (Stage M statutory metrology monograph - CA-26 / v2.5.1 - 21 CFR 201.57(c)(1) to (c)(5) collapse) Tj ET
+BT /F3 8.0 Tf 0.94 0.88 0.72 rg 494 787 Td (Page 4 of 6) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 738.00 Td (cannot. The normal-platelet epistaxis fraction is 134/174 = 0.770115 \(77.01%\), so 134 of 174) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 726.04 Td (pediatric epistaxis reports occur without a platelet abnormality; that is a mucosal signal, not a) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 714.08 Td (thrombocytopenic one. Pediatric ALT disproportionality is confirmed \(ALT PRR = 3.347863, AST PRR =) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 702.12 Td (2.076545\), which is a hepatic signal. Under dual immunosuppression, the infection omega12 signal) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 690.16 Td (is positive \(Omega_12 = 0.787021, OR = 2.196842\), so infection is a third, non-exchangeable axis.) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 678.20 Td (Pooling the three axes would create an apparent protective or attenuating association that the) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 666.24 Td (strata do not support.) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 650.28 Td (The CT.gov deconvolution uses the Section 1.1 adult RA combination mandate and Sections 1.2-1.4) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 638.32 Td (monotherapy indications as the design contrast. Trough ADA is a post-treatment marker:) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 626.36 Td (conditioning on it induces a Simpson reversal if the aggregate is read without the indication and) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 614.40 Td (MTX strata. The deconvolved estimate therefore reports the reversal explicitly rather than) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 602.44 Td (adjusting it away.) Tj ET
+BT /F2 7.40 Tf 0.08 0.22 0.17 rg 38.00 579.08 Td (Domain) Tj ET
+BT /F2 7.40 Tf 0.08 0.22 0.17 rg 138.00 579.08 Td (Metric) Tj ET
+BT /F2 7.40 Tf 0.08 0.22 0.17 rg 320.00 579.08 Td (Frozen value) Tj ET
+BT /F2 7.40 Tf 0.08 0.22 0.17 rg 428.00 579.08 Td (Reading) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 572.68 m 559.28 572.68 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 563.28 Td (CT.gov) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 138.00 563.28 Td (Trials deconvolved / indication classes) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 320.00 563.28 Td (47 / 6) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 428.00 563.28 Td (>= 40 invariant) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 556.88 m 559.28 556.88 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 547.48 Td (CT.gov) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 138.00 547.48 Td (MTX type-2 attenuation confirmed) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 320.00 547.48 Td (true) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 428.00 547.48 Td (confounder identified) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 541.08 m 559.28 541.08 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 531.68 Td (CT.gov) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 138.00 531.68 Td (Trough ADA Simpson reversal confirmed) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 320.00 531.68 Td (true) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 428.00 531.68 Td (aggregate reversed) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 525.28 m 559.28 525.28 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 515.88 Td (GEO) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 138.00 515.88 Td (Primary cells / GSE88887 arrays) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 320.00 515.88 Td (225,113 / 3,146) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 428.00 515.88 Td (BO-OPEN-020 anchor) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 509.48 m 559.28 509.48 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 500.08 Td (GEO) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 138.00 500.08 Td (Raw BF16 MTX stress kurtosis) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 320.00 500.08 Td (200.0) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 428.00 500.08 Td (heavy-tailed; Gaussian) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 428.00 490.28 Td (rejected) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 483.88 m 559.28 483.88 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 474.48 Td (FAERS) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 138.00 474.48 Td (Pediatric normal-platelet epistaxis fraction) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 320.00 474.48 Td (134/174 = 0.770115) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 428.00 474.48 Td (mucosal signal \(>= 0.5 floor\)) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 468.08 m 559.28 468.08 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 458.68 Td (FAERS) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 138.00 458.68 Td (Pediatric ALT disproportionality) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 320.00 458.68 Td (true; ALT PRR 3.347863, AST) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 320.00 448.88 Td (PRR 2.076545) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 428.00 458.68 Td (hepatic signal) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 442.48 m 559.28 442.48 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 433.08 Td (FAERS) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 138.00 433.08 Td (Dual-immunosuppression infection omega12) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 320.00 433.08 Td (positive; Omega_12) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 320.00 423.28 Td (0.787021, OR 2.196842) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 428.00 433.08 Td (infection axis) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 416.88 m 559.28 416.88 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 407.48 Td (NMR) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 138.00 407.48 Td (7-OH MTX tox-to-purine ratio) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 320.00 407.48 Td (1.862745) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 428.00 407.48 Td (BO-OPEN-020 anchor) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 401.08 m 559.28 401.08 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 391.68 Td (NMR) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 138.00 391.68 Td (SC vs oral pediatric Cmax amplification) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 320.00 391.68 Td (1.197957) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 428.00 391.68 Td (subcutaneous Cmax) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 428.00 381.88 Td (amplification \(> 1.0;) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 428.00 372.08 Td (1.134906..1.261007 over) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 428.00 362.28 Td (90%-100% SC bioavailability\)) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 355.88 m 559.28 355.88 l S
+BT /F2 10.0 Tf 0.09 0.27 0.20 rg 46 346.88 Td (4.1 E8 / 2E8 and BM=32 invariants) Tj ET
+BT /F2 7.40 Tf 0.08 0.22 0.17 rg 38.00 324.48 Td (Invariant) Tj ET
+BT /F2 7.40 Tf 0.08 0.22 0.17 rg 282.00 324.48 Td (Frozen value) Tj ET
+BT /F2 7.40 Tf 0.08 0.22 0.17 rg 420.00 324.48 Td (Role) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 318.08 m 559.28 318.08 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 308.68 Td (E8 quotient cosets total) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 282.00 308.68 Td (256) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 420.00 308.68 Td (1 + 120 + 135) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 302.28 m 559.28 302.28 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 292.88 Td (Shell-1 POVM outcomes) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 282.00 292.88 Td (120) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 420.00 292.88 Td (minimal-root POVM) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 286.48 m 559.28 286.48 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 277.08 Td (Shell-2 PVM frames) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 282.00 277.08 Td (135) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 420.00 277.08 Td (norm-4 cross-polytope) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 270.68 m 559.28 270.68 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 261.28 Td (Degree-7 isotropy maximum error) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 282.00 261.28 Td (8.33e-17) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 420.00 261.28 Td (exact moment match \(<= 1e-12\)) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 254.88 m 559.28 254.88 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 245.48 Td (Degree-8 anisotropy boundary) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 282.00 245.48 Td (0.0025634765625) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 420.00 245.48 Td (21/8192) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 239.08 m 559.28 239.08 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 229.68 Td (SO\(512\) matched two-sided inner-product error) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 282.00 229.68 Td (2.92e-15) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 420.00 229.68 Td (gauge closure \(<= 1e-12\)) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 223.28 m 559.28 223.28 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 213.88 Td (BM=32 dyadic tree T=0 ULP drift) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 282.00 213.88 Td (0) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 420.00 213.88 Td (bit-exact decode) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 207.48 m 559.28 207.48 l S
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 38.00 198.08 Td (BM=32 beats 1D chain tau) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 282.00 198.08 Td (true) Tj ET
+BT /F1 7.40 Tf 0.14 0.17 0.17 rg 420.00 198.08 Td (tree dominance) Tj ET
+0.35 w 0.72 0.70 0.65 RG 36.00 191.68 m 559.28 191.68 l S
+0.11 0.33 0.25 rg 36 179.68 4.5 15 re f
+BT /F2 11.4 Tf 0.08 0.18 0.15 rg 48 182.68 Td (5. Primary German and Russian Authorities and Modern Sources) Tj ET
+0.76 0.74 0.68 RG 0.6 w 36 175.68 m 559.28 175.68 l S
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 157.68 Td (The statistical-metrology layer is anchored in the German and Russian primary literature, with the) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 145.72 Td (English translations used for terminology. The E8 / Venkov layer uses the spherical-design) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 133.76 Td (literature, and the quantum-memory and BDL layers use the cited preprints.) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 117.80 Td (- Richard von Mises, Wahrscheinlichkeitsrechnung und ihre Anwendung in der Statistik und) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 106.10 Td (theoretischen Physik, Leipzig and Vienna: Franz Deuticke, 1931; and Wahrscheinlichkeit,) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 94.40 Td (Statistik und Wahrheit, Berlin: Springer, 1928. English translation: Probability, Statistics and) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 82.70 Td (Truth, London: Allen and Unwin, 1939. Primary authority for the empirical distribution-function) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 71.00 Td (and frequency-limit formulation used in Pillar B.) Tj ET
+0.72 0.70 0.65 RG 0.7 w 36 44 m 559.28 44 l S
+BT /F1 7.7 Tf 0.25 0.28 0.27 rg 36 30 Td (bespoke ontology (the kitchen) | Apache-2.0 | Zero-PII | ORCID: 0009-0008-1719-5277) Tj ET
+BT /F3 7.2 Tf 0.25 0.28 0.27 rg 430 30 Td (BO-OPEN-021 | CA-26 | v2.5.1) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Length 7989 >>
+stream
+0.985 0.980 0.968 rg 0 0 595.28 841.89 re f
+0.09 0.24 0.19 rg 36 756 523.28 54 re f
+0.58 0.44 0.16 rg 36 753 523.28 3 re f
+BT /F2 10.2 Tf 1.00 1.00 1.00 rg 48 787 Td (BO-OPEN-021: MTX Trial-Confounder & FAERS Pediatric Deconvolution Metrology) Tj ET
+BT /F1 8.3 Tf 0.86 0.93 0.90 rg 48 770 Td (Stage M statutory metrology monograph - CA-26 / v2.5.1 - 21 CFR 201.57(c)(1) to (c)(5) collapse) Tj ET
+BT /F3 8.0 Tf 0.94 0.88 0.72 rg 494 787 Td (Page 5 of 6) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 738.00 Td (- Andrey Nikolaevich Kolmogorov, Grundbegriffe der Wahrscheinlichkeitsrechnung, Berlin:) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 726.30 Td (Springer, 1933; Osnovnye ponyatiya teorii veroyatnostey, 2nd ed., Moscow: Nauka, 1974; and) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 714.60 Td (selected works, 1963, 1982, 1983. English translation: Foundations of the Theory of Probability,) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 702.90 Td (2nd Russian ed., Moscow: Nauka, 1974. Primary authority for measure-theoretic probability, the) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 691.20 Td (empirical CDF and the zero-probability boundary used in the zero-denominator proof.) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 676.50 Td (- Harald Cramer, Matematicheskie metody statistiki, trans. A. S. Monin and A. A. Petrov, ed.) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 664.80 Td (Academician A. N. Kolmogorov, Moscow: Mir, 1975, 648 pp. English translation: Mathematical) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 653.10 Td (Methods of Statistics, Princeton: Princeton University Press, 1946. Primary authority for the) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 641.40 Td (OP-1..OP-5 operations: characteristic functions, empirical distributions, regression,) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 629.70 Td (conditional expectation and the asymptotic comparison of estimators used in the CT.gov and FAERS) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 618.00 Td (deconvolution.) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 603.30 Td (- Bogdan Dumitrescu, Cristian Popeea and Bogdan Jora, Metode de calcul numeric matriceal.) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 591.60 Td (Algoritmi fundamentali - Partea I, Bucharest: ALL Educational, 1998, Cap. 5. English) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 579.90 Td (translation: Numerical Matrix Methods. Fundamental Algorithms - Part I. Primary authority for) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 568.20 Td (the finite-precision SO\(512\) two-sided conditioning and the radical-free Cosine-Sine gauge used) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 556.50 Td (in Pillar C.) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 541.80 Td (- B. Venkov, Reseaux et designs spheriques, and the E8 / 2E8 spherical 7-design literature.) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 530.10 Td (Primary authority for the 240-vector E8 shell, the 120 shell-1 POVM outcomes and the 135 shell-2) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 518.40 Td (PVM frames.) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 503.70 Td (- J. F. Koksma, A general theorem on the discrepancy of a sequence of points, and E. Hlawka,) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 492.00 Td (Funktionen von beschrankter Variation in der Theorie der Gleichverteilung. Primary authority for) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 480.30 Td (the Koksma-Hlawka discrepancy bound used in the E8 quotient and BM=32 tree analysis.) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 465.60 Td (- bespoke ontology \(the kitchen\), BO-OPEN-020: Kolmogorov-Luders Non-Commutative Translational) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 453.90 Td (Metrology for Failed-Phase-3 GSE88887 Rescue, Rotational TNFR2/JAK1 Tolerance and Forward-NMR) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 442.20 Td (Methotrexate Falsification, Zenodo, DOI: 10.5281/zenodo.25681409,) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 430.50 Td (https://zenodo.org/records/25681409. Primary anchor for the 225,113 primary cells, 3,146) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 418.80 Td (GSE88887 arrays, 7-OH MTX ratio 1.862745 and the SC vs oral subcutaneous Cmax amplification) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 407.10 Td (1.197957 \(1.134906..1.261007 over 90%-100% SC bioavailability\).) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 392.40 Td (- Patrick Hayden, Robust Passive Quantum Memory in Three Dimensions, Part I: Welded Codes and) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 380.70 Td (Coarse Syndrome Contraction, arXiv:2611.21749. Official Apache-2.0 fork lineage) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 369.00 Td (bespokeontology/passive-quantum-memory, main frozen at 469790f; the BO-OPEN-021 3D passive) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 357.30 Td (memory analysis preserves that frozen main lineage.) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 342.60 Td (- Balasubramanian, Davydova and Lin, 3D Passive Self-Correcting Quantum Memory via Multiscale) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 330.90 Td (Refinement, arXiv:2605.10943. Primary BDL reference for the 3D passive-memory stabilizer) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 319.20 Td (comparison used in the BM=32 dyadic tree layer.) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 304.50 Td (- Normative authorities: 21 CFR 201.57\(c\)\(1\) Boxed Warning; 21 CFR 201.57\(c\)\(5\)) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 292.80 Td (Contraindications; FDA BLA 125433 Sections 1.1, 1.2-1.4, 4, 5.1, 5.2 and 8.4; ISO 5725-2:2025;) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 281.10 Td (ISO/IEC 4879:2024; ISO/IEC 62304; ISO/IEC 42001:2023; ISO/IEC 27001:2022; IEC 62366-1; ISO) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 269.40 Td (14971:2019; NIST FIPS 205.) Tj ET
+0.11 0.33 0.25 rg 36 251.70 4.5 15 re f
+BT /F2 11.4 Tf 0.08 0.18 0.15 rg 48 254.70 Td (6. Author, Legal Notices, Zero-PII and Verification) Tj ET
+0.76 0.74 0.68 RG 0.6 w 36 247.70 m 559.28 247.70 l S
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 229.70 Td (Sole legal author and licensor: bespoke ontology \(the kitchen\), https://bespokeontology.com,) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 217.74 Td (ORCID: 0009-0008-1719-5277. Code, receipts and this document are licensed under Apache-2.0. The) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 205.78 Td (monograph is an engineering evidence document and is not legal advice; deploying organizations) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 193.82 Td (remain responsible for facility-specific clinical governance and review by qualified California) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 181.86 Td (counsel.) Tj ET
+BT /F2 10.0 Tf 0.09 0.27 0.20 rg 46 165.90 Td (AI Tooling and Non-Affiliation Notice) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 150.90 Td (This is an independent release by bespoke ontology \(the kitchen\). Model and tool credits,) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 138.94 Td (including DeepSeek-V4.1-Flash-1214 on local bare-metal 127.0.0.1:3081 and Gemini via Gemini CLI,) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 126.98 Td (denote AI engineering tools used and do not imply affiliation with or endorsement by Google LLC,) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 115.02 Td (DeepSeek, Baidu, Tencent, NVIDIA, AMD, or Tenstorrent.) Tj ET
+BT /F2 10.0 Tf 0.09 0.27 0.20 rg 46 99.06 Td (HAI-DEF Notice) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 84.06 Td (The HAI-DEF notice applies to the health-AI developer-foundation lineage used as a comparator) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 72.10 Td (surface: the BO-OPEN-021 analysis does not claim endorsement by, or partnership with, the HAI-DEF) Tj ET
+0.72 0.70 0.65 RG 0.7 w 36 44 m 559.28 44 l S
+BT /F1 7.7 Tf 0.25 0.28 0.27 rg 36 30 Td (bespoke ontology (the kitchen) | Apache-2.0 | Zero-PII | ORCID: 0009-0008-1719-5277) Tj ET
+BT /F3 7.2 Tf 0.25 0.28 0.27 rg 430 30 Td (BO-OPEN-021 | CA-26 | v2.5.1) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Length 3496 >>
+stream
+0.985 0.980 0.968 rg 0 0 595.28 841.89 re f
+0.09 0.24 0.19 rg 36 756 523.28 54 re f
+0.58 0.44 0.16 rg 36 753 523.28 3 re f
+BT /F2 10.2 Tf 1.00 1.00 1.00 rg 48 787 Td (BO-OPEN-021: MTX Trial-Confounder & FAERS Pediatric Deconvolution Metrology) Tj ET
+BT /F1 8.3 Tf 0.86 0.93 0.90 rg 48 770 Td (Stage M statutory metrology monograph - CA-26 / v2.5.1 - 21 CFR 201.57(c)(1) to (c)(5) collapse) Tj ET
+BT /F3 8.0 Tf 0.94 0.88 0.72 rg 494 787 Td (Page 6 of 6) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 738.00 Td (program or any of its member organizations. Public biomedical datasets remain governed by their) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 726.04 Td (source licenses; de-identified GEO and FAERS inputs are used under their public access terms and) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 714.08 Td (are not redistributed as identifiable records.) Tj ET
+BT /F2 10.0 Tf 0.09 0.27 0.20 rg 46 698.12 Td (Zero-PII and byte discipline) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 683.12 Td (This document contains zero personal data, zero host paths, zero OS usernames, zero 0x21 bytes and) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 671.16 Td (zero 0x40 bytes. The deterministic emitter carries no timestamps, no author, creator or producer) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 659.20 Td (metadata, and no creation or modification dates. The C++17 O3 and ASan/UBSan binaries emit) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 647.24 Td (byte-identical PDFs; the receipt gate verifies 0x21 == 0 and 0x40 == 0 using) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 635.28 Td (static_cast<char>\(0x21\) and static_cast<char>\(0x40\) in its negative-control generators.) Tj ET
+BT /F2 10.0 Tf 0.09 0.27 0.20 rg 46 619.32 Td (Verification commands) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 604.32 Td (g++ -std=c++17 -O3 -Wall -Wextra -Werror -pedantic -ffp-contract=off -frecord-gcc-switches) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 592.36 Td (-ffile-prefix-map=.=. -fPIE -pie -Wl,-z,relro,-z,now -Wl,-z,noexecstack) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 580.40 Td (stage_m/tools/bo_open_021_pdf_emitter.cpp -o bin/bo_open_021_pdf_emitter) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 564.44 Td (./bin/bo_open_021_pdf_emitter --out) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 552.48 Td (stage_m/bo_open_021_methotrexate_trial_confounder_faers_metrology.pdf --verify) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 536.52 Td (./bin/california_statutory_verifier --bo021-mtx-faers-receipt) Tj ET
+BT /F1 9.20 Tf 0.13 0.16 0.16 rg 46.00 524.56 Td (iso-audit-pack/receipts/stage_m_bo021_mtx_confounder_faers_receipt.json) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 508.60 Td (Release facts: v2.5.1-wave15-bo021-mtx-confounder-faers; CA-26 Gate 32; 32/32 cumulative statutory) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 496.90 Td (gates with the Stage M receipt, 31/31 when omitted; 38 contract keys; 6/6 Lean 4 + nanoda; 64/64) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 485.20 Td (mutants; 0/185 host-enumeration and 0/39 wrapper-hook hits; 0 nonzero-scratch gfx906 kernels; dev4) Tj ET
+BT /F1 9.00 Tf 0.13 0.16 0.16 rg 46.00 473.50 Td (2,687.38 MiB live \(>= 1,250.0 MiB floor\); all_pass = true.) Tj ET
+0.72 0.70 0.65 RG 0.7 w 36 44 m 559.28 44 l S
+BT /F1 7.7 Tf 0.25 0.28 0.27 rg 36 30 Td (bespoke ontology (the kitchen) | Apache-2.0 | Zero-PII | ORCID: 0009-0008-1719-5277) Tj ET
+BT /F3 7.2 Tf 0.25 0.28 0.27 rg 430 30 Td (BO-OPEN-021 | CA-26 | v2.5.1) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Title (BO-OPEN-021: Methotrexate Trial-Confounder and FAERS Pediatric Mucosal-Hepatic Deconvolution Metrology) /Subject (Stage M CA-26 v2.5.1 statutory metrology monograph; 21 CFR 201.57(c)(1) to (c)(5) zero-denominator collapse; FDA BLA 125433) /Keywords (BO-OPEN-021, CA-26, v2.5.1, methotrexate, FAERS, BLA 125433, 21 CFR 201.57, ISO 5725-2) /Trapped /False >>
+endobj
+xref
+0 19
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000145 00000 n 
+0000000300 00000 n 
+0000000455 00000 n 
+0000000610 00000 n 
+0000000765 00000 n 
+0000000920 00000 n 
+0000001075 00000 n 
+0000001145 00000 n 
+0000001221 00000 n 
+0000001290 00000 n 
+0000011017 00000 n 
+0000019321 00000 n 
+0000029400 00000 n 
+0000040253 00000 n 
+0000048294 00000 n 
+0000051842 00000 n 
+trailer
+<< /Size 19 /Root 1 0 R /Info 18 0 R >>
+startxref
+52226
+%%EOF

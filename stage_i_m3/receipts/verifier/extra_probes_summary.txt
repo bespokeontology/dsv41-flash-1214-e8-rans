@@ -1,0 +1,38 @@
+EXTRA FAIL-CLOSED STRUCTURAL PROBES (O3 binary, single stage flag)
+padded: leading whitespace pushes receipt bytes over 2048; root_array: JSON root not object; trailing: data after root; empty: 0-byte file
+stage_i_m2 padded exit=1
+  gate: [CA-STAGE-I-M2-GATE] status=FAIL receipt=/dev/shm/ca_verifier_work/extra_probes/stage_i_m2_padded.json checks_passed=31/32 top_level_keys=26 sha512_prefix=7621c65dc134 stage=failed status=FAIL
+  first_failure: receipt_bytes_within_contract_bound: receipt_bytes=2237 (expected 0 < bytes <= 2048)
+stage_i_m2 root_array exit=1
+  gate: [CA-STAGE-I-M2-GATE] status=FAIL receipt=/dev/shm/ca_verifier_work/extra_probes/stage_i_m2_root_array.json checks_passed=0/1 top_level_keys=0 sha512_prefix=7bd4885d5404 stage=failed status=FAIL
+  first_failure: receipt_root_object: JSON root must be an object
+stage_i_m2 trailing exit=1
+  gate: [CA-STAGE-I-M2-GATE] status=FAIL receipt=/dev/shm/ca_verifier_work/extra_probes/stage_i_m2_trailing.json checks_passed=0/1 top_level_keys=0 sha512_prefix=e6cac9b7f93d stage=failed status=FAIL
+  first_failure: receipt_valid_json: invalid JSON: trailing data after root value at byte 1037
+stage_i_m2 empty exit=1
+  gate: [CA-STAGE-I-M2-GATE] status=FAIL receipt=/dev/shm/ca_verifier_work/extra_probes/stage_i_m2_empty.json checks_passed=0/1 top_level_keys=0 sha512_prefix=cf83e1357eef stage=failed status=FAIL
+  first_failure: receipt_valid_json: invalid JSON: unexpected end of JSON input at byte 0
+stage_i_m2b padded exit=1
+  gate: [CA-STAGE-I-M2B-GATE] status=FAIL receipt=/dev/shm/ca_verifier_work/extra_probes/stage_i_m2b_padded.json checks_passed=33/34 top_level_keys=28 sha512_prefix=3139b983555e stage=failed status=FAIL
+  first_failure: receipt_bytes_within_contract_bound: receipt_bytes=2269 (expected 0 < bytes <= 2048)
+stage_i_m2b root_array exit=1
+  gate: [CA-STAGE-I-M2B-GATE] status=FAIL receipt=/dev/shm/ca_verifier_work/extra_probes/stage_i_m2b_root_array.json checks_passed=0/1 top_level_keys=0 sha512_prefix=7bd4885d5404 stage=failed status=FAIL
+  first_failure: receipt_root_object: JSON root must be an object
+stage_i_m2b trailing exit=1
+  gate: [CA-STAGE-I-M2B-GATE] status=FAIL receipt=/dev/shm/ca_verifier_work/extra_probes/stage_i_m2b_trailing.json checks_passed=0/1 top_level_keys=0 sha512_prefix=ae58939d3f45 stage=failed status=FAIL
+  first_failure: receipt_valid_json: invalid JSON: trailing data after root value at byte 1069
+stage_i_m2b empty exit=1
+  gate: [CA-STAGE-I-M2B-GATE] status=FAIL receipt=/dev/shm/ca_verifier_work/extra_probes/stage_i_m2b_empty.json checks_passed=0/1 top_level_keys=0 sha512_prefix=cf83e1357eef stage=failed status=FAIL
+  first_failure: receipt_valid_json: invalid JSON: unexpected end of JSON input at byte 0
+stage_i_m3 padded exit=1
+  gate: [CA-STAGE-I-M3-GATE] status=FAIL receipt=/dev/shm/ca_verifier_work/extra_probes/stage_i_m3_padded.json checks_passed=31/32 top_level_keys=26 sha512_prefix=6b481f1bcd2a stage=failed status=FAIL
+  first_failure: receipt_bytes_within_contract_bound: receipt_bytes=2198 (expected 0 < bytes <= 2048)
+stage_i_m3 root_array exit=1
+  gate: [CA-STAGE-I-M3-GATE] status=FAIL receipt=/dev/shm/ca_verifier_work/extra_probes/stage_i_m3_root_array.json checks_passed=0/1 top_level_keys=0 sha512_prefix=7bd4885d5404 stage=failed status=FAIL
+  first_failure: receipt_root_object: JSON root must be an object
+stage_i_m3 trailing exit=1
+  gate: [CA-STAGE-I-M3-GATE] status=FAIL receipt=/dev/shm/ca_verifier_work/extra_probes/stage_i_m3_trailing.json checks_passed=0/1 top_level_keys=0 sha512_prefix=1606352e8378 stage=failed status=FAIL
+  first_failure: receipt_valid_json: invalid JSON: trailing data after root value at byte 998
+stage_i_m3 empty exit=1
+  gate: [CA-STAGE-I-M3-GATE] status=FAIL receipt=/dev/shm/ca_verifier_work/extra_probes/stage_i_m3_empty.json checks_passed=0/1 top_level_keys=0 sha512_prefix=cf83e1357eef stage=failed status=FAIL
+  first_failure: receipt_valid_json: invalid JSON: unexpected end of JSON input at byte 0

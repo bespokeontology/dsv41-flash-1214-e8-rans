@@ -1,0 +1,2 @@
+[CA-STAGE-I-M2B-FAIL] receipt_valid_json: invalid JSON: unexpected end of JSON input at byte 0
+[CA-STAGE-I-M2B-FAIL] receipt=/dev/shm/ca_verifier_work/extra_probes/stage_i_m2b_empty.json status=malformed_json

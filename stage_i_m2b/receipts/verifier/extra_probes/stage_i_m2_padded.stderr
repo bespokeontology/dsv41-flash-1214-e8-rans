@@ -1,0 +1,2 @@
+[CA-STAGE-I-M2-FAIL] receipt_bytes_within_contract_bound: receipt_bytes=2237 (expected 0 < bytes <= 2048)
+[CA-STAGE-I-M2-FAIL] receipt=/dev/shm/ca_verifier_work/extra_probes/stage_i_m2_padded.json status=failed_conditions

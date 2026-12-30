@@ -1,0 +1,71 @@
+CMD: /dev/shm/ca_verifier_m5/ca_verifier_m5_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m5-receipt stage_i_m5/receipts/cards_github_fleet/controls/01_wrong_receipt_id.json --json /dev/shm/ca_controls_m5_lRo0GS/01_wrong_receipt_id.json
+RESULT control=01_wrong_receipt_id exit=1 gate=FAIL gate_id_fail=yes expected=receipt_id_eq_stage_i_m5_wave13_1to1_github_fleet_v2_1_0 observed=yes stderr_bytes=254 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M5-GATE] status=FAIL receipt=stage_i_m5/receipts/cards_github_fleet/controls/01_wrong_receipt_id.json checks_passed=35/36 top_level_keys=30 sha512_prefix=1c37307eb6b3 stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M5-FAIL] receipt_id_eq_stage_i_m5_wave13_1to1_github_fleet_v2_1_0: receipt_id="stage_i_m5_wrong_receipt_id_v9_9_9"
+  stderr: [CA-STAGE-I-M5-FAIL] receipt=stage_i_m5/receipts/cards_github_fleet/controls/01_wrong_receipt_id.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m5/ca_verifier_m5_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m5-receipt stage_i_m5/receipts/cards_github_fleet/controls/02_wrong_release_tag.json --json /dev/shm/ca_controls_m5_lRo0GS/02_wrong_release_tag.json
+RESULT control=02_wrong_release_tag exit=1 gate=FAIL gate_id_fail=yes expected=release_tag_eq_v2_1_0_stage_i_passive_3d_kvblk_v3_e8_kdl observed=yes stderr_bytes=246 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M5-GATE] status=FAIL receipt=stage_i_m5/receipts/cards_github_fleet/controls/02_wrong_release_tag.json checks_passed=35/36 top_level_keys=30 sha512_prefix=d925cea32ccd stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M5-FAIL] release_tag_eq_v2_1_0_stage_i_passive_3d_kvblk_v3_e8_kdl: release_tag="v0.0.0-wrong-release-tag"
+  stderr: [CA-STAGE-I-M5-FAIL] receipt=stage_i_m5/receipts/cards_github_fleet/controls/02_wrong_release_tag.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m5/ca_verifier_m5_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m5-receipt stage_i_m5/receipts/cards_github_fleet/controls/03_wrong_deepseek_count.json --json /dev/shm/ca_controls_m5_lRo0GS/03_wrong_deepseek_count.json
+RESULT control=03_wrong_deepseek_count exit=1 gate=FAIL gate_id_fail=yes expected=deepseek_1to1_github_repos_eq_6 observed=yes stderr_bytes=214 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M5-GATE] status=FAIL receipt=stage_i_m5/receipts/cards_github_fleet/controls/03_wrong_deepseek_count.json checks_passed=35/36 top_level_keys=30 sha512_prefix=f18e7abd7837 stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M5-FAIL] deepseek_1to1_github_repos_eq_6: deepseek_1to1_github_repos=5
+  stderr: [CA-STAGE-I-M5-FAIL] receipt=stage_i_m5/receipts/cards_github_fleet/controls/03_wrong_deepseek_count.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m5/ca_verifier_m5_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m5-receipt stage_i_m5/receipts/cards_github_fleet/controls/04_wrong_clinical_count.json --json /dev/shm/ca_controls_m5_lRo0GS/04_wrong_clinical_count.json
+RESULT control=04_wrong_clinical_count exit=1 gate=FAIL gate_id_fail=yes expected=clinical_e8_rans_github_repos_eq_6 observed=yes stderr_bytes=220 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M5-GATE] status=FAIL receipt=stage_i_m5/receipts/cards_github_fleet/controls/04_wrong_clinical_count.json checks_passed=35/36 top_level_keys=30 sha512_prefix=3a2cd88dfeb0 stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M5-FAIL] clinical_e8_rans_github_repos_eq_6: clinical_e8_rans_github_repos=5
+  stderr: [CA-STAGE-I-M5-FAIL] receipt=stage_i_m5/receipts/cards_github_fleet/controls/04_wrong_clinical_count.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m5/ca_verifier_m5_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m5-receipt stage_i_m5/receipts/cards_github_fleet/controls/05_wrong_anchor_count.json --json /dev/shm/ca_controls_m5_lRo0GS/05_wrong_anchor_count.json
+RESULT control=05_wrong_anchor_count exit=1 gate=FAIL gate_id_fail=yes expected=anchor_github_repos_synced_eq_2 observed=yes stderr_bytes=212 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M5-GATE] status=FAIL receipt=stage_i_m5/receipts/cards_github_fleet/controls/05_wrong_anchor_count.json checks_passed=35/36 top_level_keys=30 sha512_prefix=2449ddf5a385 stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M5-FAIL] anchor_github_repos_synced_eq_2: anchor_github_repos_synced=1
+  stderr: [CA-STAGE-I-M5-FAIL] receipt=stage_i_m5/receipts/cards_github_fleet/controls/05_wrong_anchor_count.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m5/ca_verifier_m5_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m5-receipt stage_i_m5/receipts/cards_github_fleet/controls/06_wrong_total_active.json --json /dev/shm/ca_controls_m5_lRo0GS/06_wrong_total_active.json
+RESULT control=06_wrong_total_active exit=1 gate=FAIL gate_id_fail=yes expected=total_active_github_repos_eq_14 observed=yes stderr_bytes=212 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M5-GATE] status=FAIL receipt=stage_i_m5/receipts/cards_github_fleet/controls/06_wrong_total_active.json checks_passed=35/36 top_level_keys=30 sha512_prefix=8f9600e8bbe2 stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M5-FAIL] total_active_github_repos_eq_14: total_active_github_repos=13
+  stderr: [CA-STAGE-I-M5-FAIL] receipt=stage_i_m5/receipts/cards_github_fleet/controls/06_wrong_total_active.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m5/ca_verifier_m5_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m5-receipt stage_i_m5/receipts/cards_github_fleet/controls/07_wrong_legacy_repoints.json --json /dev/shm/ca_controls_m5_lRo0GS/07_wrong_legacy_repoints.json
+RESULT control=07_wrong_legacy_repoints exit=1 gate=FAIL gate_id_fail=yes expected=legacy_wave11_slugs_repointed_eq_5 observed=yes stderr_bytes=221 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M5-GATE] status=FAIL receipt=stage_i_m5/receipts/cards_github_fleet/controls/07_wrong_legacy_repoints.json checks_passed=35/36 top_level_keys=30 sha512_prefix=fa6a2e98feb5 stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M5-FAIL] legacy_wave11_slugs_repointed_eq_5: legacy_wave11_slugs_repointed=4
+  stderr: [CA-STAGE-I-M5-FAIL] receipt=stage_i_m5/receipts/cards_github_fleet/controls/07_wrong_legacy_repoints.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m5/ca_verifier_m5_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m5-receipt stage_i_m5/receipts/cards_github_fleet/controls/08_wrong_topics.json --json /dev/shm/ca_controls_m5_lRo0GS/08_wrong_topics.json
+RESULT control=08_wrong_topics exit=1 gate=FAIL gate_id_fail=yes expected=topics_per_github_repo_eq_20 observed=yes stderr_bytes=200 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M5-GATE] status=FAIL receipt=stage_i_m5/receipts/cards_github_fleet/controls/08_wrong_topics.json checks_passed=35/36 top_level_keys=30 sha512_prefix=dd221e62bb7e stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M5-FAIL] topics_per_github_repo_eq_20: topics_per_github_repo=19
+  stderr: [CA-STAGE-I-M5-FAIL] receipt=stage_i_m5/receipts/cards_github_fleet/controls/08_wrong_topics.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m5/ca_verifier_m5_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m5-receipt stage_i_m5/receipts/cards_github_fleet/controls/09_wrong_readme_gate.json --json /dev/shm/ca_controls_m5_lRo0GS/09_wrong_readme_gate.json
+RESULT control=09_wrong_readme_gate exit=1 gate=FAIL gate_id_fail=yes expected=readme_min_bytes_gate_eq_48000 observed=yes stderr_bytes=209 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M5-GATE] status=FAIL receipt=stage_i_m5/receipts/cards_github_fleet/controls/09_wrong_readme_gate.json checks_passed=35/36 top_level_keys=30 sha512_prefix=d3e27c9d5da1 stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M5-FAIL] readme_min_bytes_gate_eq_48000: readme_min_bytes_gate=47999
+  stderr: [CA-STAGE-I-M5-FAIL] receipt=stage_i_m5/receipts/cards_github_fleet/controls/09_wrong_readme_gate.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m5/ca_verifier_m5_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m5-receipt stage_i_m5/receipts/cards_github_fleet/controls/10_wrong_smem_bytes.json --json /dev/shm/ca_controls_m5_lRo0GS/10_wrong_smem_bytes.json
+RESULT control=10_wrong_smem_bytes exit=1 gate=FAIL gate_id_fail=yes expected=cuda_warp32x2_smem_bytes_eq_4608 observed=yes stderr_bytes=212 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M5-GATE] status=FAIL receipt=stage_i_m5/receipts/cards_github_fleet/controls/10_wrong_smem_bytes.json checks_passed=35/36 top_level_keys=30 sha512_prefix=9c3648b83890 stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M5-FAIL] cuda_warp32x2_smem_bytes_eq_4608: cuda_warp32x2_smem_bytes=4607
+  stderr: [CA-STAGE-I-M5-FAIL] receipt=stage_i_m5/receipts/cards_github_fleet/controls/10_wrong_smem_bytes.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m5/ca_verifier_m5_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m5-receipt stage_i_m5/receipts/cards_github_fleet/controls/11_wrong_mutants_killed.json --json /dev/shm/ca_controls_m5_lRo0GS/11_wrong_mutants_killed.json
+RESULT control=11_wrong_mutants_killed exit=1 gate=FAIL gate_id_fail=yes expected=mutants_killed_eq_48 observed=yes stderr_bytes=318 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M5-GATE] status=FAIL receipt=stage_i_m5/receipts/cards_github_fleet/controls/11_wrong_mutants_killed.json checks_passed=34/36 top_level_keys=30 sha512_prefix=c171c14aa78b stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M5-FAIL] mutants_killed_eq_48: mutants_killed=47
+  stderr: [CA-STAGE-I-M5-FAIL] mutants_killed_eq_mutants_total: mutants_killed=47 vs mutants_total=48 (expected 48 == 48, zero escapes)
+  stderr: [CA-STAGE-I-M5-FAIL] receipt=stage_i_m5/receipts/cards_github_fleet/controls/11_wrong_mutants_killed.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m5/ca_verifier_m5_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m5-receipt stage_i_m5/receipts/cards_github_fleet/controls/12_all_pass_false.json --json /dev/shm/ca_controls_m5_lRo0GS/12_all_pass_false.json
+RESULT control=12_all_pass_false exit=1 gate=FAIL gate_id_fail=yes expected=all_pass_eq_true observed=yes stderr_bytes=179 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M5-GATE] status=FAIL receipt=stage_i_m5/receipts/cards_github_fleet/controls/12_all_pass_false.json checks_passed=35/36 top_level_keys=30 sha512_prefix=84bb1b2c0472 stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M5-FAIL] all_pass_eq_true: all_pass=false
+  stderr: [CA-STAGE-I-M5-FAIL] receipt=stage_i_m5/receipts/cards_github_fleet/controls/12_all_pass_false.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m5/ca_verifier_m5_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m5-receipt iso-audit-pack/receipts/stage_i_m5_wave13_1to1_github_fleet_receipt.json --json /dev/shm/ca_controls_m5_lRo0GS/real.json
+RESULT valid_real_receipt exit=0 gate=[CA-STAGE-I-M5-GATE] status=PASS receipt=iso-audit-pack/receipts/stage_i_m5_wave13_1to1_github_fleet_receipt.json checks_passed=36/36 top_level_keys=30 sha512_prefix=859f7245d93c stage=verified status=PASS result=yes
+  real_gate: [CA-STAGE-I-M5-GATE] status=PASS receipt=iso-audit-pack/receipts/stage_i_m5_wave13_1to1_github_fleet_receipt.json checks_passed=36/36 top_level_keys=30 sha512_prefix=859f7245d93c stage=verified status=PASS
+RESULT missing_path_arg exit=2 result=yes
+  missing_stderr: [CA-STATUTORY-FAIL] --stage-i-m5-receipt requires a receipt path argument
+CMD: /dev/shm/ca_verifier_m5/ca_verifier_m5_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m5-receipt /dev/shm/ca_controls_m5_lRo0GS/does_not_exist_receipt.json --json /dev/shm/ca_controls_m5_lRo0GS/nonexist.json
+RESULT nonexistent_path exit=1 gate=[CA-STAGE-I-M5-GATE] status=FAIL receipt=/dev/shm/ca_controls_m5_lRo0GS/does_not_exist_receipt.json checks_passed=0/1 top_level_keys=0 sha512_prefix=not-supplied stage=failed status=FAIL result=yes
+  nonexist_stderr: [CA-STAGE-I-M5-FAIL] receipt_readable: cannot open receipt file: /dev/shm/ca_controls_m5_lRo0GS/does_not_exist_receipt.json
+  nonexist_stderr: [CA-STAGE-I-M5-FAIL] receipt=/dev/shm/ca_controls_m5_lRo0GS/does_not_exist_receipt.json status=unreadable_file
+SUMMARY stage=stage_i_m5 bin=/dev/shm/ca_verifier_m5/ca_verifier_m5_asan controls=12/12 valid_real_receipt=yes missing_path_arg_exit2=yes nonexistent_path_exit1=yes

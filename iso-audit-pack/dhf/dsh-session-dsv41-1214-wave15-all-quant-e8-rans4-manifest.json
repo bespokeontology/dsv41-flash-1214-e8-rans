@@ -1,0 +1,47 @@
+{
+  "schema": "bespoke-ontology.wave11-dhf-replay.v1",
+  "release_tag": "v2.5.0-wave15-all-quant-e8-rans4-spine-ckv-engram-tree32",
+  "total_lines": 402,
+  "total_bytes": 5587139,
+  "turns_observed": 1,
+  "turns_completed": 1,
+  "steps": 57,
+  "reasoning_blocks": 57,
+  "reasoning_stream_events": 57,
+  "tool_calls": 68,
+  "peak_context_tokens": 174573,
+  "cumulative_tokens": 6349271,
+  "total_output_tokens": 44119,
+  "compactions": 0,
+  "session_jsonl_sha512": "601014948ca5bf7ae95bcc7f56d0abd3e9b2f53ca7eaa701562a411a15ff13b8cca0ba176668910e2539419f3160d9b00651cb6587599ab11cd9301b954056c9",
+  "replay_md_sha512": "e8e4285a3e6149466611f40c77984be6f72ab9bb7e3405ea7ff7a5c775f75710fa81816b4cc2772589acd449fa87dee04c5391135f67a701474d422299437b64",
+  "agent_teamwork_enabled": true,
+  "reasoning_effort": "high",
+  "zstd_roundtrip_bit_exact": "PASS",
+  "subagent_streams": [
+    {
+      "id": "2b6745ff-7bed-438e-9d34-14de66689f51",
+      "role": "engram-oq-builder",
+      "lines": 566,
+      "compactions": 0,
+      "sha512": "43243f02b3079cbaa0782500dcca16c2b56963a6c0d3f2192e92c94a3f6c28968bc7f47887d1223679681efb5f68e1ca3c033fbd3ba01968ce837aa4af066eed"
+    },
+    {
+      "id": "383f0612-fa53-46e8-9ec6-40421e9ee13a",
+      "role": "statutory-formal-builder",
+      "lines": 776,
+      "compactions": 0,
+      "sha512": "73a253553447d9dcd3bbeb44c8dd468c85e79cba297a61d898d3bd6b7f9eb02e6ac5c9165dac47d67f393a51ceec98a4e5ced4063659bf35b78920ea14711a8f"
+    }
+  ],
+  "excluded_diagnostic_sessions": [
+    "session-133dadda-37a7-4dce-9176-208dc51490c3",
+    "session-1ef7d2ab-3dd7-46b2-8949-2fbbee0d36e9",
+    "session-5fcde4b3-50e1-43b5-b881-389e56ece40c",
+    "session-87ac266c-67c5-419b-8766-97a8bb93968e",
+    "session-578e1161-8e46-4056-8633-628d70d1eb20",
+    "session-e012c3e1-1dd6-468f-8923-af452dc8219d",
+    "session-c17a77d4-90dc-45da-b64d-ed862b5ba839",
+    "session-15e7fc75-e9b9-45d8-a83b-6f8511fa4f85"
+  ]
+}

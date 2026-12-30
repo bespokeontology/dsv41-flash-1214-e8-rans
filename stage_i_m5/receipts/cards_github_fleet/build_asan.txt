@@ -1,0 +1,6 @@
+ASan/UBSan build (new source):
+g++ -std=c++17 -O1 -g -ffp-contract=off -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -Wall -Wextra -Werror -Wno-unused-parameter -ffile-prefix-map=$(pwd)=. -fmacro-prefix-map=$(pwd)=. -fPIE -pie -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread tools/california_statutory_verifier.cpp -o /dev/shm/ca_verifier_m5/ca_verifier_m5_asan -lz
+exit=0
+stderr_bytes=0
+binary_sha256=3871b97071ef53d8171d6152b31b7d0cab97c2c2940b237ef85d3db0dab93126
+All ASan runs executed under: ulimit -s 8192

@@ -1,0 +1,170 @@
+Wave 13 / Stage I Milestone 1 (CA-21A) - Verifier Final Report
+================================================================
+Scope: tools/california_statutory_verifier.cpp only (plus logs under
+stage_i_m1/receipts/verifier/). No commit. No Python. No other source edits.
+
+1. Source change
+----------------
+File: tools/california_statutory_verifier.cpp
+Diff: 1 file changed, 327 insertions(+), 0 deletions(-) (2472 -> 2799 lines)
+apply_patch calls: 3 total
+  * call 1: 1 hunk  - StageIM1Check / StageIM1GateResult structs and
+                      audit_stage_i_m1_receipt() inserted after CA-20 evaluator
+  * call 2: 8 hunks - CLI variable, --stage-i-m1-receipt parser branch,
+                      audit invocation, CA-21A gate registration, stderr failure
+                      reporting, stage_i_m1_* JSON fields, summary line, final
+                      [CA-STATUTORY-VERIFIER-V3] stage field
+  * call 3: 12 new control receipt fixtures under
+            stage_i_m1/receipts/verifier/controls/
+Source hunks total: 9. All edits are additive (0 deletions).
+
+2. Gate and CLI
+---------------
+CLI option: --stage-i-m1-receipt <path>
+  Missing path argument: exit 2, stderr
+  "[CA-STATUTORY-FAIL] --stage-i-m1-receipt requires a receipt path argument"
+Gate id: CA-21A-STAGE-I-M1-CONTINUOUS-BATCH
+  Registered only when the flag is supplied; absent otherwise.
+  Description covers: B=4..8 continuous decode batching, 1,048,576-token arena,
+  262,144/131,072 per-slot context, +39,624,704 B/rank TP3, 0 B dev3/dev4 delta,
+  0 cross-slot page overlaps, 0 ULP B1-vs-B4/B8/permutation, 32/32 mutants,
+  Clopper-Pearson 0.910632, O3==ASan byte-identical.
+Checks: 30 (30/30 pass on the live receipt).
+Schema: exactly 24 top-level keys; missing keys, unexpected keys, duplicate keys,
+  non-scalar values, wrong scalar types, non-finite numbers, malformed JSON and
+  trailing data all fail closed via the existing strict JsonReader.
+
+Check ids (in output order):
+  1 receipt_bytes_within_contract_bound        16 b1_vs_b8_max_ulp_diff_eq_0
+  2 top_level_key_count_eq_24                  17 permutation_invariance_max_ulp_eq_0
+  3 required_keys_present                      18 engram_4gram_isolation_pass_eq_true
+  4 no_unexpected_keys                         19 five_tier_moe_single_sweep_pass_eq_true
+  5 all_values_flat_scalars                    20 fifo_b1_wait_to_service_ratio_ge_3_0
+  6 receipt_id_eq_stage_i_m1_continuous_batch_v2_1_0_m1
+  7 release_tag_eq_v2_1_0_stage_i_m1_b4_b8_continuous_batch
+  8 b_max_slots_eq_8                           21 batched_b4_wait_to_service_ratio_le_1_08
+  9 active_arena_tokens_total_eq_1048576       22 batched_b4_wall_speedup_x_ge_2_90
+ 10 b4_per_slot_max_context_eq_262144          23 batched_b4_agg_tok_per_s_ge_90_0
+ 11 b8_per_slot_max_context_eq_131072          24 batched_b4_microspec2_agg_tok_per_s_ge_125_0
+ 12 tp3_extra_hbm2_bytes_per_rank_eq_39624704  25 mutants_total_eq_32
+ 13 dev3_dev4_extra_hbm2_bytes_eq_0            26 mutants_killed_eq_32
+ 14 cross_slot_page_overlaps_eq_0              27 mutants_killed_eq_mutants_total
+ 15 b1_vs_b4_max_ulp_diff_eq_0                 28 clopper_pearson_95_lcb_valid
+                                               29 asan_o3_byte_identical_eq_true
+                                               30 all_pass_eq_true
+
+New JSON fields (emitted only when the flag is supplied, so legacy runs stay
+byte-identical): stage_i_m1_receipt_path, stage_i_m1_receipt_bytes,
+stage_i_m1_receipt_sha512, stage_i_m1_gate_status, stage_i_m1_gate_passed,
+stage_i_m1_gate_checks_passed, stage_i_m1_gate_checks_total,
+stage_i_m1_top_level_keys, stage_i_m1_stage ("verified"/"failed"),
+stage_i_m1_failures (array), stage_i_m1_gate_checks (array).
+overall_pass becomes false when CA-21A fails (gate is in the gates vector).
+
+3. Builds (ulimit -s 8192, nice -n 10, OMP_NUM_THREADS=8)
+----------------------------------------------------------
+O3:   exit 0, empty stderr/stdout
+      log: o3_build.stderr.txt, o3_build.stdout.txt, o3_build.exit.txt
+      bin: /dev/shm/ca_verifier_o3
+      sha256: 43e2641dad6096e127e591ce001df71a6e5b5f85ebef1ff340529c684759648f
+ASan: exit 0, empty stderr/stdout
+      log: asan_build.stderr.txt, asan_build.stdout.txt, asan_build.exit.txt
+      bin: /dev/shm/ca_verifier_asan
+      sha256: 8ba1b47b79d111b5f89eea81decbc4c21d9f1825f2b936d0912f1c641192c5f5
+
+4. Live receipt run (O3 and ASan)
+---------------------------------
+Command:
+  --stage-i-m1-receipt stage_i_m1/receipts/stage_i_m1_continuous_batch_receipt.json
+  --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md
+  --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json
+  --json <out.json>
+Live receipt: 916 bytes, sha512
+  fa8ccaf6c5a44373d0a177ee7bf70344f48b7f4862240c123ee25b4b49e42cbba26f21f070ca9e901c2cb614b818e8a17134854c208c83d66e0320d2fc98e5ac
+  (matches stage_i_m1_receipt_sha512 and sha512sum).
+O3:   exit 0, stderr empty, CA-21A PASS, checks 30/30, top_level_keys=24,
+      gates 18/18, overall_pass=true
+ASan: exit 0, stderr empty, CA-21A PASS, checks 30/30, top_level_keys=24,
+      gates 18/18, overall_pass=true
+cmp -s O3 stdout vs ASan stdout: identical (exit 0)
+cmp -s O3 JSON vs ASan JSON:     identical (exit 0)
+Logs: live_o3.{stdout,stderr,exit}.txt, live_o3.json,
+      live_asan.{stdout,stderr,exit}.txt, live_asan.json
+Summary line:
+  [CA-STAGE-I-M1-GATE] status=PASS receipt=... checks_passed=30/30
+  top_level_keys=24 sha512_prefix=fa8ccaf6c5a4 stage=verified status=PASS
+Combined run with --stage-h1-clinical-receipt, --stage-h2-receipt and
+--stage-h-nx-receipt: exit 0, gates 21/21, CA-01..CA-21A all PASS
+  (live_combined.json / live_combined.stdout.txt / live_combined.exit.txt).
+
+5. Fail-closed control matrix (O3; 12 receipt mutations + 2 CLI controls)
+-------------------------------------------------------------------------
+Matrix: control_matrix.txt ; per-control logs under controls/out/
+All receipt mutations: exit 1, stdout has "[FAIL] CA-21A-...", summary line
+status=FAIL, JSON overall_pass=false, stage_i_m1_stage="failed".
+  ctl_mutants_killed_31      28/30  mutants_killed_eq_32; killed==total
+  ctl_b1_vs_b4_ulp_1         29/30  b1_vs_b4_max_ulp_diff_eq_0
+  ctl_wrong_type_b_max_slots 29/30  b_max_slots_eq_8 (string "8" rejected)
+  ctl_missing_key_overlaps   27/30  key count 23; required_keys_present; per-key
+  ctl_extra_key              28/30  key count 25; no_unexpected_keys
+  ctl_all_pass_false         29/30  all_pass_eq_true
+  ctl_clopper_0_90           29/30  clopper_pearson_95_lcb_valid
+  ctl_asan_false             29/30  asan_o3_byte_identical_eq_true
+  ctl_fifo_2_99              29/30  fifo_b1_wait_to_service_ratio_ge_3_0
+  ctl_batched_ratio_1_09     29/30  batched_b4_wait_to_service_ratio_le_1_08
+  ctl_malformed_truncated     0/1   malformed_json (receipt_valid_json)
+  ctl_non_scalar_b_max_slots 28/30  all_values_flat_scalars; b_max_slots_eq_8
+CLI controls:
+  ctl_missing_cli_arg: exit 2, clear stderr error
+  ctl_nonexistent_path: exit 1, CA-21A FAIL, status unreadable_file
+ASan re-run of 4 failure paths (mutants_killed_31, wrong_type_b_max_slots,
+missing_key_overlaps, malformed_truncated): exit 1, no sanitizer reports
+(no AddressSanitizer/UBSan markers in stderr; only expected CA fail lines).
+
+6. Backward compatibility (baseline pre-patch binary vs patched binary)
+-----------------------------------------------------------------------
+Baseline built from the unmodified file: /dev/shm/ca_verifier_baseline_o3
+sha256: 8e1fdfc6439cd180b84e2cddd2d93b626886c79b21389b84e030342d8bfff0c2
+Summary: compat/compat_summary.txt ; logs under compat/
+case     baseline_exit patched_exit stdout_cmp stderr_cmp json_cmp  gates
+plain    0             0            identical  identical  identical 17
+hnx      0             0            identical  identical  identical 18
+all      0             0            identical  identical  identical 20
+selftest 0             0            identical  identical  n/a       n/a
+sb942    0             0            identical  identical  n/a       n/a
+dhf      0             0            identical  identical  identical 17
+  plain    = no stage flags (CA-01..CA-17 only)
+  hnx      = --stage-h-nx-receipt (CA-01..CA-20, CA-20 34/34)
+  all      = --stage-h1-clinical-receipt + --stage-h2-receipt + --stage-h-nx-receipt
+  selftest = --self-test-ca17 (all PASS)
+  sb942    = --verify-sb942 iso-audit-pack/artifacts/stage_h_nx_sb942_provenance_plate.svg
+  dhf      = --dhf-zip iso-audit-pack/dhf/dsh-session-dsv41-1214-wave12-stage-h-nx-sanitized.zip
+             --require-dhf-zip (CA-17 PASS, dhf_zip=verified)
+All stdout, stderr and JSON outputs are byte-identical to pre-patch behavior.
+
+7. Change-scope verification
+----------------------------
+git diff --stat -- tools/california_statutory_verifier.cpp:
+  1 file changed, 327 insertions(+)
+git diff --name-only:
+  mi50/dsv41_fe.cpp                    (concurrent scheduler-fe teammate edit; NOT touched by verifier)
+  tools/california_statutory_verifier.cpp  (verifier scope)
+New untracked artifacts are confined to stage_i_m1/receipts/verifier/.
+No commit created. No receipt or iso-audit-pack file modified.
+
+8. Risks and notes
+------------------
+* receipt_bytes_within_contract_bound enforces 0 < bytes <= 2048 (mirrors
+  CA-20). Live receipt is 916 bytes. A 24-key receipt padded beyond 2048 bytes
+  would fail closed.
+* batched_b4_wait_to_service_ratio is required to be finite in [0.0, 1.08];
+  the lower bound rejects negative ratios (spec stated only <= 1.08).
+* clopper_pearson_95_lcb is checked within 1e-6 of 0.05^(1/32)=0.910631801 and
+  >= 0.910632 - 1e-6. Live value 0.910632 passes with about 2e-7 margin.
+* stage_i_m1_* JSON fields and CA-21A appear only with the new flag, which is
+  what keeps legacy outputs byte-identical.
+* At run time iso-audit-pack/receipts/stage_i_m1_continuous_batch_receipt.json
+  did not exist; validation used stage_i_m1/receipts/. Lead may install the
+  receipt copy in iso-audit-pack when sealing.
+* mi50/dsv41_fe.cpp carries a concurrent teammate diff; it is outside verifier
+  scope and was not inspected or edited here.

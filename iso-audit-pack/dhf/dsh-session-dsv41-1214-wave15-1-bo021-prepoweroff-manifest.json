@@ -1,0 +1,63 @@
+{
+  "schema": "bespoke-ontology.wave11-dhf-replay.v1",
+  "release_tag": "v2.5.1-wave15-bo021-mtx-confounder-faers",
+  "lead_session_id": "session-a7f31929-392b-4344-89eb-d4bea1c7f980",
+  "total_lines": 133,
+  "total_bytes": 2220326,
+  "turns_observed": 1,
+  "turns_completed": 1,
+  "compactions": 0,
+  "session_jsonl_sha512": "90088c994cab936328019c026f02b17c1596ce5f6f53ec1d22c560f7978cbb8de79d72feb8ad518416d540904b0ccb97151d500cab0ccf2f6913d7e75d51dabc",
+  "replay_md_sha512": "8d30144dbf83be51e367633e752a4f303cec7260b8a3982184c857c1c66ae7d6cb772724330144383b88a53e6ad49b87ff20ddfa2cf8bc9b9019ff2793b3f323",
+  "agent_teamwork_enabled": true,
+  "reasoning_effort": "high",
+  "zstd_roundtrip_bit_exact": "PASS",
+  "subagent_streams": [
+    {
+      "id": "a2f2e012-5679-4ff1-935d-7b7739425a5b",
+      "role": "bo021-lean-prover",
+      "lines": 428,
+      "compactions": 0,
+      "sha512": "e55143a3560da5f59bc618b9a0c3bb8ca2ac91de9fbda76e29437118a64068507c693e3f5ea8200a3533107ff07916bd25f8d2c19d19f0d5855d5bebaca93519"
+    },
+    {
+      "id": "6ffdeb1c-950d-463b-b6e6-db90fc6c9631",
+      "role": "ctgov-faers-builder",
+      "lines": 406,
+      "compactions": 0,
+      "sha512": "9878fe6612ce999d99f57c0f929ad318012572da1513a80b2958fec3041182b99f7e923c910f7e765fdd10d8cc3babc4bbfc2df3092f8e7903746f8ef27acf88"
+    },
+    {
+      "id": "b6dce9c9-1fab-460d-9d0d-1ab01544f221",
+      "role": "geo-nmr-mutant-builder",
+      "lines": 431,
+      "compactions": 0,
+      "sha512": "22fab68931c681ec1dc2c6d0660644c886100b364a3f748eb401c39da664db1b634b8ed608c41d34f13ad93a2b89ca131e66e7b2e6e2dcf7eac68ed19d73c57c"
+    },
+    {
+      "id": "dd382ccf-7470-4407-aad7-8b7409cb045e",
+      "role": "bo021-monograph-statutory-builder",
+      "lines": 436,
+      "compactions": 0,
+      "sha512": "d728009e31b0e89fc872425d42d9c0d47e78f8d547b20b1c729f402a2a028201e0d15e4e3491ebd2e0e243e8d7f136f9b3887121f9090de050d371d468de4bf4"
+    }
+  ],
+  "excluded_diagnostic_sessions": [
+    "session-133dadda-37a7-4dce-9176-208dc51490c3",
+    "session-1ef7d2ab-3dd7-46b2-8949-2fbbee0d36e9",
+    "session-5fcde4b3-50e1-43b5-b881-389e56ece40c",
+    "session-87ac266c-67c5-419b-8766-97a8bb93968e",
+    "session-578e1161-8e46-4056-8633-628d70d1eb20",
+    "session-e012c3e1-1dd6-468f-8923-af452dc8219d",
+    "session-c17a77d4-90dc-45da-b64d-ed862b5ba839",
+    "session-15e7fc75-e9b9-45d8-a83b-6f8511fa4f85",
+    "session-44465928-cc43-49c1-98ab-1d1d2f9909a3"
+  ],
+  "steps": 17,
+  "reasoning_blocks": 0,
+  "reasoning_stream_events": 17,
+  "tool_calls": 23,
+  "peak_context_tokens": 8541,
+  "cumulative_tokens": 36999,
+  "total_output_tokens": 19834
+}

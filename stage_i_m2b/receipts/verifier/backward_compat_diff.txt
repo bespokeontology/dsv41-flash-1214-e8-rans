@@ -1,0 +1,45 @@
+BACKWARD-COMPATIBILITY EVIDENCE (new binary WITHOUT the three new flags)
+BASELINE: pre-change tracked bin/california_statutory_verifier (sha256
+  43e2641dad6096e127e591ce001df71a6e5b5f85ebef1ff340529c684759648f at capture time),
+  byte-identical to a fresh O3 build of pre-change source
+  (/dev/shm/ca_verifier_work/baseline_o3). Saved outputs: baseline_existing_set/.
+NOTE: The lead rebuilt bin/california_statutory_verifier at 2026-12-24 20:09:44 -0500
+  from the new source (sha256 10f061464365854558977c137d2e99bada7960bd7dfb90bdbd288bfed0b0adda,
+  byte-identical to the O3 test build). The current tracked binary was run without
+  the three new flags and compared to the saved baseline outputs (tracked_binary_compat/).
+EXISTING RECEIPT SET: stage_h1, stage_h2, stage_h_nx, stage_i_m1, wave13-stage-i-m1
+  DHF zip, iso receipt, conformity ledger.
+--- cmp baseline stdout vs new O3 stdout ---
+byte_identical: yes
+--- cmp baseline JSON vs new O3 JSON ---
+byte_identical: yes
+--- cmp baseline stdout vs new ASan stdout ---
+byte_identical: yes
+--- cmp baseline JSON vs new ASan JSON ---
+byte_identical: yes
+--- cmp baseline stdout vs current tracked binary stdout (no new flags) ---
+byte_identical: yes
+--- cmp baseline JSON vs current tracked binary JSON (no new flags) ---
+byte_identical: yes
+--- diff of gate stdout lines (baseline vs new O3) ---
+gate_lines_diff: empty
+--- diff of gate stdout lines (baseline vs current tracked binary) ---
+gate_lines_diff: empty
+gate_lines_baseline: 21
+gate_lines_new_o3: 21
+baseline_exit: 0; new_o3_exit: 0; tracked_no_new_flags_exit: 0
+baseline_stderr_bytes: 0; new_o3_stderr_bytes: 0; tracked_no_new_flags_stderr_bytes: 0
+--- baseline summary ---
+[CA-STATUTORY-VERIFIER-V3] ab2013_items=12/12 gates=21 dhf_zip=verified stage_h1_clinical=verified stage_h2_stage=verified stage_h_nx_stage=verified stage_i_m1_stage=verified sha512_prefix=29c98e6cd2d79054 status=PASS
+--- new O3 summary ---
+[CA-STATUTORY-VERIFIER-V3] ab2013_items=12/12 gates=21 dhf_zip=verified stage_h1_clinical=verified stage_h2_stage=verified stage_h_nx_stage=verified stage_i_m1_stage=verified sha512_prefix=29c98e6cd2d79054 status=PASS
+--- baseline JSON tail ---
+  "gates_passed": 21,
+  "gates_total": 21,
+  "overall_pass": true
+}
+--- new O3 JSON tail ---
+  "gates_passed": 21,
+  "gates_total": 21,
+  "overall_pass": true
+}

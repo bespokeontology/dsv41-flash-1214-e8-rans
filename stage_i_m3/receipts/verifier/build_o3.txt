@@ -1,0 +1,17 @@
+STAGE I-M2/M2B/M3 VERIFIER - O3 BUILD EVIDENCE
+SOURCE: tools/california_statutory_verifier.cpp
+SOURCE_LINES: 3814
+SOURCE_SHA256: 9a93801f821739bfb57744a3a01e3fa91d16f4fa5ba18117833481baf726ddec
+COMMAND: g++ -std=c++17 -O3 -Wall -Wextra -Werror -Wno-unused-parameter -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. -fPIE -pie -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread tools/california_statutory_verifier.cpp -o /dev/shm/ca_verifier_work/ca_verifier_m2_o3 -lz
+EXIT: 0
+STDERR_BYTES: 0
+BINARY: /dev/shm/ca_verifier_work/ca_verifier_m2_o3
+BINARY_BYTES: 503680
+BINARY_SHA256: 10f061464365854558977c137d2e99bada7960bd7dfb90bdbd288bfed0b0adda
+BUILD_ID_SHA1: 76e25ae56b452608c65dd5a4403f75afec81c29d
+ELF: PIE x86-64; GNU_STACK RW (non-executable); FLAGS BIND_NOW; FLAGS_1 NOW PIE
+TRACKED_BINARY: bin/california_statutory_verifier was not overwritten by the verifier teammate.
+  The lead rebuilt it at 2026-12-24 20:09:44 -0500 from the same source; sha256
+  10f061464365854558977c137d2e99bada7960bd7dfb90bdbd288bfed0b0adda, byte-identical to the
+  O3 test build above. Verified on the combined real-receipt run and on the
+  backward-compatibility run (tracked_binary_combined/, tracked_binary_compat/).

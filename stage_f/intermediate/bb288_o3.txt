@@ -1,0 +1,18 @@
+=== BESPOKEONTOLOGY STAGE F: MI50 GFX906 WAVE64 VGPR + ds_bpermute [[288, 12, 18]] ===
+[B1] Code Algebraic Invariants (A=x^3+y^2+y^7, B=y^3+x+x^2) : rank(H_Z)=138, k=12, d=18
+[B2] Wave64 VGPR Footprint (48 Active Lanes x 3 Slabs)      : 72 / 256 VGPRs (12 data + 60 syn/addr VGPRs, <= 84-VGPR ceiling), 0 B LDS in cleaner
+[B3] Wave64 ds_bpermute vs Monolithic Reference Parity      : 0 / 18,432,000 bit diffs (PASS)
+[B4] MI50 LDS [[288,12,18]] OSD-2 Tableau Footprint         : 16384 B (16.0 KiB/WG -> 3-4 WGs/CU = 900-1200 solvers, 0 B HBM2)
+[B5] Exhaustive BB288 Wt-1 & All 41,328 Wt-2 Pairs Audit    : Wt-1=288/288 | Wt-2 1-Pass=39168/41328 -> 2-Pass=41040/41328 -> Split-SRAM=41328/41328 (100.000%)
+
+  p (%)  | Raw Syn!=0 | 1-Pass Wave64 | 2-Pass Wave64 (OSD Cut) | Wave64 + 16K LDS P_L (Fails)
+---------+------------+---------------+-------------------------+------------------------------
+ 0.1000% |    25.30%  |      99.734%  |   99.951% ( 2048.0x)   |  0.000e+00 (    0/32768)
+ 0.2500% |    51.41%  |      98.654%  |   99.811% (  528.5x)   |  9.155e-05 (    3/32768)
+ 0.5000% |    76.46%  |      94.791%  |   99.240% (  131.6x)   |  6.409e-04 (   21/32768)
+ 1.0000% |    94.50%  |      80.707%  |   96.805% (   31.3x)   |  5.890e-03 (  193/32768)
+ 1.5625% |    98.87%  |      60.739%  |   91.431% (   11.7x)   |  2.744e-02 (  899/32768)
+ 2.0000% |    99.68%  |      44.678%  |   84.897% (    6.6x)   |  5.875e-02 ( 1925/32768)
+
+[B6] Wave64 BB288 Split-SRAM All-Gate Status                : PASS
+[B7] Deterministic FNV-1a64 BB288 Digest                    : 0xef16d2def836248f

@@ -1,0 +1,2 @@
+[CA-STAGE-I-M3-FAIL] receipt_root_object: JSON root must be an object
+[CA-STAGE-I-M3-FAIL] receipt=/dev/shm/ca_verifier_work/extra_probes/stage_i_m3_root_array.json status=schema_violation

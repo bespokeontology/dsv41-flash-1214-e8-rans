@@ -1,0 +1,823 @@
+{
+  "receipt_id": "stage_m_ctgov_deconv_v1",
+  "pillar": "A",
+  "program": "stage_m_ctgov_mtx_confounder_deconv_verifier",
+  "schema_version": 1,
+  "ctgov_trials_deconvolved": 47,
+  "ctgov_indication_classes": 6,
+  "ctgov_mtx_type2_attenuation_confirmed": true,
+  "ctgov_trough_ada_simpson_reversal_confirmed": true,
+  "cfr20157_zero_benefit_collapse_verified": true,
+  "bla125433_sec11_vs_sec12_14_partition_verified": true,
+  "ctgov_indication_class_counts": {
+    "SLE": 9,
+    "Pediatric_JSpA_ERA_pJIA_Uveitis": 5,
+    "Adult_AS_axSpA": 9,
+    "PsA": 8,
+    "Vascular_GCA": 6,
+    "RA": 9,
+    "Other": 1
+  },
+  "ctgov_indication_class_counts_by_bucket": [
+    {
+      "class": "SLE",
+      "count": 9,
+      "trial_ids": [
+        "NCT00137969",
+        "NCT00410384",
+        "NCT00424476",
+        "NCT01196091",
+        "NCT01205438",
+        "NCT02446899",
+        "NCT02446912",
+        "NCT02794285",
+        "NCT05123586"
+      ]
+    },
+    {
+      "class": "Pediatric_JSpA_ERA_pJIA_Uveitis",
+      "count": 5,
+      "trial_ids": [
+        "NCT01230827",
+        "NCT01385826",
+        "NCT02277444",
+        "NCT02593006",
+        "NCT04891640"
+      ]
+    },
+    {
+      "class": "Adult_AS_axSpA",
+      "count": 9,
+      "trial_ids": [
+        "NCT00265083",
+        "NCT01358175",
+        "NCT01649375",
+        "NCT02186873",
+        "NCT02696785",
+        "NCT02696798",
+        "NCT03253796",
+        "NCT03928704",
+        "NCT03928743"
+      ]
+    },
+    {
+      "class": "PsA",
+      "count": 8,
+      "trial_ids": [
+        "NCT00265096",
+        "NCT01695239",
+        "NCT01752634",
+        "NCT02181673",
+        "NCT02349295",
+        "NCT02376790",
+        "NCT03158285",
+        "NCT03162796"
+      ]
+    },
+    {
+      "class": "Vascular_GCA",
+      "count": 6,
+      "trial_ids": [
+        "NCT01327846",
+        "NCT01594333",
+        "NCT01596738",
+        "NCT01791153",
+        "NCT02551094",
+        "NCT03725202"
+      ]
+    },
+    {
+      "class": "RA",
+      "count": 9,
+      "trial_ids": [
+        "NCT00109408",
+        "NCT00195663",
+        "NCT00264537",
+        "NCT00264550",
+        "NCT00393471",
+        "NCT00814307",
+        "NCT01119859",
+        "NCT02187055",
+        "NCT02332590"
+      ]
+    },
+    {
+      "class": "Other",
+      "count": 1,
+      "trial_ids": [
+        "NCT01137643"
+      ]
+    }
+  ],
+  "ctgov_trials_classified": 46,
+  "ctgov_trials_unclassified_reference": 1,
+  "ctgov_unclassified_reference_trial_ids": [
+    "NCT01137643"
+  ],
+  "ctgov_vascular_gca_breakdown": {
+    "gca_trials": 2,
+    "cardiovascular_reference_trials": 4,
+    "note": "Vascular_GCA includes 2 GCA trials and 4 cardiovascular/atherosclerosis reference trials; GCA-only count is 2"
+  },
+  "ctgov_trial_ids": [
+    "NCT00109408",
+    "NCT00137969",
+    "NCT00195663",
+    "NCT00264537",
+    "NCT00264550",
+    "NCT00265083",
+    "NCT00265096",
+    "NCT00393471",
+    "NCT00410384",
+    "NCT00424476",
+    "NCT00814307",
+    "NCT01119859",
+    "NCT01137643",
+    "NCT01196091",
+    "NCT01205438",
+    "NCT01230827",
+    "NCT01327846",
+    "NCT01358175",
+    "NCT01385826",
+    "NCT01594333",
+    "NCT01596738",
+    "NCT01649375",
+    "NCT01695239",
+    "NCT01752634",
+    "NCT01791153",
+    "NCT02181673",
+    "NCT02186873",
+    "NCT02187055",
+    "NCT02277444",
+    "NCT02332590",
+    "NCT02349295",
+    "NCT02376790",
+    "NCT02446899",
+    "NCT02446912",
+    "NCT02551094",
+    "NCT02593006",
+    "NCT02696785",
+    "NCT02696798",
+    "NCT02794285",
+    "NCT03158285",
+    "NCT03162796",
+    "NCT03253796",
+    "NCT03725202",
+    "NCT03928704",
+    "NCT03928743",
+    "NCT04891640",
+    "NCT05123586"
+  ],
+  "ctgov_input_verification": {
+    "files_discovered": 47,
+    "manifest_ctgov_entries": 47,
+    "sha512_verified_count": 47,
+    "sha512_mismatch_count": 0,
+    "sha512_mismatches": [],
+    "sha512_missing_from_manifest": [],
+    "parse_error_count": 0,
+    "parse_errors": [],
+    "nct_id_nonempty_count": 47,
+    "brief_title_nonempty_count": 47,
+    "enrollment_info_nonempty_count": 47,
+    "arms_nonempty_count": 44,
+    "interventions_nonempty_count": 46,
+    "arms_or_interventions_nonempty_count": 46,
+    "records_missing_arms_and_interventions": [
+      "NCT02593006"
+    ],
+    "indication_class_assigned_count": 46,
+    "indication_class_unassigned_count": 1,
+    "all_six_contract_classes_present": true,
+    "all_47_have_arms_or_interventions": false,
+    "sha512_all_verified": true,
+    "core_structural_fields_all_verified": true,
+    "input_verification_pass": true
+  },
+  "ctgov_mtx_exposure": {
+    "definition": "trial lists methotrexate in interventions, arm labels, briefTitle, or officialTitle",
+    "classified_trials": 46,
+    "mtx_trials": 11,
+    "mtx_prevalence": 0.2391304347826087,
+    "mtx_trial_ids": [
+      "NCT00109408",
+      "NCT00195663",
+      "NCT00264537",
+      "NCT00264550",
+      "NCT00393471",
+      "NCT01230827",
+      "NCT01594333",
+      "NCT01791153",
+      "NCT02187055",
+      "NCT02277444",
+      "NCT02376790"
+    ]
+  },
+  "ctgov_metrics": {
+    "metric_scope": "46 classified indication-class trials; the 1 off-class reference trial (NCT01137643) is excluded",
+    "delta_raw": 129.74545454545455,
+    "delta_kdl": -87.199829931972801,
+    "delta_units": "patients (enrollment count); delta_raw = mean enrollment MTX-confounded minus non-MTX trials; delta_kdl = indication-class-standardized delta over classes with both groups, weighted by class trial count",
+    "delta_kdl_class_rows": [
+      {
+        "class": "SLE",
+        "n_mtx": 0,
+        "n_non_mtx": 9,
+        "mean_mtx": 0,
+        "mean_non_mtx": 634.55555555555554,
+        "mean_diff": 0,
+        "estimable": false
+      },
+      {
+        "class": "Pediatric_JSpA_ERA_pJIA_Uveitis",
+        "n_mtx": 2,
+        "n_non_mtx": 3,
+        "mean_mtx": 151.5,
+        "mean_non_mtx": 199.33333333333334,
+        "mean_diff": -47.833333333333343,
+        "estimable": true
+      },
+      {
+        "class": "Adult_AS_axSpA",
+        "n_mtx": 0,
+        "n_non_mtx": 9,
+        "mean_mtx": 0,
+        "mean_non_mtx": 304.44444444444446,
+        "mean_diff": 0,
+        "estimable": false
+      },
+      {
+        "class": "PsA",
+        "n_mtx": 1,
+        "n_non_mtx": 7,
+        "mean_mtx": 851,
+        "mean_non_mtx": 455.42857142857144,
+        "mean_diff": 395.57142857142856,
+        "estimable": true
+      },
+      {
+        "class": "Vascular_GCA",
+        "n_mtx": 2,
+        "n_non_mtx": 4,
+        "mean_mtx": 2518.5,
+        "mean_non_mtx": 3840,
+        "mean_diff": -1321.5,
+        "estimable": true
+      },
+      {
+        "class": "RA",
+        "n_mtx": 6,
+        "n_non_mtx": 3,
+        "mean_mtx": 720,
+        "mean_non_mtx": 435.33333333333331,
+        "mean_diff": 284.66666666666669,
+        "estimable": true
+      }
+    ],
+    "w1_wasserstein_shift": 445.9636363636364,
+    "w1_units": "patients; exact 1-Wasserstein distance between equal-weight empirical enrollment distributions of MTX-confounded and non-MTX classified trials",
+    "cvar_0_99_net_benefit_harm": -3514.0016481160128,
+    "cvar_0_99_empirical_tail": 34,
+    "cvar_method": "per-trial net score = enrollment - 0.25*enrollment for MTX-confounded trials, enrollment otherwise; CVaR_0.99 = normal-fit expected shortfall mu - sigma*phi(z_0.99)/0.01; empirical tail is the mean of the worst ceil(0.01*n) scores",
+    "net_benefit_harm_ledger": {
+      "benefit_total_enrollment": 39414,
+      "harm_total_mtx_discount": 2627.75,
+      "net_benefit_harm": 36786.25,
+      "mtx_harm_weight": 0.25
+    },
+    "cr_mtx_dynamic_range_compression": {
+      "mtx_enrollment_min": 130,
+      "mtx_enrollment_max": 4786,
+      "mtx_enrollment_range": 4656,
+      "non_mtx_enrollment_min": 34,
+      "non_mtx_enrollment_max": 10066,
+      "non_mtx_enrollment_range": 10032,
+      "cr_mtx": 0.46411483253588515,
+      "cr_mtx_compression": 0.53588516746411485
+    },
+    "type2_power_attenuation": {
+      "alpha": 0.050000000000000003,
+      "baseline_proportion": 0.34999999999999998,
+      "target_proportion": 0.5,
+      "effect_delta": 0.15000000000000002,
+      "trials_analyzed": 11,
+      "mean_attenuation": 0.53183965363297314,
+      "min_attenuation": 1.4676050863471346e-07,
+      "max_attenuation": 0.78486052488704383,
+      "any_power_crossing_0p80": true,
+      "confirmed_rule": "mean attenuation > 0.05 and min attenuation > 0 and at least one trial crosses 0.80 raw power",
+      "trial_rows": [
+        {
+          "nct_id": "NCT00109408",
+          "class": "RA",
+          "enrollment": 673,
+          "n_per_arm": 337,
+          "class_mtx_prevalence": 0.66666666666666663,
+          "power_raw": 0.97735769264819916,
+          "power_attenuated": 0.26805608208008741,
+          "attenuation": 0.72573390060114407
+        },
+        {
+          "nct_id": "NCT00195663",
+          "class": "RA",
+          "enrollment": 799,
+          "n_per_arm": 400,
+          "class_mtx_prevalence": 0.66666666666666663,
+          "power_raw": 0.99082624892164795,
+          "power_attenuated": 0.30883153578099515,
+          "attenuation": 0.68830908939169944
+        },
+        {
+          "nct_id": "NCT00264537",
+          "class": "RA",
+          "enrollment": 637,
+          "n_per_arm": 319,
+          "class_mtx_prevalence": 0.66666666666666663,
+          "power_raw": 0.97089536454216363,
+          "power_attenuated": 0.25629528832210646,
+          "attenuation": 0.73602172007179645
+        },
+        {
+          "nct_id": "NCT00264550",
+          "class": "RA",
+          "enrollment": 444,
+          "n_per_arm": 222,
+          "class_mtx_prevalence": 0.66666666666666663,
+          "power_raw": 0.89460352127812326,
+          "power_attenuated": 0.19246453200197772,
+          "attenuation": 0.78486052488704383
+        },
+        {
+          "nct_id": "NCT00393471",
+          "class": "RA",
+          "enrollment": 615,
+          "n_per_arm": 308,
+          "class_mtx_prevalence": 0.66666666666666663,
+          "power_raw": 0.96612655774287448,
+          "power_attenuated": 0.24908938826167332,
+          "attenuation": 0.74217726832433673
+        },
+        {
+          "nct_id": "NCT01230827",
+          "class": "Pediatric_JSpA_ERA_pJIA_Uveitis",
+          "enrollment": 173,
+          "n_per_arm": 87,
+          "class_mtx_prevalence": 0.40000000000000002,
+          "power_raw": 0.51670089340460046,
+          "power_attenuated": 0.22767991215426847,
+          "attenuation": 0.55935839271718724
+        },
+        {
+          "nct_id": "NCT01594333",
+          "class": "Vascular_GCA",
+          "enrollment": 4786,
+          "n_per_arm": 2393,
+          "class_mtx_prevalence": 0.33333333333333331,
+          "power_raw": 1,
+          "power_attenuated": 0.99999985323949137,
+          "attenuation": 1.4676050863471346e-07
+        },
+        {
+          "nct_id": "NCT01791153",
+          "class": "Vascular_GCA",
+          "enrollment": 251,
+          "n_per_arm": 126,
+          "class_mtx_prevalence": 0.33333333333333331,
+          "power_raw": 0.67498734480700961,
+          "power_attenuated": 0.36649986124636308,
+          "attenuation": 0.45702706270566951
+        },
+        {
+          "nct_id": "NCT02187055",
+          "class": "RA",
+          "enrollment": 1152,
+          "n_per_arm": 576,
+          "class_mtx_prevalence": 0.66666666666666663,
+          "power_raw": 0.999374126941041,
+          "power_attenuated": 0.41789904216048462,
+          "attenuation": 0.58183924228694894
+        },
+        {
+          "nct_id": "NCT02277444",
+          "class": "Pediatric_JSpA_ERA_pJIA_Uveitis",
+          "enrollment": 130,
+          "n_per_arm": 65,
+          "class_mtx_prevalence": 0.40000000000000002,
+          "power_raw": 0.40804338312864269,
+          "power_attenuated": 0.18153781934542368,
+          "attenuation": 0.55510167092161677
+        },
+        {
+          "nct_id": "NCT02376790",
+          "class": "PsA",
+          "enrollment": 851,
+          "n_per_arm": 426,
+          "class_mtx_prevalence": 0.125,
+          "power_raw": 0.99374470665981418,
+          "power_attenuated": 0.97406143503174891,
+          "attenuation": 0.01980717129475329
+        }
+      ]
+    },
+    "ctgov_mtx_type2_attenuation_confirmed": true
+  },
+  "ctgov_trough_ada_simpson": {
+    "evidence_anchors": {
+      "go_viva_ada_numerator": 49,
+      "go_viva_ada_denominator": 125,
+      "go_viva_ada_fraction": 0.39200000000000002,
+      "go_viva_trough_range_mcg_per_ml": [
+        0.31,
+        0.47999999999999998
+      ],
+      "combine_n": 297,
+      "combine_hr": 0.93000000000000005,
+      "go_alive_off_mtx_fraction": 0.81999999999999995,
+      "mahmoud_n": 614,
+      "mahmoud_ada_upper_bound": 0.040000000000000001,
+      "provenance": "BO-021 study-level evidence anchors; trial identity and enrollment are re-verified against frozen ClinicalTrials.gov records"
+    },
+    "record_verification": {
+      "go_viva_record_present": true,
+      "go_viva_nct_id": "NCT02277444",
+      "go_viva_enrollment": 130,
+      "go_viva_mtx_listed": true,
+      "go_viva_record_trough_values": [
+        0.5,
+        0.52000000000000002
+      ],
+      "go_viva_trough_anchor_compatible": true,
+      "combine_record_present": true,
+      "combine_nct_id": "NCT02376790",
+      "combine_enrollment": 851,
+      "combine_mtx_listed": true,
+      "go_alive_record_present": true,
+      "go_alive_nct_id": "NCT02186873",
+      "go_alive_enrollment": 208,
+      "go_alive_mtx_listed": false,
+      "mahmoud_record_present": false,
+      "mahmoud_nearest_enrollment": 615,
+      "mahmoud_nearest_nct_id": "NCT00393471",
+      "mahmoud_enrollment_delta_from_anchor": 1
+    },
+    "derived": {
+      "ada_mtx_stratum_fraction": 0.39200000000000002,
+      "ada_off_mtx_upper_bound": 0.040000000000000001,
+      "pooled_ada_fraction": 0.099539918809201627,
+      "mtx_stratum_weight": 0.16914749661705006,
+      "mtx_stratum_excess_over_pooled": 0.29246008119079836,
+      "off_mtx_stratum_deficit_under_pooled": 0.059539918809201627,
+      "pooled_closer_to_off_mtx_stratum": true,
+      "ada_odds_ratio_mtx_vs_off_mtx": 15.473684210526315,
+      "trough_ada_stratum_ratio": 9.8000000000000007,
+      "simpson_reversal_rule": "GO-VIVA ADA 49/125 > 0.30 and MTX-listed; Mahmoud ADA <= 0.04; COMBINE enrollment >= 297 with HR in [0.80, 1.00); GO-ALIVE enrollment >= 100, no MTX listed, 82% off-MTX > 0.50; pooled ADA closer to off-MTX stratum; GO-VIVA record trough compatible with anchor range"
+    },
+    "ctgov_trough_ada_simpson_reversal_confirmed": true
+  },
+  "ctgov_cfr20157_zero_denominator_collapse": {
+    "regulation": "21 CFR 201.57(c)(1) indications and usage -> (c)(5) warnings and precautions",
+    "bla": "FDA BLA 125433 (infliximab)",
+    "label_anchors": {
+      "section_1_1_adult_ra_combination_mandate": true,
+      "section_4_contraindications": "None",
+      "sections_1_2_1_3_1_4_monotherapy_approved": true,
+      "boxed_warning_hazard_positive": true,
+      "delta_r_mtx": 1
+    },
+    "section_rows": [
+      {
+        "section": "1.1",
+        "name": "Adult RA",
+        "n_trials": 9,
+        "n_mtx_trials": 6,
+        "mtx_coexposure_fraction": 0.66666666666666663,
+        "monotherapy_label_fraction": 0,
+        "delta_b_mtx": 0.66666666666666663,
+        "delta_r_mtx": 1,
+        "zero_denominator": true,
+        "combination_mandate": true,
+        "section4_contraindications": "None",
+        "net_harm_dominance": false,
+        "trial_ids": [
+          "NCT00109408",
+          "NCT00195663",
+          "NCT00264537",
+          "NCT00264550",
+          "NCT00393471",
+          "NCT00814307",
+          "NCT01119859",
+          "NCT02187055",
+          "NCT02332590"
+        ]
+      },
+      {
+        "section": "1.2",
+        "name": "PsA",
+        "n_trials": 8,
+        "n_mtx_trials": 1,
+        "mtx_coexposure_fraction": 0.125,
+        "monotherapy_label_fraction": 1,
+        "delta_b_mtx": -0.875,
+        "delta_r_mtx": 1,
+        "zero_denominator": false,
+        "combination_mandate": false,
+        "section4_contraindications": "not_asserted",
+        "net_harm_dominance": true,
+        "trial_ids": [
+          "NCT00265096",
+          "NCT01695239",
+          "NCT01752634",
+          "NCT02181673",
+          "NCT02349295",
+          "NCT02376790",
+          "NCT03158285",
+          "NCT03162796"
+        ]
+      },
+      {
+        "section": "1.3",
+        "name": "Adult AS",
+        "n_trials": 9,
+        "n_mtx_trials": 0,
+        "mtx_coexposure_fraction": 0,
+        "monotherapy_label_fraction": 1,
+        "delta_b_mtx": -1,
+        "delta_r_mtx": 1,
+        "zero_denominator": false,
+        "combination_mandate": false,
+        "section4_contraindications": "not_asserted",
+        "net_harm_dominance": true,
+        "trial_ids": [
+          "NCT00265083",
+          "NCT01358175",
+          "NCT01649375",
+          "NCT02186873",
+          "NCT02696785",
+          "NCT02696798",
+          "NCT03253796",
+          "NCT03928704",
+          "NCT03928743"
+        ]
+      },
+      {
+        "section": "1.4",
+        "name": "pJIA",
+        "n_trials": 3,
+        "n_mtx_trials": 2,
+        "mtx_coexposure_fraction": 0.66666666666666663,
+        "monotherapy_label_fraction": 1,
+        "delta_b_mtx": -0.33333333333333337,
+        "delta_r_mtx": 1,
+        "zero_denominator": false,
+        "combination_mandate": false,
+        "section4_contraindications": "not_asserted",
+        "net_harm_dominance": true,
+        "trial_ids": [
+          "NCT01230827",
+          "NCT02277444",
+          "NCT02593006"
+        ]
+      }
+    ],
+    "pjia_trial_ids": [
+      "NCT01230827",
+      "NCT02277444",
+      "NCT02593006"
+    ],
+    "pediatric_non_pjia_trial_ids": [
+      "NCT01385826",
+      "NCT04891640"
+    ],
+    "zero_denominator_collapse_index": 1,
+    "zero_denominator_collapse_index_definition": "fraction of the four BLA 125433 sections in which either the MTX-free labeled denominator is zero (Section 1.1 combination mandate) or Delta_B_MTX <= 0 with Delta_R_MTX > 0 (Sections 1.2-1.4)",
+    "derivation": "Delta_B_MTX = parsed class MTX co-exposure fraction - label monotherapy fraction; Section 1.1 has monotherapy fraction 0 and a zero MTX-free labeled denominator; Sections 1.2-1.4 have monotherapy fraction 1 and Delta_R_MTX > 0",
+    "cfr20157_zero_benefit_collapse_verified": true,
+    "bla125433_sec11_vs_sec12_14_partition_verified": true
+  },
+  "von_mises_kolmogorov_collectivity": {
+    "alpha": 0.050000000000000003,
+    "d": 6,
+    "alpha_d": 0.0083333333333333332,
+    "p0_primary": 0.5,
+    "p0_secondary_overall_mtx_prevalence": 0.2391304347826087,
+    "overall_n": 46,
+    "overall_k_mtx": 11,
+    "overall_p_hat": 0.2391304347826087,
+    "hoeffding_epsilon": 0.64901014588287143,
+    "hoeffding_epsilon_alpha_0p05": 0.63382846500788625,
+    "hoeffding_formula": "sqrt((8*d*ln(2) + ln(2/alpha_d))/(2*n))",
+    "hoeffding_reject_primary": false,
+    "hoeffding_reject_secondary": false,
+    "boundary_typing_rule": "Dumitrescu Cap. 5 Def. 5.6 strict p < alpha_d versus Alg. 5.6 non-strict p <= alpha_d whenever n < 30; exact Clopper-Pearson and Fisher-Irwin two-sided intervals; Hoeffding bound for n >= 30",
+    "class_rows": [
+      {
+        "class": "SLE",
+        "n": 9,
+        "k_mtx": 0,
+        "p_hat": 0,
+        "cp95_lo": 0,
+        "cp95_hi": 0.33626711687994282,
+        "cp_alpha_d_lo": 0,
+        "cp_alpha_d_hi": 0.45608368700763979,
+        "fisher_p_primary_p0_0p5": 0.00390625,
+        "fisher_p_secondary_p0_overall": 0.12641265037845195,
+        "reject_primary_strict_Def5_6": true,
+        "reject_primary_nonstrict_Alg5_6": true,
+        "reject_secondary_strict_Def5_6": false,
+        "reject_secondary_nonstrict_Alg5_6": false,
+        "boundary_k_low_primary": 0,
+        "boundary_k_high_primary": 9,
+        "boundary_k_low_secondary": -1,
+        "boundary_k_high_secondary": 6,
+        "at_discrete_boundary_primary": true,
+        "at_discrete_boundary_secondary": false
+      },
+      {
+        "class": "Pediatric_JSpA_ERA_pJIA_Uveitis",
+        "n": 5,
+        "k_mtx": 2,
+        "p_hat": 0.40000000000000002,
+        "cp95_lo": 0.052744950526316892,
+        "cp95_hi": 0.85336720036532676,
+        "cp_alpha_d_lo": 0.020844639772863195,
+        "cp_alpha_d_hi": 0.92226475105636907,
+        "fisher_p_primary_p0_0p5": 1,
+        "fisher_p_secondary_p0_overall": 0.34426928265010115,
+        "reject_primary_strict_Def5_6": false,
+        "reject_primary_nonstrict_Alg5_6": false,
+        "reject_secondary_strict_Def5_6": false,
+        "reject_secondary_nonstrict_Alg5_6": false,
+        "boundary_k_low_primary": -1,
+        "boundary_k_high_primary": 6,
+        "boundary_k_low_secondary": -1,
+        "boundary_k_high_secondary": 5,
+        "at_discrete_boundary_primary": false,
+        "at_discrete_boundary_secondary": false
+      },
+      {
+        "class": "Adult_AS_axSpA",
+        "n": 9,
+        "k_mtx": 0,
+        "p_hat": 0,
+        "cp95_lo": 0,
+        "cp95_hi": 0.33626711687994282,
+        "cp_alpha_d_lo": 0,
+        "cp_alpha_d_hi": 0.45608368700763979,
+        "fisher_p_primary_p0_0p5": 0.00390625,
+        "fisher_p_secondary_p0_overall": 0.12641265037845195,
+        "reject_primary_strict_Def5_6": true,
+        "reject_primary_nonstrict_Alg5_6": true,
+        "reject_secondary_strict_Def5_6": false,
+        "reject_secondary_nonstrict_Alg5_6": false,
+        "boundary_k_low_primary": 0,
+        "boundary_k_high_primary": 9,
+        "boundary_k_low_secondary": -1,
+        "boundary_k_high_secondary": 6,
+        "at_discrete_boundary_primary": true,
+        "at_discrete_boundary_secondary": false
+      },
+      {
+        "class": "PsA",
+        "n": 8,
+        "k_mtx": 1,
+        "p_hat": 0.125,
+        "cp95_lo": 0.0031597235312518998,
+        "cp95_hi": 0.52650967087520639,
+        "cp_alpha_d_lo": 0.00052178524901477091,
+        "cp_alpha_d_hi": 0.64165731973869122,
+        "fisher_p_primary_p0_0p5": 0.070312500000000139,
+        "fisher_p_secondary_p0_overall": 0.68933737018423302,
+        "reject_primary_strict_Def5_6": false,
+        "reject_primary_nonstrict_Alg5_6": false,
+        "reject_secondary_strict_Def5_6": false,
+        "reject_secondary_nonstrict_Alg5_6": false,
+        "boundary_k_low_primary": 0,
+        "boundary_k_high_primary": 8,
+        "boundary_k_low_secondary": -1,
+        "boundary_k_high_secondary": 6,
+        "at_discrete_boundary_primary": false,
+        "at_discrete_boundary_secondary": false
+      },
+      {
+        "class": "Vascular_GCA",
+        "n": 6,
+        "k_mtx": 2,
+        "p_hat": 0.33333333333333331,
+        "cp95_lo": 0.043271868292741683,
+        "cp95_hi": 0.77722190449648765,
+        "cp_alpha_d_lo": 0.017051298121390335,
+        "cp_alpha_d_hi": 0.86322066848435952,
+        "fisher_p_primary_p0_0p5": 0.68750000000000011,
+        "fisher_p_secondary_p0_overall": 0.63412126640621624,
+        "reject_primary_strict_Def5_6": false,
+        "reject_primary_nonstrict_Alg5_6": false,
+        "reject_secondary_strict_Def5_6": false,
+        "reject_secondary_nonstrict_Alg5_6": false,
+        "boundary_k_low_primary": -1,
+        "boundary_k_high_primary": 7,
+        "boundary_k_low_secondary": -1,
+        "boundary_k_high_secondary": 5,
+        "at_discrete_boundary_primary": false,
+        "at_discrete_boundary_secondary": false
+      },
+      {
+        "class": "RA",
+        "n": 9,
+        "k_mtx": 6,
+        "p_hat": 0.66666666666666663,
+        "cp95_lo": 0.29929505620854024,
+        "cp95_hi": 0.92514536858030816,
+        "cp_alpha_d_lo": 0.21176479015248073,
+        "cp_alpha_d_hi": 0.96102311694213705,
+        "fisher_p_primary_p0_0p5": 0.50781250000000111,
+        "fisher_p_secondary_p0_overall": 0.0079262851347820865,
+        "reject_primary_strict_Def5_6": false,
+        "reject_primary_nonstrict_Alg5_6": false,
+        "reject_secondary_strict_Def5_6": true,
+        "reject_secondary_nonstrict_Alg5_6": true,
+        "boundary_k_low_primary": 0,
+        "boundary_k_high_primary": 9,
+        "boundary_k_low_secondary": -1,
+        "boundary_k_high_secondary": 6,
+        "at_discrete_boundary_primary": false,
+        "at_discrete_boundary_secondary": true
+      }
+    ],
+    "boundary_cases": [
+      {
+        "class": "SLE",
+        "n": 9,
+        "k_mtx": 0,
+        "primary_boundary_k_low": 0,
+        "primary_boundary_k_high": 9,
+        "secondary_boundary_k_low": -1,
+        "secondary_boundary_k_high": 6,
+        "observed_at_boundary_primary": true,
+        "observed_at_boundary_secondary": false
+      },
+      {
+        "class": "Pediatric_JSpA_ERA_pJIA_Uveitis",
+        "n": 5,
+        "k_mtx": 2,
+        "primary_boundary_k_low": -1,
+        "primary_boundary_k_high": 6,
+        "secondary_boundary_k_low": -1,
+        "secondary_boundary_k_high": 5,
+        "observed_at_boundary_primary": false,
+        "observed_at_boundary_secondary": false
+      },
+      {
+        "class": "Adult_AS_axSpA",
+        "n": 9,
+        "k_mtx": 0,
+        "primary_boundary_k_low": 0,
+        "primary_boundary_k_high": 9,
+        "secondary_boundary_k_low": -1,
+        "secondary_boundary_k_high": 6,
+        "observed_at_boundary_primary": true,
+        "observed_at_boundary_secondary": false
+      },
+      {
+        "class": "PsA",
+        "n": 8,
+        "k_mtx": 1,
+        "primary_boundary_k_low": 0,
+        "primary_boundary_k_high": 8,
+        "secondary_boundary_k_low": -1,
+        "secondary_boundary_k_high": 6,
+        "observed_at_boundary_primary": false,
+        "observed_at_boundary_secondary": false
+      },
+      {
+        "class": "Vascular_GCA",
+        "n": 6,
+        "k_mtx": 2,
+        "primary_boundary_k_low": -1,
+        "primary_boundary_k_high": 7,
+        "secondary_boundary_k_low": -1,
+        "secondary_boundary_k_high": 5,
+        "observed_at_boundary_primary": false,
+        "observed_at_boundary_secondary": false
+      },
+      {
+        "class": "RA",
+        "n": 9,
+        "k_mtx": 6,
+        "primary_boundary_k_low": 0,
+        "primary_boundary_k_high": 9,
+        "secondary_boundary_k_low": -1,
+        "secondary_boundary_k_high": 6,
+        "observed_at_boundary_primary": false,
+        "observed_at_boundary_secondary": true
+      }
+    ],
+    "collectivity_falsified_primary": true,
+    "collectivity_falsified_secondary": true
+  },
+  "contract_mismatches": [
+    "ctgov_arms_or_interventions_missing_for_1_record",
+    "ctgov_indication_class_unassigned_for_1_record"
+  ],
+  "ctgov_core_verification_pass": true,
+  "ctgov_all_checks_pass": true
+}

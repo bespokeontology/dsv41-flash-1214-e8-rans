@@ -1,0 +1,14 @@
+control	flag	exit	gate_status	gate_id_fail	expected_check	observed_expected_check	stderr_bytes	json_overall_pass	result
+01_wrong_receipt_id	--stage-j-speed-receipt	1	FAIL	yes	receipt_id_eq_stage_j_kdk_kdl_speed_ca22_v2_2_0	yes	342	false	PASS
+02_wrong_branch	--stage-j-speed-receipt	1	FAIL	yes	branch_eq_stage_j_kdk_kdl_speed	yes	299	false	PASS
+03_wrong_base_tag	--stage-j-speed-receipt	1	FAIL	yes	base_tag_eq_v2_1_0_stage_i_passive_3d_kvblk_v3_e8_kdl	yes	334	false	PASS
+04_wrong_drafter_vram	--stage-j-speed-receipt	1	FAIL	yes	kdl_drafter_gpu_vram_bytes_eq_0	yes	312	false	PASS
+05_wrong_taint_leaks	--stage-j-speed-receipt	1	FAIL	yes	kdl_drafter_taint_exec_leaks_eq_0	yes	315	false	PASS
+06_wrong_koksma_nx_t	--stage-j-speed-receipt	1	FAIL	yes	kdl_drafter_koksma_nx_t_eq_1	yes	305	false	PASS
+07_wrong_lookup_us_max	--stage-j-speed-receipt	1	FAIL	yes	kdl_drafter_lookup_us_max_eq_15_000000	yes	350	false	PASS
+08_wrong_mutants_killed	--stage-j-speed-receipt	1	FAIL	yes	kdl_drafter_mutants_killed_eq_40	yes	475	false	PASS
+09_wrong_clopper_pearson	--stage-j-speed-receipt	1	FAIL	yes	kdl_drafter_clopper_pearson_lcb95_valid	yes	432	false	PASS
+10_wrong_fp8_perm_ulp	--stage-j-speed-receipt	1	FAIL	yes	fp8_e4m3_perm_ulp_max_eq_0	yes	302	false	PASS
+11_wrong_wave_chunk_tokens	--stage-j-speed-receipt	1	FAIL	yes	encoder_wave_chunk_tokens_eq_2048	yes	321	false	PASS
+12_all_pass_false	--stage-j-speed-receipt	1	FAIL	yes	all_pass_eq_true	yes	279	false	PASS
+CLI	2	1	PASS

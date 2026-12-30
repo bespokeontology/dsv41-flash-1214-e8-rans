@@ -1,0 +1,50 @@
+STAGE I-M5 GATE CHECK LEDGER (CA-21E-STAGE-I-M5-1TO1-GITHUB-FLEET)
+Source: real_o3/receipt.json and real_asan/receipt.json (O3 and ASan stdout + JSON byte-identical)
+Receipt: iso-audit-pack/receipts/stage_i_m5_wave13_1to1_github_fleet_receipt.json
+Receipt bytes: 1110
+Receipt sha512: 859f7245d93c499955ff8ff40042168fa1634d32717cedf5075dd4b5d568839ffa914f69a754331f5d7ff1859c296aad75618f9e853f68ec8a8a14f060f46fe6
+top_level_keys: 30
+checks_passed: 36
+checks_total: 36
+gate_status: verified
+gate_passed: true
+stage: verified
+gate_failures: [] (stage_i_m5_gate_failures and stage_i_m5_failures aliases both empty)
+
+CHECK LIST (36/36 PASS):
+   1.   receipt_bytes_within_contract_bound  true  receipt_bytes=1110 (expected 0 < bytes <= 2048)
+   2.   top_level_key_count_eq_30  true  top_level_keys=30 (expected 30)
+   3.   required_keys_present  true  all 30 required keys present
+   4.   no_unexpected_keys  true  0 unexpected keys
+   5.   all_values_flat_scalars  true  all values flat scalars
+   6.   receipt_id_eq_stage_i_m5_wave13_1to1_github_fleet_v2_1_0  true  receipt_id=\"stage_i_m5_wave13_1to1_github_fleet_v2_1_0\"
+   7.   release_tag_eq_v2_1_0_stage_i_passive_3d_kvblk_v3_e8_kdl  true  release_tag=\"v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl\"
+   8.   deepseek_1to1_github_repos_eq_6  true  deepseek_1to1_github_repos=6
+   9.   clinical_e8_rans_github_repos_eq_6  true  clinical_e8_rans_github_repos=6
+  10.   anchor_github_repos_synced_eq_2  true  anchor_github_repos_synced=2
+  11.   total_active_github_repos_eq_14  true  total_active_github_repos=14
+  12.   legacy_wave11_slugs_repointed_eq_5  true  legacy_wave11_slugs_repointed=5
+  13.   hf_hubs_bound_eq_6  true  hf_hubs_bound=6
+  14.   total_fleet_endpoints_eq_21  true  total_fleet_endpoints=21
+  15.   legacy_slug_token_leaks_eq_0  true  legacy_slug_token_leaks=0
+  16.   topics_per_github_repo_eq_20  true  topics_per_github_repo=20
+  17.   readme_min_bytes_gate_eq_48000  true  readme_min_bytes_gate=48000
+  18.   e8_rans4_effective_bpw_eq_4_204927  true  e8_rans4_effective_bpw=4.204927 (expected 4.204927 within 1e-6)
+  19.   e8_rans3_effective_bpw_eq_3_117710  true  e8_rans3_effective_bpw=3.11771 (expected 3.117710 within 1e-6)
+  20.   engram_hifi8_gib_eq_103_260000  true  engram_hifi8_gib=103.26 (expected 103.260000 within 1e-6)
+  21.   tpu_v6e8_rans3_hbm_used_gib_eq_220_140000  true  tpu_v6e8_rans3_hbm_used_gib=220.14 (expected 220.140000 within 1e-6)
+  22.   tpu_v6e8_rans3_ddr5_expert_spills_eq_0  true  tpu_v6e8_rans3_ddr5_expert_spills=0
+  23.   cuda_tp4_rans3_all_gddr7_per_gpu_gib_eq_82_402500  true  cuda_tp4_rans3_all_gddr7_per_gpu_gib=82.4025 (expected 82.402500 within 1e-6)
+  24.   cuda_spark3_rans3_all_uma_per_node_gib_eq_107_800000  true  cuda_spark3_rans3_all_uma_per_node_gib=107.8 (expected 107.800000 within 1e-6)
+  25.   cuda_warp32x2_smem_bytes_eq_4608  true  cuda_warp32x2_smem_bytes=4608
+  26.   cuda_ptx_stack_local_bytes_eq_0  true  cuda_ptx_stack_local_bytes=0
+  27.   kvblk_v3_kdl_cross_silicon_parity_eq_true  true  kvblk_v3_kdl_cross_silicon_parity=true
+  28.   lean4_theorems_proved_eq_5  true  lean4_theorems_proved=5
+  29.   lean4_shared_defs_locked_eq_10  true  lean4_shared_defs_locked=10
+  30.   lean4_sorry_count_eq_0  true  lean4_sorry_count=0
+  31.   mutants_total_eq_48  true  mutants_total=48
+  32.   mutants_killed_eq_48  true  mutants_killed=48
+  33.   mutants_killed_eq_mutants_total  true  mutants_killed=48 vs mutants_total=48 (expected 48 == 48, zero escapes)
+  34.   clopper_pearson_95_lcb_valid  true  clopper_pearson_95_lcb=0.939497 (expected 0.05^(1/48)=0.93949659065110569 within 1e-6, >= 0.939497 - 1e-6)
+  35.   asan_o3_byte_identical_eq_true  true  asan_o3_byte_identical=true
+  36.   all_pass_eq_true  true  all_pass=true

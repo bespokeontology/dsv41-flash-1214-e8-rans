@@ -1,0 +1,8 @@
+# Stage J KDL-Koksma verifier: O3 vs ASan/UBSan byte-identical evidence
+# Working directory: repository root (relative paths only)
+cmp_stdout_exit=0
+cmp_json_exit=0
+cmp_o3_stdout_json_exit=0
+cmp_asan_stdout_json_exit=0
+cmp_blind_referee_exit=0
+# ASan/UBSan stderr bytes: 0 (run) / 0 (blind)

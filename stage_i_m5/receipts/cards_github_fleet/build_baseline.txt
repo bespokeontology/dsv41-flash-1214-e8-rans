@@ -1,0 +1,6 @@
+Baseline build from pre-change source:
+git show HEAD:tools/california_statutory_verifier.cpp > /dev/shm/ca_verifier_m5/baseline_source.cpp
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -Wno-unused-parameter -ffile-prefix-map=$(pwd)=. -fmacro-prefix-map=$(pwd)=. -fPIE -pie -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread /dev/shm/ca_verifier_m5/baseline_source.cpp -o /dev/shm/ca_verifier_m5/baseline_o3 -lz
+exit=0
+stderr_bytes=0
+binary_sha256=43cf0b823cbb55117c79ede059d079ee8208c2da6ae8c7ce17cb6516dd85381b

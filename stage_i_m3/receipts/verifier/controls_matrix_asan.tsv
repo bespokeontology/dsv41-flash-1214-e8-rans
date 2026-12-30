@@ -1,0 +1,13 @@
+control	flag	exit	gate_status	expected_check	observed_expected_check	stderr_bytes	json_overall_pass	result
+01_wrong_receipt_id	--stage-i-m3-receipt	1	FAIL	receipt_id_eq_stage_i_m3_p150a_eth_360core_watchdog_v2_1_0_m3	yes	249	false	PASS
+02_wrong_release_tag	--stage-i-m3-receipt	1	FAIL	release_tag_eq_v2_1_0_stage_i_m3_p150a_eth_360core_watchdog	yes	239	false	PASS
+03_numeric_mutated	--stage-i-m3-receipt	1	FAIL	watchdog_timeout_ms_eq_2000	yes	191	false	PASS
+04_boolean_flipped_false	--stage-i-m3-receipt	1	FAIL	bar_zero_fault_detected_cleanly_eq_true	yes	222	false	PASS
+05_threshold_below_bound	--stage-i-m3-receipt	1	FAIL	clopper_pearson_95_lcb_valid	yes	267	false	PASS
+06_extra_unexpected_key	--stage-i-m3-receipt	1	FAIL	no_unexpected_keys	yes	274	false	PASS
+07_missing_key	--stage-i-m3-receipt	1	FAIL	required_keys_present	yes	351	false	PASS
+08_nested_object_value	--stage-i-m3-receipt	1	FAIL	all_values_flat_scalars	yes	274	false	PASS
+09_truncated_malformed_json	--stage-i-m3-receipt	1	FAIL	receipt_valid_json	yes	209	false	PASS
+10_duplicate_key	--stage-i-m3-receipt	1	FAIL	receipt_valid_json	yes	225	false	PASS
+11_non_finite_number	--stage-i-m3-receipt	1	FAIL	receipt_valid_json	yes	215	false	PASS
+12_all_pass_false	--stage-i-m3-receipt	1	FAIL	all_pass_eq_true	yes	169	false	PASS

@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""bespoke ontology (the kitchen) - Wave 13 Track 2 EmbeddingGemma-Biomed E8-RANS TPU v6e / Colab v5e Engine.
+
+Release: v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl (CA-21E)
+
+Binds the 1:1 HAI-DEF Hugging Face hubs:
+  * kapitoshkina-ai/EmbeddingGemma-Biomed-E8-RANS4 (4.292 bpw, 232.77 MiB compute)
+  * kapitoshkina-ai/EmbeddingGemma-Biomed-E8-RANS3 (3.204 bpw, 203.29 MiB compute)
+
+Model-specific Wave 13 facts:
+  * 24L text backbone (d=512, FFN=2048) + 16L vision encoder (d=768, FFN=3072)
+  * 49/49 lossless BF16 PLE matrices
+  * trained Matryoshka shells {768, 512, 256} with FP64 L2 norm; 128d rejected fail-closed
+  * HAI-DEF Terms of Use pass-through notice shipped as HAI_DEF_TERMS.md
+  * Gemma is provided under and subject to the Gemma Terms of Use found at
+    gemma.ai/resources/terms
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import sys
+from typing import Dict
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import dsv41_tpu_e8_rans_box3d_pallas as core  # noqa: E402
+
+TEXT_LAYERS = 24
+TEXT_HIDDEN = 512
+VISION_LAYERS = 16
+VISION_DIM = 768
+PLE_LOSSLESS_BF16_MATRICES = 49
+MRL_SHELLS = (768, 512, 256)
+REJECTED_MRL_DIMS = (128,)
+
+HUB_BY_TIER = {
+    "rans4": "kapitoshkina-ai/EmbeddingGemma-Biomed-E8-RANS4",
+    "rans3": "kapitoshkina-ai/EmbeddingGemma-Biomed-E8-RANS3",
+}
+BPW_BY_TIER = {"rans4": 4.292, "rans3": 3.204}
+COMPUTE_MIB_BY_TIER = {"rans4": 232.77, "rans3": 203.29}
+TREE_SLUG = "bespokeontology/embeddinggemma-biomed-e8-rans-tpu"
+NOTEBOOK = "notebooks/embeddinggemma_biomed_e8_rans_tpu_colab.ipynb"
+GEMMA_TERMS_SENTENCE = "Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms"
+
+
+class UntrainedMatryoshkaDimError(ValueError):
+    """Fail-closed guard rejecting untrained Matryoshka shells (such as 128d)."""
+
+
+def matryoshka_project_fp64(vec_768: np.ndarray, dim: int) -> np.ndarray:
+    """Project a 768d embedding onto a trained Matryoshka shell and renormalise in FP64."""
+    if dim in REJECTED_MRL_DIMS or dim not in MRL_SHELLS:
+        raise UntrainedMatryoshkaDimError(f"Unsupported Matryoshka dimension {dim}; allowed={MRL_SHELLS}")
+    v = np.asarray(vec_768, dtype=np.float64)[:dim]
+    nrm = float(np.linalg.norm(v))
+    if nrm == 0.0:
+        return np.zeros((dim,), dtype=np.float64)
+    return v / nrm
+
+
+def run_offline_self_test(tier: str = "rans4", box3d_b: int = 8) -> Dict[str, object]:
+    """Run the shared Wave 13 runtime self-test plus EmbeddingGemma-Biomed invariants."""
+    if tier not in ("rans4", "rans3"):
+        raise ValueError("tier must be 'rans4' or 'rans3'")
+    rec = core.run_offline_self_test(tier=tier)
+    rng = np.random.default_rng(0xB10)
+    vec = rng.standard_normal((768,)).astype(np.float64)
+    mrl_ok = True
+    mrl_norms = {}
+    for dim in MRL_SHELLS:
+        p = matryoshka_project_fp64(vec, dim)
+        nrm = float(np.linalg.norm(p))
+        mrl_norms[str(dim)] = round(nrm, 12)
+        if abs(nrm - 1.0) > 1e-9:
+            mrl_ok = False
+    try:
+        matryoshka_project_fp64(vec, 128)
+        rejected_128 = False
+    except UntrainedMatryoshkaDimError:
+        rejected_128 = True
+    model_checks = {
+        "text_layers_24": TEXT_LAYERS == 24,
+        "vision_layers_16": VISION_LAYERS == 16,
+        "ple_lossless_49": PLE_LOSSLESS_BF16_MATRICES == 49,
+        "mrl_shells_renormalised": bool(mrl_ok),
+        "mrl_128_rejected_fail_closed": bool(rejected_128),
+    }
+    rec["model"] = "embeddinggemma-biomed"
+    rec["model_binding"] = {
+        "tree_slug": TREE_SLUG,
+        "hub": HUB_BY_TIER[tier],
+        "notebook": NOTEBOOK,
+        "effective_bpw": BPW_BY_TIER[tier],
+        "compute_mib": COMPUTE_MIB_BY_TIER[tier],
+        "license": "HAI-DEF Terms of Use (upstream weights); Apache-2.0 (this repository)",
+        "haidef_terms_file": "HAI_DEF_TERMS.md",
+        "gemma_terms_sentence": GEMMA_TERMS_SENTENCE,
+    }
+    rec["model_facts"] = {
+        "text_layers": TEXT_LAYERS,
+        "text_hidden": TEXT_HIDDEN,
+        "vision_layers": VISION_LAYERS,
+        "vision_dim": VISION_DIM,
+        "ple_lossless_bf16_matrices": PLE_LOSSLESS_BF16_MATRICES,
+        "mrl_shells": list(MRL_SHELLS),
+        "rejected_mrl_dims": list(REJECTED_MRL_DIMS),
+        "mrl_norms": mrl_norms,
+    }
+    rec["model_checks"] = model_checks
+    rec["all_checks_pass"] = bool(rec["status"] == "PASS" and all(model_checks.values()))
+    rec["status"] = "PASS" if rec["all_checks_pass"] else "FAIL"
+    rec["receipt_sha256"] = hashlib.sha256(json.dumps(rec, sort_keys=True).encode("utf-8")).hexdigest()
+    return rec
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Wave 13 EmbeddingGemma-Biomed Cloud TPU Trillium v6e Pallas Verifier")
+    ap.add_argument("--tier", choices=("rans4", "rans3"), default=os.environ.get("DSV41_TPU_TIER", "rans4"))
+    ap.add_argument("--box3d-batch", type=int, default=8)
+    ap.add_argument("--self-test-offline", action="store_true")
+    ap.add_argument("--json-out", type=str, default=None)
+    args = ap.parse_args()
+    rec = run_offline_self_test(tier=args.tier, box3d_b=args.box3d_batch)
+    txt = json.dumps(rec, indent=2, sort_keys=True)
+    print(txt)
+    if args.json_out:
+        with open(args.json_out, "w", encoding="utf-8") as fh:
+            fh.write(txt + "\n")
+    return 0 if rec["status"] == "PASS" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

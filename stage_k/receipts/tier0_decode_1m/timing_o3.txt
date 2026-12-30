@@ -1,0 +1,12 @@
+# stage_k Axis 3 tier0-decode-1m timing sidecar (wall-clock; excluded from stdout)
+cache_parity_and_hit_rate_ms=720.946
+burst_verify_ms=2.618
+active_kv_scan_ms=16.313
+mutant_harness_ms=4005.144
+total_ms=4745.328
+cache_ulp_drift=0
+cache_hit_rate=0.812500
+burst_acceptance_rate=0.750000
+burst_tokens_per_pass=4.000000
+kv_retention_ratio=0.990196
+mutants_killed=16/16

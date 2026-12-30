@@ -1,0 +1,32 @@
+receipt_bytes_within_contract_bound	true	receipt_bytes=1037 (expected 0 < bytes <= 2048)
+top_level_key_count_eq_26	true	top_level_keys=26 (expected 26)
+required_keys_present	true	all 26 required keys present
+no_unexpected_keys	true	0 unexpected keys
+all_values_flat_scalars	true	all values flat scalars
+receipt_id_eq_stage_i_m2_engram_e8_hifi8_5gpu_sdma_v2_1_0_m2	true	receipt_id="stage_i_m2_engram_e8_hifi8_5gpu_sdma_v2_1_0_m2"
+release_tag_eq_v2_1_0_stage_i_m2_engram_e8_hifi8_5gpu_sdma	true	release_tag="v2.1.0-stage-i-m2-engram-e8-hifi8-5gpu-sdma"
+engram_raw_bf16_bytes_eq_202765582336	true	engram_raw_bf16_bytes=202765582336
+engram_tier0_rans_bytes_le_137500000000	true	engram_tier0_rans_bytes=137340786904 (expected finite <= 137500000000)
+engram_tier1_e8_hifi8_bytes_eq_110887427840	true	engram_tier1_e8_hifi8_bytes=110887427840
+engram_tier1_ddr4_freed_bytes_eq_91878154496	true	engram_tier1_ddr4_freed_bytes=91878154496
+engram_tier1_row_stride_bytes_eq_280	true	engram_tier1_row_stride_bytes=280
+engram_tier1_bpw_eq_8_750000	true	engram_tier1_bpw=8.75 (expected 8.750000 within 1e-6)
+engram_tier1_gather_speedup_x_eq_1_828571	true	engram_tier1_gather_speedup_x=1.828571 (expected 1.828571 within 1e-5)
+engram_tier0_max_ulp_diff_eq_0	true	engram_tier0_max_ulp_diff=0
+engram_tier1_cos_similarity_ge_0_999996	true	engram_tier1_cos_similarity=0.9999986 (expected finite >= 0.999996)
+engram_tier1_one_minus_cos_le_0_0000035	true	engram_tier1_one_minus_cos=1.397e-06 (expected finite <= 0.0000035)
+iso5725_s_r_floor_pass_eq_true	true	iso5725_s_r_floor_pass=true
+e8_d8_coset_64b_bijection_pass_eq_true	true	e8_d8_coset_64b_bijection_pass=true
+cold_sdma_active_gpus_eq_5	true	cold_sdma_active_gpus=5
+tp3_cold_sdma_slab_bytes_per_rank_eq_13631488	true	tp3_cold_sdma_slab_bytes_per_rank=13631488
+dev3_dev4_extra_hbm2_bytes_eq_0	true	dev3_dev4_extra_hbm2_bytes=0
+cold_sdma_5gpu_vs_ref_max_ulp_eq_0	true	cold_sdma_5gpu_vs_ref_max_ulp=0
+cold_sdma_agg_wire_gbps_eq_66_000000	true	cold_sdma_agg_wire_gbps=66 (expected 66.000000 within 1e-6)
+cold_prefill_5gpu_tok_per_s_ge_920_0	true	cold_prefill_5gpu_tok_per_s=984.047665 (expected finite >= 920.0)
+mutants_total_eq_36	true	mutants_total=36
+mutants_killed_eq_36	true	mutants_killed=36
+mutants_killed_eq_mutants_total	true	mutants_killed=36 vs mutants_total=36 (expected 36 == 36, zero escapes)
+clopper_pearson_95_lcb_valid	true	clopper_pearson_95_lcb=0.920153 (expected 0.05^(1/36)=0.92015349 within 1e-6, >= 0.920153 - 1e-6)
+blind_referee_leak_bits_eq_0	true	blind_referee_leak_bits=0
+asan_o3_byte_identical_eq_true	true	asan_o3_byte_identical=true
+all_pass_eq_true	true	all_pass=true

@@ -1,0 +1,9 @@
+phase=pinned_read seconds=0.000065
+phase=raw_sha512 seconds=7.121701
+phase=series_matrices seconds=0.088966
+phase=matrix_GSE88884 seconds=23.904832
+phase=matrix_GSE88885 seconds=12.025014
+phase=matrix_GSE88886 seconds=5.567703
+phase=audit seconds=0.002675
+phase=mutants seconds=0.044471
+phase=total seconds=48.755831

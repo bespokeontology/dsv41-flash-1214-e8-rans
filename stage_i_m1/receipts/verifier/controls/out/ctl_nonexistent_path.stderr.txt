@@ -1,0 +1,2 @@
+[CA-STAGE-I-M1-FAIL] receipt_readable: cannot open receipt file: stage_i_m1/receipts/verifier/controls/does_not_exist.json
+[CA-STAGE-I-M1-FAIL] receipt=stage_i_m1/receipts/verifier/controls/does_not_exist.json status=unreadable_file

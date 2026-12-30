@@ -1,0 +1,12 @@
+# Stage K Axis 1 hygiene scan (run from repository root)
+verifier_exclamation_chars=0
+receipts_exclamation_chars=0
+verifier_forbidden_pattern_matches=0
+receipts_forbidden_pattern_matches=0
+repo_root_abs_in_receipts=0
+python_files_under_owned_scope=0
+binaries_in_receipts=0
+build_binaries_in_repo_owned_scope=0
+contract_mode=444
+challenge_lean_mode=444
+nvme_temp_dirs_leftover=0

@@ -1,0 +1,4 @@
+stage_j/tools/stage_j_kdl_koksma_drafter_verifier.cpp: In function ‘int main(int, char**)’:
+stage_j/tools/stage_j_kdl_koksma_drafter_verifier.cpp:871:5: note: variable tracking size limit exceeded with ‘-fvar-tracking-assignments’, retrying without
+  871 | int main(int argc, char** argv) {
+      |     ^~~~

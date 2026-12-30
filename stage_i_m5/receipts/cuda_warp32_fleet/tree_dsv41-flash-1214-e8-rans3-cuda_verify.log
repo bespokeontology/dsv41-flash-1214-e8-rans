@@ -1,0 +1,86 @@
+=== dsv41-flash-1214-e8-rans3-cuda tree verification (host scope; nvcc absent on this host) ===
+--- make host ---
+g++ -std=c++17 -O3 -ffp-contract=off -Wall -Wextra -Werror -Wno-unused-parameter -pedantic -ffile-prefix-map=/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-cuda=. -fmacro-prefix-map=/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-cuda=. -fPIE -pie -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Istage_h -Icuda -Icuda/include cuda/stage_i_m5_cuda_warp32_host_verify.cpp -o bin/stage_i_m5_cuda_warp32_host_verify
+=== WAVE 13 STAGE I-M5 CUDA WARP32 2x E8-RANS{4,3} PURE-C++17 HOST VERIFICATION ===
+scope: host C++17 only; nvcc/cuobjdump absent on this host; PTX/SASS STACK:0 LOCAL:0 deferred to CUDA 13.0 host
+[PASS] lane_bijection_64                  lanes=64 forward=64 inverse=64 perm=64 roundtrip=64 max=63
+[PASS] e8_coset_decode_32                 symbols=32 exact=32 d4_eq_2d3=32 neg0=0 zero_scale=64 tier2x=32
+[PASS] swiglu10_bounded                   cases=255 finite=255 bounded=255 ref=255 neg0=0 clamp=28 zero=14 mono=18 max_abs=99.995461
+[PASS] cp2_cp4_lse_combine                cases=14 cp2_ref=14 cp4_ref=36 assoc=12 comm=12 empty=1 worst_rel=1.226e-07
+[PASS] kvblk_v3_magic                     magic=KVBLKV03 engine=1 superpage=8192 hdr=104 sealed=1 tamper=1/1/1
+[PASS] kdl_est_b8_orthogonality           slots=8 valid=24 taint_rejected=24 gate_closed=16 bad_tier=32 bad_slot=24 P_execP_taint0=8
+[PASS] box3d_lease_bounds                 pages=4096 tokens=1048576 valid=56 invalid=72 B4..8=5 disjoint=5 cover4096=5
+[PASS] wave13_contract_constants          smem=4608 kvblk=8192 est=15728640 fips=29792 card=48000 engram=103.26GiB bpw=4.204927/3.117710
+[PASS] spark_uma_pread_64mib              chunk=64MiB full=1 offset=1 zero=1 eof_reject=1 short_reject=1 fnv=0xec942ff46bc22325
+FNV1A64_PARITY_DIGEST: 0x19146268a482de57
+FAILURES: 0
+STATUS: PASS
+g++ -x c++ -std=c++17 -O3 -ffp-contract=off -Wall -Wextra -Werror -Wno-unused-parameter -pedantic -ffile-prefix-map=/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-cuda=. -fmacro-prefix-map=/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-cuda=. -fPIE -pie -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Istage_h -Icuda -Icuda/include stage_h/stage_h_cuda_warp32_e8_rans_moe.cu -o bin/stage_h_cuda_warp32_e8_rans_moe
+=== WAVE 12 STAGE H TRACK 3 CUDA 13.0 (SM90/SM120/SM121a) 2x WARP32 v2_wave64_fast E8-RANS4/3 VERIFIER ===
+  SMEM Layout : 8192 B (2x Warp32 U8 lane_lens scan, 0 atomicAdd, STACK:0 LOCAL:0)
+  [PASS] dsv41_v2_wave64_e8_rans4     syms=32768/32768 max_abs_err=1.673e-06 cos=1.0000000 neg0=0
+  [PASS] dsv41_v2_wave64_e8_rans3     syms=32768/32768 max_abs_err=3.101e-07 cos=1.0000000 neg0=0
+  [PASS] biomed_d512_so512_e8_rans4   syms=8192/8192 max_abs_err=7.641e-07 cos=1.0000000 neg0=0
+  [PASS] biomed_d768_vision_e8_rans3  syms=12288/12288 max_abs_err=4.558e-07 cos=1.0000000 neg0=0
+  FNV1A64     : 0xc1da28b2b00c43e2 | STATUS: PASS
+g++ -std=c++17 -O3 -ffp-contract=off -Wall -Wextra -Werror -Wno-unused-parameter -pedantic -ffile-prefix-map=/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-cuda=. -fmacro-prefix-map=/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-cuda=. -fPIE -pie -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Istage_h -Icuda -Icuda/include src/dsv41_cuda_fe.cpp -o bin/dsv41_cuda_fe
+=== WAVE 13 STAGE I-M5 CUDA 13.0 SM90/SM120/SM121a FRONT-END (TP2/EP2/CP2 & TP4/EP4/CP4) ===
+scope: pure-C++17 host self-test; nvcc/cuobjdump absent on this host; PTX/SASS STACK:0 LOCAL:0 deferred to CUDA 13.0 host
+topology: TP4/EP4/CP4 tp=4 ep=4 cp=4
+target: sm_121a DGX Spark GB10 sm=121 smem=4608 B 2x_warp32=1
+batch: B=8 box3d_leases=8 pages=4096 tokens=1048576 kdl_est=8/8
+engram: Engram-E8-HiFi8 gib=103.26 row_bytes=280 delta_gib=85.57 e8_d4_eq_2d3=1
+kvblk: KVBLKV03 superpage=8192 kdl_est=1 sealed=1 tamper_reject=1 fnv=0xd16f8e356b49373d
+spark_uma: chunk=64MiB POSIX_FADV_DONTNEED=1 fnv=0x544825f6d217b925
+cp_lse: cp=4 ref_max_rel=3.372e-08
+checks: topology=1 target=1 leases=1 kdl_est=1 kvblk=1 engram=1 cp=1 uma=1 e8=1
+status: PASS
+--- make asan ---
+g++ -std=c++17 -O1 -g -ffp-contract=off -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -Wall -Wextra -Werror -Wno-unused-parameter -pedantic -ffile-prefix-map=/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-cuda=. -fmacro-prefix-map=/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-cuda=. -fPIE -pie -Istage_h -Icuda -Icuda/include cuda/stage_i_m5_cuda_warp32_host_verify.cpp -o bin/stage_i_m5_cuda_warp32_host_verify_asan
+g++ -std=c++17 -O1 -g -ffp-contract=off -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -Wall -Wextra -Werror -Wno-unused-parameter -pedantic -ffile-prefix-map=/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-cuda=. -fmacro-prefix-map=/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-cuda=. -fPIE -pie -Istage_h -Icuda -Icuda/include src/dsv41_cuda_fe.cpp -o bin/dsv41_cuda_fe_asan
+[PASS] -O3 == ASan/UBSan host harness stdout byte-identical
+[PASS] ASan/UBSan: 0 stderr, host harness and CUDA front-end clean
+--- make host-static-audit ---
+[host-static-audit] pure-C++17 host scope only; nvcc/cuobjdump not required and not claimed
+g++ -std=c++17 -O3 -ffp-contract=off -Wall -Wextra -Werror -Wno-unused-parameter -pedantic -ffile-prefix-map=/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-cuda=. -fmacro-prefix-map=/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-cuda=. -fPIE -pie -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Istage_h -Icuda -Icuda/include cuda/stage_i_m5_cuda_warp32_host_verify.cpp -o bin/stage_i_m5_cuda_warp32_host_verify
+=== WAVE 13 STAGE I-M5 CUDA WARP32 2x E8-RANS{4,3} PURE-C++17 HOST VERIFICATION ===
+scope: host C++17 only; nvcc/cuobjdump absent on this host; PTX/SASS STACK:0 LOCAL:0 deferred to CUDA 13.0 host
+[PASS] lane_bijection_64                  lanes=64 forward=64 inverse=64 perm=64 roundtrip=64 max=63
+[PASS] e8_coset_decode_32                 symbols=32 exact=32 d4_eq_2d3=32 neg0=0 zero_scale=64 tier2x=32
+[PASS] swiglu10_bounded                   cases=255 finite=255 bounded=255 ref=255 neg0=0 clamp=28 zero=14 mono=18 max_abs=99.995461
+[PASS] cp2_cp4_lse_combine                cases=14 cp2_ref=14 cp4_ref=36 assoc=12 comm=12 empty=1 worst_rel=1.226e-07
+[PASS] kvblk_v3_magic                     magic=KVBLKV03 engine=1 superpage=8192 hdr=104 sealed=1 tamper=1/1/1
+[PASS] kdl_est_b8_orthogonality           slots=8 valid=24 taint_rejected=24 gate_closed=16 bad_tier=32 bad_slot=24 P_execP_taint0=8
+[PASS] box3d_lease_bounds                 pages=4096 tokens=1048576 valid=56 invalid=72 B4..8=5 disjoint=5 cover4096=5
+[PASS] wave13_contract_constants          smem=4608 kvblk=8192 est=15728640 fips=29792 card=48000 engram=103.26GiB bpw=4.204927/3.117710
+[PASS] spark_uma_pread_64mib              chunk=64MiB full=1 offset=1 zero=1 eof_reject=1 short_reject=1 fnv=0xec942ff46bc22325
+FNV1A64_PARITY_DIGEST: 0x19146268a482de57
+FAILURES: 0
+STATUS: PASS
+g++ -std=c++17 -O3 -ffp-contract=off -Wall -Wextra -Werror -Wno-unused-parameter -pedantic -ffile-prefix-map=/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-cuda=. -fmacro-prefix-map=/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-cuda=. -fPIE -pie -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Istage_h -Icuda -Icuda/include src/dsv41_cuda_fe.cpp -o bin/dsv41_cuda_fe
+=== WAVE 13 STAGE I-M5 CUDA 13.0 SM90/SM120/SM121a FRONT-END (TP2/EP2/CP2 & TP4/EP4/CP4) ===
+scope: pure-C++17 host self-test; nvcc/cuobjdump absent on this host; PTX/SASS STACK:0 LOCAL:0 deferred to CUDA 13.0 host
+topology: TP4/EP4/CP4 tp=4 ep=4 cp=4
+target: sm_121a DGX Spark GB10 sm=121 smem=4608 B 2x_warp32=1
+batch: B=8 box3d_leases=8 pages=4096 tokens=1048576 kdl_est=8/8
+engram: Engram-E8-HiFi8 gib=103.26 row_bytes=280 delta_gib=85.57 e8_d4_eq_2d3=1
+kvblk: KVBLKV03 superpage=8192 kdl_est=1 sealed=1 tamper_reject=1 fnv=0xd16f8e356b49373d
+spark_uma: chunk=64MiB POSIX_FADV_DONTNEED=1 fnv=0x544825f6d217b925
+cp_lse: cp=4 ref_max_rel=3.372e-08
+checks: topology=1 target=1 leases=1 kdl_est=1 kvblk=1 engram=1 cp=1 uma=1 e8=1
+status: PASS
+[host-static-audit] structural token audit (source grep; not a PTX/SASS measurement):
+  token __global__: 4 source hits
+  token __shared__: 4 source hits
+  token __syncthreads: 15 source hits
+  token atomicAdd: 4 source hits
+  token 4608: 9 source hits
+  token sm_90: 6 source hits
+  token sm_120: 6 source hits
+  token sm_121a: 6 source hits
+[host-static-audit] PASS: 0 .py files; 4,608 B 2x Warp32 engine and CUDA 13.0 SM90/SM120/SM121a targets structurally present; no PTX/SASS STACK:0 LOCAL:0 claim made on this host
+--- make audit-ptx (fail-closed probe: nvcc is absent on this host) ---
+[FAIL] nvcc not found on this host: CUDA 13.0 SM90/SM120/SM121a PTX/SASS audit is deferred to a CUDA 13.0 host; run 'make host-static-audit' for the honest pure-C++17 host scope
+make: *** [Makefile:69: audit-ptx] Error 1
+audit_ptx_exit=2
+rm -rf bin build

@@ -1,0 +1,11 @@
+{
+  "statute": "Cal. Bus. and Prof. Code 22757.2 / 22757.3 (SB 942)",
+  "sb942_detected": true,
+  "provider": "bespoke ontology",
+  "system": "Stage-HNX-Niederreiter-Xing-Venkov-CVaR-C++17",
+  "version": "v2.0.1-niederreiter-xing-venkov-cvar",
+  "utc_timestamp": "2026-12-24T01:00:00Z",
+  "unique_id": "bo-sb942-347ad4750064db171cfc7f600dab9b52",
+  "ai_generated": true,
+  "tamper_free": true
+}

@@ -1,0 +1,74 @@
+CMD: bin/california_statutory_verifier --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m2-receipt stage_i_m2/receipts/verifier/controls/01_wrong_receipt_id.json --json /dev/shm/ca_controls_iznG5H/01_wrong_receipt_id.json
+RESULT control=01_wrong_receipt_id exit=1 gate=FAIL expected=receipt_id_eq_stage_i_m2_engram_e8_hifi8_5gpu_sdma_v2_1_0_m2 observed=yes stderr_bytes=248 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M2-GATE] status=FAIL receipt=stage_i_m2/receipts/verifier/controls/01_wrong_receipt_id.json checks_passed=31/32 top_level_keys=26 sha512_prefix=2686f1d0fdbc stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M2-FAIL] receipt_id_eq_stage_i_m2_engram_e8_hifi8_5gpu_sdma_v2_1_0_m2: receipt_id="stage_i_m2_wrong_receipt_id_v9_9_9"
+  stderr: [CA-STAGE-I-M2-FAIL] receipt=stage_i_m2/receipts/verifier/controls/01_wrong_receipt_id.json status=failed_conditions
+CMD: bin/california_statutory_verifier --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m2-receipt stage_i_m2/receipts/verifier/controls/02_wrong_release_tag.json --json /dev/shm/ca_controls_iznG5H/02_wrong_release_tag.json
+RESULT control=02_wrong_release_tag exit=1 gate=FAIL expected=release_tag_eq_v2_1_0_stage_i_m2_engram_e8_hifi8_5gpu_sdma observed=yes stderr_bytes=238 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M2-GATE] status=FAIL receipt=stage_i_m2/receipts/verifier/controls/02_wrong_release_tag.json checks_passed=31/32 top_level_keys=26 sha512_prefix=85f0e5f270fa stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M2-FAIL] release_tag_eq_v2_1_0_stage_i_m2_engram_e8_hifi8_5gpu_sdma: release_tag="v0.0.0-wrong-release-tag"
+  stderr: [CA-STAGE-I-M2-FAIL] receipt=stage_i_m2/receipts/verifier/controls/02_wrong_release_tag.json status=failed_conditions
+CMD: bin/california_statutory_verifier --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m2-receipt stage_i_m2/receipts/verifier/controls/03_numeric_mutated.json --json /dev/shm/ca_controls_iznG5H/03_numeric_mutated.json
+RESULT control=03_numeric_mutated exit=1 gate=FAIL expected=engram_tier1_row_stride_bytes_eq_280 observed=yes stderr_bytes=209 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M2-GATE] status=FAIL receipt=stage_i_m2/receipts/verifier/controls/03_numeric_mutated.json checks_passed=31/32 top_level_keys=26 sha512_prefix=fbb2982ad539 stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M2-FAIL] engram_tier1_row_stride_bytes_eq_280: engram_tier1_row_stride_bytes=281
+  stderr: [CA-STAGE-I-M2-FAIL] receipt=stage_i_m2/receipts/verifier/controls/03_numeric_mutated.json status=failed_conditions
+CMD: bin/california_statutory_verifier --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m2-receipt stage_i_m2/receipts/verifier/controls/04_boolean_flipped_false.json --json /dev/shm/ca_controls_iznG5H/04_boolean_flipped_false.json
+RESULT control=04_boolean_flipped_false exit=1 gate=FAIL expected=iso5725_s_r_floor_pass_eq_true observed=yes stderr_bytes=204 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M2-GATE] status=FAIL receipt=stage_i_m2/receipts/verifier/controls/04_boolean_flipped_false.json checks_passed=31/32 top_level_keys=26 sha512_prefix=9df8c162e5e8 stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M2-FAIL] iso5725_s_r_floor_pass_eq_true: iso5725_s_r_floor_pass=false
+  stderr: [CA-STAGE-I-M2-FAIL] receipt=stage_i_m2/receipts/verifier/controls/04_boolean_flipped_false.json status=failed_conditions
+CMD: bin/california_statutory_verifier --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m2-receipt stage_i_m2/receipts/verifier/controls/05_threshold_below_bound.json --json /dev/shm/ca_controls_iznG5H/05_threshold_below_bound.json
+RESULT control=05_threshold_below_bound exit=1 gate=FAIL expected=cold_prefill_5gpu_tok_per_s_ge_920_0 observed=yes stderr_bytes=247 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M2-GATE] status=FAIL receipt=stage_i_m2/receipts/verifier/controls/05_threshold_below_bound.json checks_passed=31/32 top_level_keys=26 sha512_prefix=59d62a9a55f3 stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M2-FAIL] cold_prefill_5gpu_tok_per_s_ge_920_0: cold_prefill_5gpu_tok_per_s=919.999999 (expected finite >= 920.0)
+  stderr: [CA-STAGE-I-M2-FAIL] receipt=stage_i_m2/receipts/verifier/controls/05_threshold_below_bound.json status=failed_conditions
+CMD: bin/california_statutory_verifier --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m2-receipt stage_i_m2/receipts/verifier/controls/06_extra_unexpected_key.json --json /dev/shm/ca_controls_iznG5H/06_extra_unexpected_key.json
+RESULT control=06_extra_unexpected_key exit=1 gate=FAIL expected=no_unexpected_keys observed=yes stderr_bytes=274 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M2-GATE] status=FAIL receipt=stage_i_m2/receipts/verifier/controls/06_extra_unexpected_key.json checks_passed=30/32 top_level_keys=27 sha512_prefix=f2d0da5538a6 stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M2-FAIL] top_level_key_count_eq_26: top_level_keys=27 (expected 26)
+  stderr: [CA-STAGE-I-M2-FAIL] no_unexpected_keys: unexpected=unexpected_extra_key
+  stderr: [CA-STAGE-I-M2-FAIL] receipt=stage_i_m2/receipts/verifier/controls/06_extra_unexpected_key.json status=failed_conditions
+CMD: bin/california_statutory_verifier --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m2-receipt stage_i_m2/receipts/verifier/controls/07_missing_key.json --json /dev/shm/ca_controls_iznG5H/07_missing_key.json
+RESULT control=07_missing_key exit=1 gate=FAIL expected=required_keys_present observed=yes stderr_bytes=351 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M2-GATE] status=FAIL receipt=stage_i_m2/receipts/verifier/controls/07_missing_key.json checks_passed=29/32 top_level_keys=25 sha512_prefix=bef7129219f4 stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M2-FAIL] top_level_key_count_eq_26: top_level_keys=25 (expected 26)
+  stderr: [CA-STAGE-I-M2-FAIL] required_keys_present: missing=blind_referee_leak_bits
+  stderr: [CA-STAGE-I-M2-FAIL] blind_referee_leak_bits_eq_0: blind_referee_leak_bits=missing
+  stderr: [CA-STAGE-I-M2-FAIL] receipt=stage_i_m2/receipts/verifier/controls/07_missing_key.json status=failed_conditions
+CMD: bin/california_statutory_verifier --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m2-receipt stage_i_m2/receipts/verifier/controls/08_nested_object_value.json --json /dev/shm/ca_controls_iznG5H/08_nested_object_value.json
+RESULT control=08_nested_object_value exit=1 gate=FAIL expected=all_values_flat_scalars observed=yes stderr_bytes=283 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M2-GATE] status=FAIL receipt=stage_i_m2/receipts/verifier/controls/08_nested_object_value.json checks_passed=30/32 top_level_keys=26 sha512_prefix=72227df1e4c1 stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M2-FAIL] all_values_flat_scalars: non_scalar=cold_sdma_active_gpus
+  stderr: [CA-STAGE-I-M2-FAIL] cold_sdma_active_gpus_eq_5: cold_sdma_active_gpus=not-a-number
+  stderr: [CA-STAGE-I-M2-FAIL] receipt=stage_i_m2/receipts/verifier/controls/08_nested_object_value.json status=failed_conditions
+CMD: bin/california_statutory_verifier --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m2-receipt stage_i_m2/receipts/verifier/controls/09_truncated_malformed_json.json --json /dev/shm/ca_controls_iznG5H/09_truncated_malformed_json.json
+RESULT control=09_truncated_malformed_json exit=1 gate=FAIL expected=receipt_valid_json observed=yes stderr_bytes=210 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M2-GATE] status=FAIL receipt=stage_i_m2/receipts/verifier/controls/09_truncated_malformed_json.json checks_passed=0/1 top_level_keys=0 sha512_prefix=169e30e4ed79 stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M2-FAIL] receipt_valid_json: invalid JSON: unterminated object at byte 1035
+  stderr: [CA-STAGE-I-M2-FAIL] receipt=stage_i_m2/receipts/verifier/controls/09_truncated_malformed_json.json status=malformed_json
+CMD: bin/california_statutory_verifier --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m2-receipt stage_i_m2/receipts/verifier/controls/10_duplicate_key.json --json /dev/shm/ca_controls_iznG5H/10_duplicate_key.json
+RESULT control=10_duplicate_key exit=1 gate=FAIL expected=receipt_valid_json observed=yes stderr_bytes=226 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M2-GATE] status=FAIL receipt=stage_i_m2/receipts/verifier/controls/10_duplicate_key.json checks_passed=0/1 top_level_keys=0 sha512_prefix=3051e0046e97 stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M2-FAIL] receipt_valid_json: invalid JSON: duplicate object key "blind_referee_leak_bits" at byte 1012
+  stderr: [CA-STAGE-I-M2-FAIL] receipt=stage_i_m2/receipts/verifier/controls/10_duplicate_key.json status=malformed_json
+CMD: bin/california_statutory_verifier --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m2-receipt stage_i_m2/receipts/verifier/controls/11_non_finite_number.json --json /dev/shm/ca_controls_iznG5H/11_non_finite_number.json
+RESULT control=11_non_finite_number exit=1 gate=FAIL expected=receipt_valid_json observed=yes stderr_bytes=215 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M2-GATE] status=FAIL receipt=stage_i_m2/receipts/verifier/controls/11_non_finite_number.json checks_passed=0/1 top_level_keys=0 sha512_prefix=0ed3c332432c stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M2-FAIL] receipt_valid_json: invalid JSON: non-finite or unparseable number at byte 858
+  stderr: [CA-STAGE-I-M2-FAIL] receipt=stage_i_m2/receipts/verifier/controls/11_non_finite_number.json status=malformed_json
+CMD: bin/california_statutory_verifier --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m2-receipt stage_i_m2/receipts/verifier/controls/12_all_pass_false.json --json /dev/shm/ca_controls_iznG5H/12_all_pass_false.json
+RESULT control=12_all_pass_false exit=1 gate=FAIL expected=all_pass_eq_true observed=yes stderr_bytes=169 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M2-GATE] status=FAIL receipt=stage_i_m2/receipts/verifier/controls/12_all_pass_false.json checks_passed=31/32 top_level_keys=26 sha512_prefix=d65dae18d988 stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M2-FAIL] all_pass_eq_true: all_pass=false
+  stderr: [CA-STAGE-I-M2-FAIL] receipt=stage_i_m2/receipts/verifier/controls/12_all_pass_false.json status=failed_conditions
+CMD: bin/california_statutory_verifier --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m2-receipt stage_i_m2/receipts/stage_i_m2_engram_sdma_receipt.json --json /dev/shm/ca_controls_iznG5H/real.json
+RESULT valid_real_receipt exit=0 gate=[CA-STAGE-I-M2-GATE] status=PASS receipt=stage_i_m2/receipts/stage_i_m2_engram_sdma_receipt.json checks_passed=32/32 top_level_keys=26 sha512_prefix=87a4af05be24 stage=verified status=PASS result=yes
+  real_gate: [CA-STAGE-I-M2-GATE] status=PASS receipt=stage_i_m2/receipts/stage_i_m2_engram_sdma_receipt.json checks_passed=32/32 top_level_keys=26 sha512_prefix=87a4af05be24 stage=verified status=PASS
+RESULT missing_path_arg exit=2 result=yes
+  missing_stderr: [CA-STATUTORY-FAIL] --stage-i-m2-receipt requires a receipt path argument
+CMD: bin/california_statutory_verifier --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m2-receipt /dev/shm/ca_controls_iznG5H/does_not_exist_receipt.json --json /dev/shm/ca_controls_iznG5H/nonexist.json
+RESULT nonexistent_path exit=1 gate=[CA-STAGE-I-M2-GATE] status=FAIL receipt=/dev/shm/ca_controls_iznG5H/does_not_exist_receipt.json checks_passed=0/1 top_level_keys=0 sha512_prefix=not-supplied stage=failed status=FAIL result=yes
+  nonexist_stderr: [CA-STAGE-I-M2-FAIL] receipt_readable: cannot open receipt file: /dev/shm/ca_controls_iznG5H/does_not_exist_receipt.json
+  nonexist_stderr: [CA-STAGE-I-M2-FAIL] receipt=/dev/shm/ca_controls_iznG5H/does_not_exist_receipt.json status=unreadable_file
+SUMMARY stage=stage_i_m2 bin=bin/california_statutory_verifier controls=12/12 valid_real_receipt=yes missing_path_arg_exit2=yes nonexistent_path_exit1=yes

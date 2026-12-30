@@ -1,0 +1,22 @@
+[MUTANT 01] name=flip_pooled_significance expected_check=pooled_primary_matches_table killed=YES observed_failed=pooled_primary_matches_table
+[MUTANT 02] name=flip_kdl_significance expected_check=kdl_primary_matches_table killed=YES observed_failed=kdl_primary_matches_table,gate_kdl_p_passes_both
+[MUTANT 03] name=zero_mixture_ratio expected_check=mixture_ratio_gt_one killed=YES observed_failed=mixture_ratio_gt_one,mixture_ratio_ge_1p5
+[MUTANT 04] name=swap_tnfr2_overlaps expected_check=tnfr2_golimumab_30 killed=YES observed_failed=tnfr2_golimumab_30,tnfr2_adalimumab_2090
+[MUTANT 05] name=set_golimumab_cores_1 expected_check=golimumab_dq25_zero killed=YES observed_failed=golimumab_dq25_zero
+[MUTANT 06] name=set_ly_cores_0 expected_check=ly3361237_dq25_expected killed=YES observed_failed=ly3361237_dq25_expected,gate_ly_cores_ge_1
+[MUTANT 07] name=break_replicate_flag expected_check=replicate_flag_consistent killed=YES observed_failed=replicate_flag_consistent
+[MUTANT 08] name=break_pdb_5yoy_check expected_check=pdb_5yoy_verified killed=YES observed_failed=pdb_5yoy_verified
+[MUTANT 09] name=break_prior_receipt_check expected_check=prior_receipt_overlaps_match killed=YES observed_failed=prior_receipt_overlaps_match
+[MUTANT 10] name=break_week16_counts expected_check=week16_counts_consistent killed=YES observed_failed=week16_counts_consistent,recompute_welch_from_stats
+[MUTANT 11] name=break_adalimumab_anchor expected_check=adalimumab_dq25_three killed=YES observed_failed=adalimumab_dq25_three
+[MUTANT 12] name=break_data_counts expected_check=data_counts_illuminate1 killed=YES observed_failed=data_counts_illuminate1
+[KDL-VERIFIER] stream=lilly-kdl-rescue status=PASS
+[KDL] primary_pooled=14-module-umbrella modules=14 probes_total=92869 mbaff_module=0 mbaff_module_size=30602 e1_fraction=0.238410596026
+[KDL] illuminate1 week16 pooled_umbrella_p=0.494735102203 pooled_umbrella_effect=0.00706407883369 | kdl_top1024_p=0.0283641748753 kdl_top1024_effect=-0.0670192778761 n_kdl=86/44
+[KDL] illuminate2 week16 pooled_umbrella_p=0.862167539027 pooled_umbrella_effect=-0.00344790905481 | kdl_top1024_p=0.0301445694889 kdl_top1024_effect=-0.0889562333937 n_kdl=78/33
+[KDL] mixture_variance_inflation_ratio=2.13341412078 top1024_illuminate1 | top1024_illuminate2=1.70757588187 | mbaff_module_illuminate1=1.59801422306
+[KDL] illuminate2_out_of_sample_replicated=true discovery_rule=true validation_rule=true same_negative_direction=true
+[KDL] mbaff_module_kdl_sensitivity= illuminate1_p=0.0186146915658 illuminate2_p=0.583263344991 locked_cutoff_transfer_p=0.296470672069
+[HLA-DQ] golimumab_5yoy_dq25=0 golimumab_5yoy_dq75=12 ly3361237_dq25=15 ly3361237_dq75=44 adalimumab_3wd5_dq25=3 adalimumab_3wd5_dq75=15
+[TNFR2] golimumab_5yoy_overlap_a3=30.0 adalimumab_3wd5_overlap_a3=2090.0 prior_receipt_match=true pdb_5yoy=true pdb_3wd5=true pdb_3alq=true
+[MUTANTS] total=12 killed=12 overall=PASS

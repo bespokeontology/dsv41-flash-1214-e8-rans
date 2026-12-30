@@ -1,0 +1,49 @@
+{
+  "schema": "bespoke-ontology.wave11-dhf-replay.v1",
+  "release_tag": "v2.5.1-wave15-bo021-mtx-confounder-faers",
+  "lead_session_id": "session-b1fc27c2-5285-4f21-8f94-61726fbe583a",
+  "total_lines": 357,
+  "total_bytes": 4131071,
+  "turns_observed": 1,
+  "turns_completed": 1,
+  "compactions": 0,
+  "session_jsonl_sha512": "a1c986fc96b5d45d2d6f01f993be8f6ff2ccd8360e20d7018d29cc93968b2539300198aa631118dc3e818233e21527dfbeeb5a87d15af59496cc198951d1b45a",
+  "replay_md_sha512": "e1d227a399c94dc07372cb283199e08fef4563c90a1407b9007c63069e157bffc722c5119b97ff8f08a80381a068c6a843155d4b2147526ea3e4501fba18e813",
+  "agent_teamwork_enabled": true,
+  "reasoning_effort": "high",
+  "zstd_roundtrip_bit_exact": "PASS",
+  "subagent_streams": [
+    {
+      "id": "f29c87ca-e6e2-4a89-9aa9-71ffedc92896",
+      "role": "bo021-mutant-builder",
+      "lines": 646,
+      "compactions": 0,
+      "sha512": "50fe2ff60c600309fb888229da23381740d8761ceee3e6854bb9942b92079bb66205486fc54c5dca46e862b734f81013f6f8c68aa1da418375449c9d9fc17dcf"
+    },
+    {
+      "id": "7a9a9cfe-1269-4f38-9823-66f525754225",
+      "role": "ca26-monograph-qa-builder",
+      "lines": 548,
+      "compactions": 0,
+      "sha512": "2c44736694d43a98deadb197fb006d37476bad489140123376c28886e91524bfcf6bb17fa0b48f4c75f5b3bf0f037236a60e52c888835b6a7b80d5ab467e1411"
+    }
+  ],
+  "excluded_diagnostic_sessions": [
+    "session-133dadda-37a7-4dce-9176-208dc51490c3",
+    "session-1ef7d2ab-3dd7-46b2-8949-2fbbee0d36e9",
+    "session-5fcde4b3-50e1-43b5-b881-389e56ece40c",
+    "session-87ac266c-67c5-419b-8766-97a8bb93968e",
+    "session-578e1161-8e46-4056-8633-628d70d1eb20",
+    "session-e012c3e1-1dd6-468f-8923-af452dc8219d",
+    "session-c17a77d4-90dc-45da-b64d-ed862b5ba839",
+    "session-15e7fc75-e9b9-45d8-a83b-6f8511fa4f85",
+    "session-44465928-cc43-49c1-98ab-1d1d2f9909a3"
+  ],
+  "steps": 49,
+  "reasoning_blocks": 0,
+  "reasoning_stream_events": 49,
+  "tool_calls": 51,
+  "peak_context_tokens": 14321,
+  "cumulative_tokens": 132424,
+  "total_output_tokens": 35342
+}

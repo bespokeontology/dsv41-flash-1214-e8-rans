@@ -1,0 +1,4 @@
+[CA-STAGE-I-M1-FAIL] top_level_key_count_eq_24: top_level_keys=23 (expected 24)
+[CA-STAGE-I-M1-FAIL] required_keys_present: missing=cross_slot_page_overlaps
+[CA-STAGE-I-M1-FAIL] cross_slot_page_overlaps_eq_0: cross_slot_page_overlaps=missing
+[CA-STAGE-I-M1-FAIL] receipt=stage_i_m1/receipts/verifier/controls/ctl_missing_key_overlaps.json status=failed_conditions

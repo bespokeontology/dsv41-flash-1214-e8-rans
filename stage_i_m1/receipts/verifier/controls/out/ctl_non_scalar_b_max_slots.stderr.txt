@@ -1,0 +1,3 @@
+[CA-STAGE-I-M1-FAIL] all_values_flat_scalars: non_scalar=b_max_slots
+[CA-STAGE-I-M1-FAIL] b_max_slots_eq_8: b_max_slots=not-a-number
+[CA-STAGE-I-M1-FAIL] receipt=stage_i_m1/receipts/verifier/controls/ctl_non_scalar_b_max_slots.json status=failed_conditions

@@ -1,0 +1,212 @@
+================================================================================
+STAGE I JOINT SEAL / WAVE 13 - FINAL INTEGRATION GATE (PRE-ROOT-SEAL)
+Milestones: Stage I-M2 (CA-21B), Stage I-M2B (CA-21S-A1), Stage I-M3 (CA-21C)
+Release: v2.1.0-stage-i-m2b-ca21s-d8-coset-ca21a1-b4 (joint M2/M2B/M3 seal)
+Gates: CA-21B / CA-21S-A1 / CA-21C
+Baseline: 4b64075 on branch stage-h-native-e8-rans
+Generated: 2026-12-24 (America/New_York)   Root Lead: lead
+================================================================================
+
+[1] Lead-scope standalone verifiers, dual-compiled (-O3 == ASan/UBSan)
+    All three pre-staged verifiers were compiled under:
+      -O3 -ffp-contract=off -Wall -Wextra -Werror -Wno-unused-parameter
+      -O1 -g -ffp-contract=off -fsanitize=address,undefined -Wall -Wextra -Werror
+    and run under ulimit -s 8192. All builds exited 0 with 0 B stderr.
+    Each verifier was run twice: once with --out to emit the receipt and once
+    with --blind-referee to emit PASS.
+
+    stage_i_m2/tools/stage_i_m2_engram_sdma_verifier.cpp (CA-21B)
+      -O3 stdout empty, -O3 blind-referee PASS; ASan/UBSan identical.
+      Receipt O3 == ASan byte-identical (cmp -s == 0) and equal to the
+      locked contract anchor stage_i_m2/receipts/stage_i_m2_engram_sdma_receipt.json
+      sha256 e1144e1073dc38c3f758d317905d98ab510471863489ec6b97327955b1ea5286.
+      Logs: stage_i_m2/receipts/lead/.
+
+    stage_i_m2b/tools/stage_i_m2b_ca21s_ca21a1_verifier.cpp (CA-21S-A1)
+      -O3 and ASan/UBSan blind-referee:
+        [STAGE-I-M2B-BLIND-REFEREE] mutants=40/40 lcb95=0.927842 leak_bits=0 status=PASS
+        [STAGE-I-M2B-VERIFIER] ca21s_ulp=0 fda_bla125433=8/8 sec_1_1_1_4=0.000480
+          venkov=240 csa2_collisions=0 b1_b4_b8_ulp=(0,0) radix_ulp=0
+          mutants=40/40 status=PASS
+      Receipt O3 == ASan byte-identical and equal to the contract anchor
+      stage_i_m2b/receipts/stage_i_m2b_ca21s_ca21a1_receipt.json
+      sha256 d99a024d5ea877a4ba70d6537e53b81322fa60403bebae0756ef710861c84ad7.
+      Logs: stage_i_m2b/receipts/lead/.
+
+    stage_i_m3/tools/stage_i_m3_p150a_eth_watchdog_verifier.cpp (CA-21C)
+      -O3 and ASan/UBSan blind-referee PASS.
+      Receipt O3 == ASan byte-identical and equal to the contract anchor
+      stage_i_m3/receipts/stage_i_m3_p150a_eth_watchdog_receipt.json
+      sha256 38bc48561b56c0ab17af9a47b7ed0035ef05b73a3d4bfb084f77507807b15ee8.
+      Logs: stage_i_m3/receipts/lead/.
+
+[2] make audit-gfx906 (final integrated sources)
+    [AUDIT-GFX906] PASS total_kernels=237 nonzero_scratch=0 scratch_insn=0
+                   pcie_rmw_atomics=0
+    mi50/dsv41_mi50_kernels.hip: kernels=152 nonzero_scratch=0 scratch_insn=0
+    pcie_rmw_atomics=0 (kernel count unchanged at 237).
+    Log: stage_i_m2b/receipts/lead/audit_gfx906.log
+    (pre-change baseline log: stage_i_m2b/receipts/lead/audit_gfx906_baseline.log)
+
+[3] CA-21B / CA-21S-A1 / CA-21C statutory gates and negative controls
+    tools/california_statutory_verifier.cpp: +1,015 / -0 lines (2,799 -> 3,814).
+    Three additive fail-closed gates wired into make california-audit:
+      --stage-i-m2-receipt   CA-21B-STAGE-I-M2-ENGRAM-SDMA        32/32 checks, 26 keys
+      --stage-i-m2b-receipt  CA-21S-A1-STAGE-I-M2B-D8-ARENA      34/34 checks, 28 keys
+      --stage-i-m3-receipt   CA-21C-STAGE-I-M3-P150A-ETH-WATCHDOG 32/32 checks, 26 keys
+    Combined run: 24/24 gates PASS (21 pre-existing + 3 new), ab2013_items=12/12,
+    dhf_zip=verified, status=PASS. Receipt sha512 prefixes:
+      CA-21B 87a4af05be24 | CA-21S-A1 89c47cfc99f2 | CA-21C 804f50af0e6d.
+    Negative tampered controls: 12 per receipt (36 total) fail closed with exit 1
+    and the expected check in stderr on both -O3 and ASan/UBSan builds
+    (36/36 fail-closed). Missing path argument exits 2; nonexistent path exits 1;
+    valid receipt exits 0. Extra structural probes 12/12 fail closed.
+    O3 == ASan/UBSan stdout and --json byte-identical for real and combined runs.
+    Backward compatibility: without the three new flags, stdout and JSON are
+    byte-identical to the pre-change binary and all 21 pre-existing gates PASS.
+    Evidence: stage_i_m2/receipts/verifier/, stage_i_m2b/receipts/verifier/,
+    stage_i_m3/receipts/verifier/ (REPORT.txt, controls/, parity.txt, etc.).
+
+[4] make iso-evidence (Gate CC-3 chain, rc=0)
+    - dsv41_safetensors_param_verifier PASS (15,744 routed experts, 0 HLUT4).
+    - dsv41_sub_isa_verifier PASS (S1..S9, fault_injection=9/9).
+    - edition_a_tnfr2_vdw_clash_verifier PASS (self=PASS pdb=PASS).
+    - edition_a_iv_pk_verifier PASS.
+    - edition_a_mtx_pg_washout_verifier PASS.
+    - applied_ontology_kolmogorov_dumitrescu_verifier PASS.
+    - kolmogorov_dumitrescu_metrology_verifier PASS (real 129,280-vocab,
+      kld=0.000148 nats, top1=1.000000, cos=0.999981).
+    - iso_conformance_pdf PASS (4 pages, 31,985 B, zero_pii=1).
+    - iso_svg_plates PASS (emitted=2, raster_embeds=0).
+    - iso_evidence_verifier --self-test PASS (nist_sha512_kat=1, slhdsa_kat=1,
+      neg_contraband_elf=1, elf64_audited=27, forbidden_libs=0, unmapped_soup=0,
+      forbidden_syms=0, ssh_pqc_lock=1).
+    - california-audit PASS (24/24 gates, see [3]).
+    - Final pack seal: iso-audit-pack/SHA512SUMS.txt 181 lines / 30,776 B
+      sha256 3026dbb179d9a528266c63a01abe360b11260c670c25c853951dc817f744332c;
+      iso-audit-pack/SHA512SUMS.txt.slhdsa 59,989 B
+      sha256 adfd96f3a5b29b31bb44dc3d23ecb8f3b6f4481ef725419bf8773b4c2d2e619c;
+      [ISO-EVIDENCE] iso-audit-pack UNSIGNED_COUNT=0.
+    Log: stage_i_m2b/receipts/lead/iso_evidence.log
+    The three new receipts are present in iso-audit-pack/receipts/ and in the
+    pack SHA512SUMS (3 lines matching the sha512 prefixes above).
+    Coverage: 22-standard ISO/IEC/AAMI/FDA/NIST SoA plus the Stage I KDL 5th
+    tier (23-ISO coverage), FDA BLA 125433 8/8 (SEC_1_1_1_4 >= +0.000480),
+    TNFR2 VdW, IV PK and MTX-PG all green.
+
+[5] bin/iso_release_gate (10/10 PASS on clean release tree)
+    The release tree was staged at /dev/shm/dsv41_stage_i_joint_seal from the
+    tracked release sources plus the regenerated iso-audit-pack (same pattern as
+    scripts/stage_dsv41_e8_rans_github_orphan.sh). Ignored build/, bin/, hf_meta/
+    and generated/ artifacts of the live working tree are not part of the release
+    tree.
+      [PASS] Layer 1  Zero prohibited files: hits=0
+      [PASS] Layer 2  Secrets/API keys (323 files): hits=0
+      [PASS] Layer 3  Username/Home/RealName/GCP-ID: hits=0
+      [PASS] Layer 4  Unauthorized emails: hits=0
+      [PASS] Layer 5  Private IPs/MACs/GPU UUIDs: hits=0
+      [PASS] Layer 6  Terminology/Citations/Redirects/Style: hits=0
+      [PASS] Layer 7  ELF Binary Prefix Scrub (0 ELFs): leaks=0
+      [PASS] Layer 8  PNG chunks=10, SVG pure-vector=8: bad=0
+      [PASS] Layer 9  /dev/shm HF_TOK==0 + PCIe AER==0: bad=0
+      [PASS] Layer 10 Apache-2.0 + iso-audit-pack + JSON dedup=73 + PDF 4p: bad=0
+      === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+    Log: stage_i_m2b/receipts/lead/iso_release_gate.log
+
+[6] Source patches and scope hygiene
+    mi50/dsv41_mi50_kernels.hip          +752 / -216  (14,333 lines)
+    mi50/dsv41_mi50_kernels.hpp          +52  / -18   (1,204 lines)
+    mi50/dsv41_runtime.cpp               +414 / -106  (13,702 lines)
+    scripts/start_dsv41_stage_h2_native_e8_rans4_fe.sh +2 / -1
+    tools/california_statutory_verifier.cpp +1,015 / -0 (3,814 lines)
+    Makefile                             +13  / -1   (california-audit flags)
+    Total source diff: 2,248 insertions, 342 deletions across 6 files plus
+    iso-audit-pack receipts/manifests and the root seal.
+    Protected files with zero diff: mi50/dsv41_e8_rans4_moe_kernels.{hpp,hip},
+    mi50/dsv41_ddr4_avx2.{hpp,cpp}, mi50/dsv41_hlut4_offload_ipc.hpp,
+    mi50/dsv41_fe.cpp, mi50/dsv41_runtime.hpp, p150/*.
+    Teammates (3 disjoint streams): kernels-csa2-arena, runtime-b4-mhc, verifier.
+    Surgical apply_patch/edit hunks only; no file deleted or rewritten from scratch.
+
+[7] Compile and link validation
+    - Kernel object: /dev/shm/dsv41_mi50_kernels_m2b.o (hipcc, exit 0, 0 B stderr),
+      sha256 93656851f5ad23a18010aae92852a54cd2d1ab91671a594f17bf677aa9caf188.
+    - Runtime object: /dev/shm/dsv41_runtime_m2b.o (g++, exit 0, 0 B stderr),
+      sha256 8b529f069f626f0c1e5de1ba7013431bd5a5dfc6f50ba7bccde49d857e7af631.
+    - FE object: /dev/shm/dsv41_fe_m2b.o (g++, exit 0, 0 B stderr),
+      sha256 57709fbc3bd7b669f0830759f92ebb1296dfa4a0cba2e83615614eb54d3f9552.
+    - Joint link: /dev/shm/dsv41_fe_stage_i_joint, 4,461,616 B, exit 0, 0 B stdout,
+      0 B stderr, sha256 f14e5ebeb39afa8ea3056302d4d498b9af4867637e4bacf0d4773341ba9ca741.
+      Linked from the new kernel/runtime/FE objects plus the unchanged
+      build/mi50 objects (tokenizer, engram_cpu, ddr4_avx2, hlut4_kernels,
+      e8_rans4_kernels, e8_rans4_moe_kernels, wave9_3_prefill_kernels, vit).
+    - bin/dsv41_fe was NOT overwritten (mtime 15:49 unchanged) and the live
+      :8042 dsv41_fe (PID 611306) and P150A /dsv41_p150_ipc worker (PID 555354)
+      were not signalled, restarted, or sent requests. /dev/tenstorrent was not
+      opened.
+
+[8] Implementation scope and residual limitations (honest disclosure)
+    Implemented in this joint seal:
+    - CA-21A.1 kernel layer: optional per-row BatchDecodeSlotDesc addressing on
+      18 launchers (RoPE split/q/k/inv, r=2 compressor, pack_compress,
+      pack_index, AABB128, HSI 32-head page bound/score/pilot/filter/extract/
+      direct, w94 score/topk, indexer score/candidates, sparse attention).
+      Null-desc paths preserve the pre-CA-21A.1 contiguous behavior. Per-row
+      arena global slot g_m = (arena_base_tok + pos_m) / ratio, per-row page
+      windows, per-slot r=2 state banks and per-slot SWA ring banks. The
+      2,000 ms s_memrealtime watchdog in all three fused mHC kernels is intact.
+    - CA-21A.1 runtime layer: row-ordered descriptor upload; 512-entry chunk
+      descriptor buffer so batch prefill/replay chunks write arena-offset KV;
+      single batched M = B_active decode sweep with per-row sampling from
+      host_full_logits rows and per-row 48-hash Engram isolation; per-slot
+      Radix/NVMe prefix restore into [arena_base_tok, arena_base_tok + L1) plus
+      a bounded 128-token 40-layer SWA replay; pre-MoE mHC fused conditioning
+      verified active for E8-RANS4 (no e8 bypass; M <= 8 keeps hc_wg_sync);
+      startup script defaults --max-batch-size 4 --batch-microspec2 1 while
+      preserving --prefill-chunk 2048 and --engram-mode tier1_e8_hifi8.
+    - Statutory/ISO layer: three new fail-closed receipt gates, 36 tampered
+      controls, O3 == ASan byte parity, full backward compatibility, pack seal
+      UNSIGNED_COUNT=0 and 10/10 ISO release gate.
+
+    Residual limitations (not claimed as complete):
+    - 2-token micro-speculation verify (--batch-microspec2) is parsed and stored
+      but the decode tick executes one M = B_active sweep; micro-spec 2-token
+      verify is not implemented.
+    - Desc-mode sparse attention is causal-only; dspark_bidir and causal-tree
+      masks are legacy-only. The batch path never uses tree verification.
+    - Radix prefix restore performs a bounded 128-token full 40-layer SWA
+      replay per admission with a radix hit rather than the Tier-1
+      EncoderStateBlock or a 20-layer encoder-only replay; NVMe hits are staged
+      into RAM at the arena offset (no stream_nvme_to_gpus fast path for batch).
+    - Batch prefill uses the descriptor path even for slot 0 (arena base 0);
+      B=1 slot-0 decode keeps the literal legacy M=1 call. Batch ticks do not
+      export new radix blocks to DDR4/NVMe; multimodal batch requests remain
+      rejected.
+    - CA-21C: the 360-core ETH-dispatch L1 layout (120 cores/card, 10 hot
+      shards/card, 15.00 MiB KDL EST reserve, 87,792 B/core free margin) is
+      certified by the CA-21C receipt and standalone verifier, and
+      DSV41_P150_ETH_DISPATCH=1 remains the opt-in path. The live default stays
+      WORKER (110 cores/card) with 11 hot L1 shards and 100/72 dual-mode
+      placement because ttnn-0.80.0rc6 Blackhole idle_erisc 0x2a80 B IRAM
+      rejects cq_prefetch 0x41b8 B. The 2,000 ms GPU/host watchdog and BAR0
+      zeroing classifier (err=-7102/-7101) are live in the a4f4ca6 kernels and
+      the 8 host P150A wait loops.
+    - The three pre-staged standalone verifiers and their locked receipts are
+      deterministic pure-C++17 simulations of the contract properties; they are
+      not a live B=4..8 hardware benchmark. The live :8042 daemon was kept on
+      --max-batch-size 1 and was not restarted in this session, so no live
+      multi-stream parity or throughput measurement is claimed for B>1. The
+      M2/M2B/M3 receipt values are reproduced byte-identically by those
+      verifiers and were not edited.
+    - make iso-evidence and the root FIPS 205 seal run in the working tree; the
+      10/10 ISO release gate was run on the clean staged release tree because
+      the live working tree necessarily contains ignored build/, bin/, hf_meta/
+      and generated/ artifacts plus this session's prompt files.
+
+[9] Root FIPS 205 manifest seal
+    Root SHA256SUMS.txt / SHA512SUMS.txt / 29,792 B SHA512SUMS.txt.slhdsa are
+    regenerated with bin/stage_g_fips205_signer --dir . strictly after this gate
+    file is written, so the seal covers this file and all evidence above.
+    Post-seal verification is recorded in the Lead closeout.
+
+STATUS: ALL PRE-SEAL GATES PASS

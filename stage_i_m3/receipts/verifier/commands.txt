@@ -1,0 +1,94 @@
+STAGE I-M2 / I-M2B / I-M3 VERIFIER - EXACT COMMANDS AND EXIT CODES
+Repo root: <REPO_ROOT> (branch stage-h-native-e8-rans, baseline 4b64075)
+
+1. BASELINE CAPTURE (pre-change source; tracked binary already byte-identical)
+   sha256(bin/california_statutory_verifier) = 43e2641dad6096e127e591ce001df71a6e5b5f85ebef1ff340529c684759648f
+   (capture-time pre-change binary; the lead later rebuilt it at 2026-12-24
+    20:09:44 -0500 from the new source to sha256
+    10f061464365854558977c137d2e99bada7960bd7dfb90bdbd288bfed0b0adda,
+    byte-identical to the O3 test build in step 2)
+   g++ -std=c++17 -O3 -Wall -Wextra -Werror -Wno-unused-parameter \
+       -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. -fPIE -pie \
+       -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread \
+       tools/california_statutory_verifier.cpp -o /dev/shm/ca_verifier_work/baseline_o3 -lz
+   exit=0 stderr_bytes=0
+   /dev/shm/ca_verifier_work/baseline_o3 \
+       --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md \
+       --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json \
+       --dhf-zip iso-audit-pack/dhf/dsh-session-dsv41-1214-wave13-stage-i-m1-sanitized.zip --require-dhf-zip \
+       --stage-h1-clinical-receipt iso-audit-pack/receipts/stage_h1_clinical_bf16_vs_e8_rans4_vs_e8_rans3_receipt.json \
+       --stage-h2-receipt iso-audit-pack/receipts/stage_h2_dsv41_native_e8_rans_receipt.json \
+       --stage-h-nx-receipt iso-audit-pack/receipts/stage_h_nx_venkov_cvar_metrology_receipt.json \
+       --stage-i-m1-receipt iso-audit-pack/receipts/stage_i_m1_continuous_batch_receipt.json \
+       --json /dev/shm/ca_verifier_work/baseline_full/receipt.json
+   exit=0 stderr_bytes=0; 21/21 gates PASS
+
+2. O3 BUILD (new source)
+   g++ -std=c++17 -O3 -Wall -Wextra -Werror -Wno-unused-parameter \
+       -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. -fPIE -pie \
+       -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread \
+       tools/california_statutory_verifier.cpp -o /dev/shm/ca_verifier_work/ca_verifier_m2_o3 -lz
+   exit=0 stderr_bytes=0
+   sha256 = 10f061464365854558977c137d2e99bada7960bd7dfb90bdbd288bfed0b0adda
+   Tracked binary bin/california_statutory_verifier was rebuilt by the lead from
+   the same source and has this same sha256; it was verified separately.
+
+3. ASAN/UBSAN BUILD (new source)
+   g++ -std=c++17 -O1 -g -ffp-contract=off -fsanitize=address,undefined \
+       -fno-sanitize-recover=all -Wall -Wextra -Werror -Wno-unused-parameter \
+       -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. -fPIE -pie \
+       -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread \
+       tools/california_statutory_verifier.cpp -o /dev/shm/ca_verifier_work/ca_verifier_m2_asan -lz
+   exit=0 stderr_bytes=0
+   sha256 = f9c9cbac4376bad8b1ab5c52b519a782457feb73d4edba4bf85ef5afe965ccbe
+   All ASan runs executed under: ulimit -s 8192
+
+4. COMBINED REAL-RECEIPT RUN (all existing + all three new receipts)
+   /dev/shm/ca_verifier_work/ca_verifier_m2_o3 \
+       --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md \
+       --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json \
+       --dhf-zip iso-audit-pack/dhf/dsh-session-dsv41-1214-wave13-stage-i-m1-sanitized.zip --require-dhf-zip \
+       --stage-h1-clinical-receipt iso-audit-pack/receipts/stage_h1_clinical_bf16_vs_e8_rans4_vs_e8_rans3_receipt.json \
+       --stage-h2-receipt iso-audit-pack/receipts/stage_h2_dsv41_native_e8_rans_receipt.json \
+       --stage-h-nx-receipt iso-audit-pack/receipts/stage_h_nx_venkov_cvar_metrology_receipt.json \
+       --stage-i-m1-receipt iso-audit-pack/receipts/stage_i_m1_continuous_batch_receipt.json \
+       --stage-i-m2-receipt stage_i_m2/receipts/stage_i_m2_engram_sdma_receipt.json \
+       --stage-i-m2b-receipt stage_i_m2b/receipts/stage_i_m2b_ca21s_ca21a1_receipt.json \
+       --stage-i-m3-receipt stage_i_m3/receipts/stage_i_m3_p150a_eth_watchdog_receipt.json \
+       --json /dev/shm/ca_verifier_work/real_o3/receipt.json
+   O3 exit=0 stderr_bytes=0; ASan same command with ca_verifier_m2_asan exit=0 stderr_bytes=0
+   stdout and JSON byte-identical between O3 and ASan; 24/24 gates PASS
+
+5. SINGLE-STAGE REAL-RECEIPT RUN (one flag at a time, O3 and ASan)
+   ca_verifier_m2_o3 --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md \
+       --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json \
+       --stage-i-m2-receipt stage_i_m2/receipts/stage_i_m2_engram_sdma_receipt.json \
+       --json <out>/receipt.json
+   ca_verifier_m2_o3 ... --stage-i-m2b-receipt stage_i_m2b/receipts/stage_i_m2b_ca21s_ca21a1_receipt.json ...
+   ca_verifier_m2_o3 ... --stage-i-m3-receipt stage_i_m3/receipts/stage_i_m3_p150a_eth_watchdog_receipt.json ...
+   All six runs (3 stages x O3/ASan) exit=0 stderr_bytes=0; gate PASS
+
+6. BACKWARD-COMPATIBILITY RUN (same as step 4 but WITHOUT the three new flags)
+   new O3 and new ASan runs: exit=0 stderr_bytes=0
+   stdout and JSON byte-identical to baseline_full outputs; gate diff empty
+   Current tracked binary run without new flags (tracked_binary_compat/):
+   exit=0 stderr_bytes=0; stdout and JSON byte-identical to baseline_full
+   Current tracked binary run with all receipts (tracked_binary_combined/):
+   exit=0 stderr_bytes=0; stdout and JSON byte-identical to combined_real_o3
+
+7. CONTROL GENERATION (zero Python)
+   bash stage_i_m2/receipts/verifier/generate_controls.sh    exit=0 (12 controls)
+   bash stage_i_m2b/receipts/verifier/generate_controls.sh   exit=0 (12 controls)
+   bash stage_i_m3/receipts/verifier/generate_controls.sh    exit=0 (12 controls)
+
+8. CONTROL EXECUTION
+   VERIFIER_BIN=/dev/shm/ca_verifier_work/ca_verifier_m2_o3 \
+       bash stage_i_m2/receipts/verifier/run_controls.sh
+   VERIFIER_BIN=/dev/shm/ca_verifier_work/ca_verifier_m2_o3 \
+       bash stage_i_m2b/receipts/verifier/run_controls.sh
+   VERIFIER_BIN=/dev/shm/ca_verifier_work/ca_verifier_m2_o3 \
+       bash stage_i_m3/receipts/verifier/run_controls.sh
+   Each exit=0; controls=12/12; valid_real_receipt=yes;
+   missing_path_arg_exit2=yes; nonexistent_path_exit1=yes
+   Repeat with VERIFIER_BIN=/dev/shm/ca_verifier_work/ca_verifier_m2_asan
+   and RUN_SUFFIX=_asan (ulimit -s 8192): each exit=0; controls=12/12

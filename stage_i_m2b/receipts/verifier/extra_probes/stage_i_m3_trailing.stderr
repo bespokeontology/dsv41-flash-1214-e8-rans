@@ -1,0 +1,2 @@
+[CA-STAGE-I-M3-FAIL] receipt_valid_json: invalid JSON: trailing data after root value at byte 998
+[CA-STAGE-I-M3-FAIL] receipt=/dev/shm/ca_verifier_work/extra_probes/stage_i_m3_trailing.json status=malformed_json

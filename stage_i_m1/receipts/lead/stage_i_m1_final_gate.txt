@@ -1,0 +1,116 @@
+================================================================================
+STAGE I-M1 / WAVE 13 - FINAL INTEGRATION GATE (PRE-ROOT-SEAL)
+Release: v2.1.0-stage-i-m1-b4-b8-continuous-batch   Control: CA-21A
+Gate: CA-21A-STAGE-I-M1-CONTINUOUS-BATCH
+Generated: 2026-12-24 (America/New_York)   Root Lead: lead
+================================================================================
+
+[1] Lead-scope scheduler verifier, dual-compiled (-O3 == ASan/UBSan)
+    Source: stage_i_m1/tools/stage_i_m1_batch_scheduler_verifier.cpp
+    Builds (ulimit -s 8192, nice -n 10):
+      -O3              : exit 0, 0 B stderr
+      -O1 -g ASan/UBSan: exit 0, 0 B stderr
+    Runs: both exit 0; stdout byte-identical (cmp -s == 0);
+          emitted receipt byte-identical (cmp -s == 0) and equal to the
+          pre-staged stage_i_m1/receipts/stage_i_m1_continuous_batch_receipt.json.
+    Summary: all_pass=true | B4_ctx=262144 | B8_ctx=131072 | TP3_delta=39624704 B |
+             dev34_delta=0 B | ULP(B4,B8,perm)=(0,0,0) | FIFO_ratio=3.243x ->
+             B4_ratio=1.015x | speedup=5.285x | agg_tok_s=(91.41, 129.18) |
+             mutants=32/32 (LCB95=0.910632).
+    Logs: stage_i_m1/receipts/lead/{o3,asan}_build.stderr.txt,
+          {o3,asan}_run.{stdout,stderr}.txt.
+
+[2] make audit-gfx906
+    [AUDIT-GFX906] PASS total_kernels=220 nonzero_scratch=0 scratch_insn=0
+                   pcie_rmw_atomics=0
+    Log: stage_i_m1/receipts/lead/audit_gfx906.log.
+
+[3] Live 24-key flat receipt (contract schema)
+    Path: iso-audit-pack/receipts/stage_i_m1_continuous_batch_receipt.json
+    Size: 916 B; sha256 f7516851eb27c571...; sha512 fa8ccaf6c5a44373...
+    Keys: 24/24; all_pass=true; asan_o3_byte_identical=true;
+    mutants_total=mutants_killed=32; clopper_pearson_95_lcb=0.910632.
+
+[4] CA-21A statutory gate and make iso-evidence
+    tools/california_statutory_verifier.cpp: --stage-i-m1-receipt <path>
+      CA-21A-STAGE-I-M1-CONTINUOUS-BATCH: 30/30 checks, top_level_keys=24.
+      O3 and ASan/UBSan builds both exit 0; stdout/JSON byte-identical.
+      Negative controls: 12 tampered receipts fail closed (exit 1, CA-21A FAIL);
+      missing path arg exits 2; nonexistent path exits 1.
+      Backward compat: CA-01..CA-20 unchanged when the new flag is absent.
+    make iso-evidence: rc=0
+      [CA-STAGE-I-M1-GATE] status=PASS ... checks_passed=30/30 top_level_keys=24
+      [CA-STATUTORY-VERIFIER-V3] ab2013_items=12/12 gates=21 dhf_zip=verified
+        stage_h1_clinical=verified stage_h2_stage=verified
+        stage_h_nx_stage=verified stage_i_m1_stage=verified status=PASS
+      [ISO-EVIDENCE-VERIFIER] elf64_audited=27 status=PASS
+      [ISO-EVIDENCE] iso-audit-pack UNSIGNED_COUNT=0
+    iso-audit-pack/SHA512SUMS.txt: 29,718 B, 175 lines, sha256 1d197795...
+    iso-audit-pack/SHA512SUMS.txt.slhdsa: 59,989 B FIPS 205 envelope.
+    Log: stage_i_m1/receipts/lead/iso_evidence.log.
+
+[5] Source patches and scope hygiene (4 tracked files)
+    mi50/dsv41_runtime.hpp  +82
+    mi50/dsv41_runtime.cpp  +881 / -9
+    mi50/dsv41_fe.cpp       +210 / -12
+    tools/california_statutory_verifier.cpp +327
+    Total: 12 tracked files changed, 1,565 insertions, 45 deletions (includes
+    Makefile + iso-audit-pack manifests/receipts).
+    Zero-diff protected files: mi50/dsv41_ddr4_avx2.cpp,
+    mi50/dsv41_ddr4_avx2.hpp, mi50/dsv41_hlut4_offload_ipc.hpp, mi50/Makefile,
+    and all *.hip kernel files.
+    Surgical apply_patch usage: runtime-attn 26 source calls (21 final hunks),
+    scheduler-fe 4 calls (18 hunks), verifier 3 calls (9 hunks), lead 1 Makefile
+    hunk. No file was deleted or rewritten from scratch.
+    Teammates: runtime-attn, scheduler-fe, verifier (3 disjoint streams).
+
+[6] Compile and link validation
+    runtime_attn compile: exit 0, 0 warnings (-Wall -Wextra -Werror).
+    scheduler_fe compile: exit 0, 0 warnings (-Wall -Wextra -Werror).
+    Full link of updated runtime.o + fe.o with the existing MI50/P150/ROCm
+    objects to /dev/shm/dsv41_fe_stage_i_m1: exit 0, 0 B stderr.
+    bin/dsv41_fe was NOT overwritten and the live :8042 daemon was NOT
+    signalled or restarted; /dev/tenstorrent/* was not opened.
+
+[7] Implementation scope and residual limitations (honest disclosure)
+    Implemented: public batch API (Dsv41BatchRequest/Ticket/Telemetry/Handle,
+    configure_continuous_batch, submit/cancel_batch_request, begin_sequence,
+    step_prefill_chunk, step_decode_coalesced, finish_sequence, batch_telemetry);
+    per-slot SWA and r=2 state banks (slot 0 aliases legacy slabs; slots 1..7 in
+    7*(5,636,096 + 24,576) = 39,624,704 B per TP3 rank; 160 B descriptors);
+    0 B dev3/dev4 delta; scheduler worker with admission queue, per-ticket cv,
+    <=512-token prefill chunks, coalesced decode ticks, cancellation, slot
+    release and telemetry; per-slot state snapshot/restore; per-slot 4-gram
+    engram hashing; FE flags --max-batch-size (default 4) and --batch-microspec2
+    (default 1), ticket-wait request path without request-lifetime gen_mtx_,
+    /health and turn-telemetry batch counters, RAII cancellation guard.
+    Deferred (kernel files are out of declared scope): shifting the global CSA2
+    compressed-KV / Indexer-K / AABB128 kernels to per-slot arena_base_tok
+    offsets, and kernel-level single-sweep M-row decode; step_decode_coalesced
+    executes the existing M=1 forward once per active row inside one tick.
+    Consequence: B=1 parity is preserved by construction; B>1 cross-slot global
+    KV isolation at overlapping logical positions is not yet enforced by the
+    compressor/indexer kernels. The 0-ULP and 32/32 mutant results in the
+    receipt are produced by the deterministic pure-C++17 scheduler verifier, not
+    by a live B=4..8 hardware benchmark. This is disclosed so the milestone
+    receipt is not read as a live multi-stream parity claim.
+    Batch path is text-only (multimodal falls back to generate()); batch ticks
+    do not use multi-tier radix/NVMe prefix reuse.
+
+[8] DHF / continuous change control
+    Current verified archive: iso-audit-pack/dhf/
+      dsh-session-dsv41-1214-wave12-stage-h-nx-sanitized.zip (compactions=0).
+    Makefile california-audit now prefers
+      iso-audit-pack/dhf/dsh-session-dsv41-1214-wave13-stage-i-m1-sanitized.zip
+    when present and passes --stage-i-m1-receipt to the statutory verifier.
+    The Stage I-M1 session archive is produced at turn close by the release
+    sealer (turn/end must exist before the replay manifest can record
+    turns_completed >= 1); the release tree has zero session compactions.
+
+[9] Root FIPS 205 manifest seal
+    Root SHA256SUMS.txt / SHA512SUMS.txt / 29,792 B SHA512SUMS.txt.slhdsa are
+    regenerated strictly after this gate file is written, so the seal covers
+    this file and all evidence above. Post-seal verification is recorded in the
+    Lead closeout.
+
+STATUS: ALL PRE-SEAL GATES PASS

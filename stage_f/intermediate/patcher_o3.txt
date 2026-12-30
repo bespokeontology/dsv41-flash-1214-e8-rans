@@ -1,0 +1,9 @@
+=== BESPOKEONTOLOGY STAGE F: SAFETENSORS & WHT128-HLUT4 CS UNITARY PATCHER ===
+[P1] Procrustes R_pert Recovery ||R_hat - R_true||_F : 6.719e-14 (det = 1.000000000000)
+[P2] U_CS in SO(64) Residual    ||U_CS^T U_CS - I||_F: 2.606e-13 (det = 1.000000000001)
+[P3] Fused WHT+CS Ortho Matrix  ||Q_f^T Q_f - I||_F  : 2.606e-13 (WHT Fusion Err = 1.267e-15)
+[P4] Max Singular Value Drift (F32 Round-Trip)       : 5.285e-14 (0 rank loss)
+[P5] 8,192 B DMA Header Alignment & -0.0 Sign Guard  : offset=8192 B (ALIGNED), neg_zero_leaks=0 (sanitized=1)
+[P6] Reloaded Safetensors 21 CFR Polarity (F32/BF16) : 6/6 (F32), 6/6 (BF16)
+[P7] Stage F Safetensors Patcher All-Gate Status     : PASS
+[P8] Patched Safetensors FNV-1a64 Invariant Digest   : 0xe4c5426ccc7a4b21

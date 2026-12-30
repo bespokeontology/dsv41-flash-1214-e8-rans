@@ -1,0 +1,43 @@
+[dsv41-flash-1214-e8-rans4] README=83625 py=0 weights=0 seal=29792
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  [FIPS205-VERIFY] dir=/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans4 sig_bytes=29792 sig_ok=PASS files=753/753 UNSIGNED_COUNT=0 STATUS=PASS
+[dsv41-flash-1214-e8-rans3] README=83628 py=0 weights=0 seal=29792
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  [FIPS205-VERIFY] dir=/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3 sig_bytes=29792 sig_ok=PASS files=753/753 UNSIGNED_COUNT=0 STATUS=PASS
+[dsv41-flash-1214-e8-rans4-tpu] README=96698 py=3 weights=0 seal=29792
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  [FIPS205-VERIFY] dir=/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans4-tpu sig_bytes=29792 sig_ok=PASS files=162/162 UNSIGNED_COUNT=0 STATUS=PASS
+[dsv41-flash-1214-e8-rans3-tpu] README=96741 py=3 weights=0 seal=29792
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  [FIPS205-VERIFY] dir=/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-tpu sig_bytes=29792 sig_ok=PASS files=162/162 UNSIGNED_COUNT=0 STATUS=PASS
+[dsv41-flash-1214-e8-rans4-cuda] README=75279 py=0 weights=0 seal=29792
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  [FIPS205-VERIFY] dir=/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans4-cuda sig_bytes=29792 sig_ok=PASS files=165/165 UNSIGNED_COUNT=0 STATUS=PASS
+[dsv41-flash-1214-e8-rans3-cuda] README=75555 py=0 weights=0 seal=29792
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  [FIPS205-VERIFY] dir=/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-cuda sig_bytes=29792 sig_ok=PASS files=165/165 UNSIGNED_COUNT=0 STATUS=PASS
+[embeddinggemma-biomed-e8-rans] README=83173 py=0 weights=0 seal=29792
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  [FIPS205-VERIFY] dir=/dev/shm/stage_i_m5_trees/embeddinggemma-biomed-e8-rans sig_bytes=29792 sig_ok=PASS files=754/754 UNSIGNED_COUNT=0 STATUS=PASS
+[embeddinggemma-biomed-e8-rans-tpu] README=98222 py=3 weights=0 seal=29792
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  [FIPS205-VERIFY] dir=/dev/shm/stage_i_m5_trees/embeddinggemma-biomed-e8-rans-tpu sig_bytes=29792 sig_ok=PASS files=163/163 UNSIGNED_COUNT=0 STATUS=PASS
+[embeddinggemma-biomed-e8-rans-cuda] README=75559 py=0 weights=0 seal=29792
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  [FIPS205-VERIFY] dir=/dev/shm/stage_i_m5_trees/embeddinggemma-biomed-e8-rans-cuda sig_bytes=29792 sig_ok=PASS files=166/166 UNSIGNED_COUNT=0 STATUS=PASS
+[cellgemma-e4b-e8-rans] README=82131 py=0 weights=0 seal=29792
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  [FIPS205-VERIFY] dir=/dev/shm/stage_i_m5_trees/cellgemma-e4b-e8-rans sig_bytes=29792 sig_ok=PASS files=754/754 UNSIGNED_COUNT=0 STATUS=PASS
+[cellgemma-e4b-e8-rans-tpu] README=97255 py=3 weights=0 seal=29792
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  [FIPS205-VERIFY] dir=/dev/shm/stage_i_m5_trees/cellgemma-e4b-e8-rans-tpu sig_bytes=29792 sig_ok=PASS files=163/163 UNSIGNED_COUNT=0 STATUS=PASS
+[cellgemma-e4b-e8-rans-cuda] README=76078 py=0 weights=0 seal=29792
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  [FIPS205-VERIFY] dir=/dev/shm/stage_i_m5_trees/cellgemma-e4b-e8-rans-cuda sig_bytes=29792 sig_ok=PASS files=166/166 UNSIGNED_COUNT=0 STATUS=PASS
+[dsv41-flash-1214-e8-rans] README=84233 py=0 weights=0 seal=29792
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  [FIPS205-VERIFY] dir=/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans sig_bytes=29792 sig_ok=PASS files=753/753 UNSIGNED_COUNT=0 STATUS=PASS
+[as-uveitis-kolmogorov-concordance] README=88489 py=0 weights=0 seal=29792
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  [FIPS205-VERIFY] dir=/dev/shm/stage_i_m5_trees/as-uveitis-kolmogorov-concordance sig_bytes=29792 sig_ok=PASS files=339/339 UNSIGNED_COUNT=0 STATUS=PASS
+=== FLEET_14_VERIFY failures=0 ===

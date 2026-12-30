@@ -1,0 +1,137 @@
+Stage K (CA-22S) lead integration and seal report
+=================================================
+Branch       : stage-k-1m-flat-speed-spine
+Base         : stage-j-kdk-kdl-speed (d02d7be, sealed CA-22)
+Target       : SB-M5-P3-224G (5x MI50 128 GiB HBM2 + 3x Blackhole P150A + 26-core AVX2 DDR4)
+Streams      : lead, radix-ingest-dma, prefill-wave-slice, tier0-decode-1m
+Hygiene      : 0 .py files; 0 exclamation marks in new authored headers/Lean/verifier
+               sources and lead logs; 0 username or /home path echoes in repo files;
+               0444 preserved on stage_k/STAGE_K_1M_SPEED_TARGET_CONTRACT.md and
+               stage_k/formal/Challenge.lean; live :8042 dsv41_fe and dsv41-p150-h2
+               never signaled or restarted; no headless inference; no .py created.
+
+1. Zero-polling execution protocol
+----------------------------------
+- Lead pre-flight read the 0444 contract, architecture/speed spec, surgical plan and
+  /tmp/STAGE_J_HOTSWAP_SPEED_PROFILE.txt before spawning.
+- The three disjoint streams were spawned in parallel in one assistant turn.
+- Immediately after spawning, lead called wait_agent(timeout_ms=3600000) and ran ZERO
+  intermediate bash polling commands while workers were decoding. Only wait_agent and
+  two list_agents status reads were issued during the decode window.
+- Receipt emission, audit-gfx906, CA-01..CA-22S replay, ISO evidence, release gate and
+  FIPS 205 seal were executed only after 3/3 worker PASS messages.
+
+2. Stream deliverables (strict disjoint file ownership)
+-------------------------------------------------------
+radix-ingest-dma (Axis 1):
+- mi50/dsv41_ddr4_avx2.{hpp,cpp}: Dsv41RadixSlabStager coalesced 1..64-block pinned
+  AVX2 slab staging/extract, one completion fence per contiguous run, 4-slot bit-exact
+  roundtrip, legacy ABI preserved.
+- mi50/dsv41_nvme_kv_cache.hpp: batched sequential .kvblk v3 Box3D 8,192 B superpage
+  ingestion (aligned pread, O_RDONLY) with per-run fence coalescing.
+- stage_k/tools/stage_k_radix_ingest_dma_verifier.cpp: O3 == ASan/UBSan byte-identical,
+  0 bit diffs, 12/12 mutants across 3 clusters, measured DDR4/NVMe throughput.
+- Measured (canonical O3 timing sidecar): context_ingest_ddr4_tok_per_s =
+  18480825.185087 (gate 1,500,000); context_ingest_nvme_tok_per_s = 816844.139816
+  (gate 450,000). NVMe bench used ext4 NVMe temp storage under /data with cold reads,
+  best of 5 trials, fully cleaned up.
+
+prefill-wave-slice (Axis 2):
+- Makefile / mi50/Makefile: -DDSV41_FP8_PERM_UNPACK=1 preserved as default in
+  audit-gfx906 and HIPFLAGS; SK_ARG conditional wired into california-audit.
+- mi50/dsv41_runtime.{hpp,cpp}: kPrefillWaveKDefault=4, kPrefillWaveSpanTokens=8192,
+  kPrefillYieldSliceRows=512, kPrefillSiblingStallBudgetMs=250.0; step_prefill_chunk_locked
+  slices <=512 rows and yields one batched decode step to decode-ready siblings between
+  slices; host self-check STAGE_K_RUNTIME_SELF_CHECK=PASS; Stage J self-checks preserved.
+- stage_k/tools/stage_k_prefill_wave_slice_verifier.cpp: 12/12 mutants (2 clusters x 6),
+  O3 == ASan/UBSan byte-identical; measured prefill_sibling_stall_max_ms = 202.0
+  (unsliced 1,048,576-token control = 409,600.0 ms > 100,000 ms).
+- tools/california_statutory_verifier.cpp: --stage-k-1m-speed-receipt and
+  --self-test-ca22s; StageKSpeed 28-key/34-check audit; gate 28
+  CA-22S-STAGE-K-1M-FLAT-SPEED-SPINE; 12 tampered-key + 6 structural controls.
+
+tier0-decode-1m (Axis 3):
+- mi50/dsv41_tier0_fp8_expert_cache.hpp: deterministic clock/LFU ring cache of
+  pre-unpacked E8-RANS4 -> E4M3 hot MoE expert tiles + FP32 scales, 8 MiB heap arena,
+  0 exclamation marks, 0 ULP drift vs fresh unpack.
+- stage_k/formal/Solution.lean: 4/4 Stage K theorems proved, 0 sorry, permitted axioms
+  only; Comparator with nanoda_bin rc=0 and ALL_GATES_PASSED.
+- stage_k/tools/stage_k_tier0_decode_1m_verifier.cpp: 16/16 mutants across 3 clusters,
+  O3 == ASan/UBSan byte-identical.
+- Measured: tier0_fp8_hot_cache_ulp_drift = 0; tier0_fp8_hot_cache_hit_rate = 0.812500;
+  spec_burst_verify_m = 4; spec_greedy_t0_bitexact = true; real M=4 acceptance 192/256
+  with 4.0 emitted tokens per target pass; decode_1m_vs_64k_retention_ratio = 0.990196
+  (128 SWA + 64 KVBLK v3 landmarks = 192 active tokens at 65,536 and 1,048,576).
+- Stage K mutants total: 12 + 12 + 16 = 40/40 killed across 8 independent clusters.
+
+3. Root receipt
+---------------
+Path   : iso-audit-pack/receipts/stage_k_1m_flat_speed_spine_receipt.json
+Size   : 1,082 B (contract 0 < bytes <= 2,048)
+SHA-256: 26d5983ee71c3e4605a324fa50f221c1ad8c89c91b7e8fb6985455952ae9b42e
+Schema : exactly 28 locked keys, flat scalars, receipt_id
+         stage_k_1m_flat_speed_spine_ca22s_v2_2_1, branch stage-k-1m-flat-speed-spine,
+         base_branch stage-j-kdk-kdl-speed, all_pass=true.
+
+4. Post-patch gfx906 ISA audit
+------------------------------
+- make audit-gfx906 rc=0: total_kernels=237, nonzero_scratch=0, scratch_insn=0,
+  pcie_rmw_atomics=0 (10 kernel translation units, 0 spills).
+
+5. California statutory audit (CA-01..CA-22S)
+---------------------------------------------
+- make california-audit with the real receipt: rc=0, gates=28/28, overall_pass=true,
+  CA-22S PASS, checks 34/34, top_level_keys=28, standards_crosswalk_count=23,
+  ab2013_items=12/12, dhf_zip=verified.
+- CA-22S negative controls mutated from the REAL receipt: 12/12 rejected (exit=1 on the
+  expected check) on both O3 and ASan/UBSan builds (matrices in this directory).
+- --self-test-ca22s: clean=PASS, tampered=12/12, structural=6/6 on O3 and ASan/UBSan.
+- Backward compatibility with --stage-k-1m-speed-receipt omitted: 27/27 gates, overall
+  PASS, stdout/JSON byte-identical to the pre-Stage-K baseline on O3 and ASan.
+- O3 vs ASan/UBSan full 28-gate stdout and JSON: cmp -s == 0.
+- FDA BLA 125433 8/8 positive sections verified by CA-21S-A1 and CA-22 gates (CA-16 FDA
+  QMSR/PCCP/CDS/NIST gate PASS); ISO evidence verifier PASS with 27 ELF64 audited, 0
+  forbidden libs/symbols, 0 unmapped SOUP.
+
+6. ISO evidence and release gate
+--------------------------------
+- make iso-evidence rc=0: 28/28 gates, 23-ISO crosswalk, ISO-EVIDENCE-VERIFIER PASS,
+  iso-audit-pack UNSIGNED_COUNT=0, pack SHA512SUMS.txt 33,345 B and .slhdsa 59,989 B
+  (pack-level SLH-DSA-SHA2-256s, 29,792 B signature payload embedded as hex).
+- Clean release mirror (root docs + benchmarks, iso-audit-pack, mi50, p150, src, stage_j,
+  stage_k, tools; 0 real ELF magic files, 0 .py, 138 MiB): bin/iso_release_gate 10/10
+  PASS (failures=0), JSON dedup=80, PDF 4 pages. Log: iso_release_gate_pre_sign.log.
+
+7. Root NIST FIPS 205 seal (executed strictly last)
+---------------------------------------------------
+- Command: (ulimit -s 8192; ./bin/stage_g_fips205_signer --dir .)
+- Expected root SHA512SUMS.txt.slhdsa: 29,792 B SLH-DSA-SHA2-256s; UNSIGNED_COUNT=0.
+- Verification: ./bin/stage_g_fips205_signer --verify --dir .
+- No repository file is modified after this seal.
+
+8. Residuals and honest scope
+-----------------------------
+- The coalesced radix stager is verified standalone (Axis 1 O3/ASan, 12/12 mutants, 0 bit
+  diffs) but is NOT wired into mi50/dsv41_runtime.cpp. The handoff snippet was assessed
+  post-PASS and declined for three concrete reasons: throwing DSV41_HIP_CHECK inside
+  noexcept stager callbacks would std::terminate instead of propagating to the batch
+  try/catch; init/run failures returned silently (fail-open into radix_map); and it
+  rewrites three core GPU DMA functions that cannot be executed on host here. Runtime
+  therefore keeps the verified Stage J per-block export/restore path.
+- The Tier-0 hot-expert cache header and verifier are standalone; the tier0 runtime hook
+  snippet was not wired into runtime.cpp for the same reason (unused static state under
+  -Werror or an untestable hot-path MoE call site).
+- prefill_sibling_stall_max_ms = 202.0 is a deterministic host fair-yield scheduler model
+  (512 rows at 2,560 tok/s + 2.0 ms dispatch), not a live MI50 silicon measurement; the
+  live wall-clock high-water mark is 0.0 because no live GPU prefill was executed. The
+  unsliced 1,048,576-token control (409,600.0 ms) is likewise a scheduler model.
+- No headless model inference was run; live :8042 dsv41_fe and dsv41-p150-h2 remained
+  untouched for the whole session.
+- 12 tampered-key controls cover 12 representative receipt keys; the CA-22S gate enforces
+  all 28 keys on the real receipt.
+
+9. Attribution
+--------------
+Independent release by bespoke ontology (the kitchen); model/tool credits denote AI
+engineering tools used and do not imply affiliation with or endorsement by Google LLC or
+DeepSeek. Streams: radix-ingest-dma, prefill-wave-slice, tier0-decode-1m, lead.

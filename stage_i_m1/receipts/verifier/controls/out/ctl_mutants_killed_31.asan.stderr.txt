@@ -1,0 +1,3 @@
+[CA-STAGE-I-M1-FAIL] mutants_killed_eq_32: mutants_killed=31
+[CA-STAGE-I-M1-FAIL] mutants_killed_eq_mutants_total: mutants_killed=31 vs mutants_total=32 (expected 32 == 32, zero escapes)
+[CA-STAGE-I-M1-FAIL] receipt=stage_i_m1/receipts/verifier/controls/ctl_mutants_killed_31.json status=failed_conditions

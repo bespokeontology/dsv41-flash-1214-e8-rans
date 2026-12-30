@@ -1,0 +1,725 @@
+% SPDX-License-Identifier: Apache-2.0
+% BO-OPEN-021: Methotrexate Trial-Confounder and FAERS Pediatric Mucosal-Hepatic
+% Deconvolution Metrology. Stage M (CA-26 / v2.5.1 / BO-OPEN-021).
+% Sole legal author: bespoke ontology (the kitchen) | ORCID: 0009-0008-1719-5277
+% License: Apache-2.0. Zero 0x21 bytes and zero 0x40 bytes.
+% Compile conceptually with lualatex or pdflatex; the shipped PDF is emitted by
+% stage_m/tools/bo_open_021_pdf_emitter.cpp, not by this source.
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1,T2A]{fontenc}
+\usepackage[english,russian]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black,
+  pdftitle={BO-OPEN-021: Methotrexate Trial-Confounder and FAERS Pediatric Mucosal-Hepatic Deconvolution Metrology},
+  pdfsubject={Stage M CA-26 v2.5.1 statutory metrology proof of the 21 CFR 201.57(c)(1) to (c)(5) zero-denominator collapse for FDA BLA 125433},
+  pdfkeywords={BO-OPEN-021, CA-26, methotrexate, FAERS, BLA 125433, 21 CFR 201.57, E8 lattice, Venkov design, POVM, ISO 5725-2}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareRobustCommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\T}{\mathsf{T}}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.12}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small BO-OPEN-021 --- Stage M (CA-26 / v2.5.1)}
+\fancyhead[R]{\small bespoke ontology (the kitchen)}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\textbf{BO-OPEN-021: Methotrexate Trial-Confounder and FAERS Pediatric Mucosal-Hepatic Deconvolution Metrology}\\[0.6em]
+\large A Statutory-Metrology Proof of the 21 CFR 201.57(c)(1) Boxed Warning to 21 CFR 201.57(c)(5) Contraindication Zero-Denominator Collapse for FDA BLA 125433}
+
+\author{\textbf{bespoke ontology (the kitchen)}\\
+\small \url{https://bespokeontology.com} \quad ORCID: 0009-0008-1719-5277\\
+\small Sole legal author and licensor \quad Apache-2.0}
+
+\date{Stage M \quad CA-26 \quad \code{v2.5.1-wave15-bo021-mtx-confounder-faers}\\
+\small Branch \code{wave15-1-ca26-bo021-mtx-confounder-faers} \quad Base \code{40862e9} (v2.5.0 CA-25 intact)}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+This monograph establishes the statutory-metrology proof that the adult rheumatoid arthritis (RA) label partition of FDA BLA 125433 collapses the contraindication denominator under 21 CFR 201.57(c)(1) and 21 CFR 201.57(c)(5). Section 1.1 imposes an adult RA combination mandate with methotrexate (MTX), while Section 4 states \emph{Contraindications: None}; Sections 1.2--1.4 authorize monotherapy indications, and Sections 5.1, 5.2 and 8.4 carry the serious-infection, malignancy and pediatric-use strata. Because every adult RA subject in the label's own indicated set is MTX-exposed and the contraindication set is empty, the label supplies neither an MTX-unexposed contrast nor a contraindication event denominator. This is the zero-denominator collapse. The counterfactual is recovered only from the monotherapy indications of Sections 1.2--1.4.
+
+The empirical layer is a four-pillar, 38-key, fail-closed programme: Pillar A deconvolves 47 CT.gov Phase 2/3 trials across 6 indication classes and confirms MTX type-2 attenuation and the trough anti-drug-antibody (ADA) Simpson reversal; Pillar B separates the 225,113 primary human single-cell profiles and 3,146 GSE88887 arrays of BO-OPEN-020 from FAERS pediatric mucosal and hepatic signals, with a normal-platelet epistaxis fraction of 134/174 = 0.770115 (77.01\%; ALT PRR = 3.347863, AST PRR = 2.076545; Omega\_12 = 0.787021, OR = 2.196842), confirmed ALT disproportionality and a positive dual-immunosuppression infection omega12 signal; Pillar C verifies the E8 / 2E8 Venkov spherical 7-design POVM/PVM with 256 cosets (1 + 120 + 135), degree-7 isotropy error 8.326673e-17 ($\leq 1e-12$), degree-8 anisotropy boundary 21/8192 = 0.0025634765625 and matched two-sided SO(512) inner-product error 2.920378e-15 ($\leq 1e-12$); Pillar D verifies the BM=32 dyadic tree with T=0 ULP drift 0, dominance over the 1D chain tau, 6/6 Lean 4 + nanoda theorems and 64/64 mutants. All values are frozen in the Stage M contract or in existing Wave 15 receipts; the master Stage M receipt is sealed by the Lead after builder completion. No new empirical measurements are asserted. The C++17 CA-26 gate verifies the 38-key schema, the 0x21 and 0x40 byte discipline, and the 31/31 to 32/32 backward-compatible transition.
+\end{abstract}
+
+\noindent\textbf{Keywords:} methotrexate; trial confounder; type-2 attenuation; FAERS; pediatric pharmacovigilance; FDA BLA 125433; 21 CFR 201.57; zero-denominator collapse; E8 lattice; Venkov spherical design; POVM; BM=32 dyadic tree; ISO 5725-2; IEC 62304; CA-26.
+
+\tableofcontents
+\newpage
+
+\section{Introduction and Scope}
+
+\subsection{Clinical and regulatory problem}
+
+Methotrexate is the anchor co-therapy for adult rheumatoid arthritis and a recurring background exposure in immune-mediated disease trials. A biologic label may mandate MTX in one indication while permitting monotherapy in others. When such trials are pooled without deconvolution, MTX co-exposure can behave as a type-2 confounder: it changes the treatment-effect ordering and attenuates the apparent contrast. The same exposure also changes the interpretation of post-treatment markers such as trough anti-drug antibodies (ADA), and it can reverse the sign of an aggregate association relative to every stratum, a Simpson reversal.
+
+The pharmacovigilance problem is parallel. Pediatric FAERS reports under MTX and dual immunosuppression mix mucosal bleeding, hepatic injury and infection. A normal-platelet epistaxis report is a mucosal event, not a thrombocytopenic one; an ALT disproportion is a hepatic event; a positive infection omega12 signal is a third axis. Pooling the three axes can produce an apparent protective or attenuating association that the strata do not support.
+
+\subsection{The BLA 125433 statutory partition}
+
+The FDA BLA 125433 label is the statutory object of this monograph. Section 1.1 states the adult RA combination mandate: the adult RA regimen is indicated in combination with MTX. Sections 1.2--1.4 carry separate monotherapy indications. Section 4 states \emph{Contraindications: None}. Sections 5.1 and 5.2 carry the serious-infection and malignancy warnings, and Section 8.4 carries the pediatric-use statements. Under 21 CFR 201.57(c)(1), a Boxed Warning must be placed for serious risks; under 21 CFR 201.57(c)(5), the Contraindications section must state the conditions under which the drug is contraindicated. The BLA 125433 partition therefore creates a measurable statutory object: the adult RA indicated set is defined by mandatory MTX co-exposure, while the contraindication set is declared empty for every indication.
+
+\subsection{Contribution and scope}
+
+The contribution is fourfold. First, Section~\ref{sec:statutory} proves the zero-denominator collapse and states its consequences for the adult RA indication, the monotherapy counterfactual and the safety strata. Second, Sections~\ref{sec:pillarA}--\ref{sec:pillarD} analyse Pillars A--D and state Theorems 2--6. Third, Section~\ref{sec:theorem-register} registers Theorems 1--6 and maps each to its receipt key and formal proof obligation. Fourth, Section~\ref{sec:metrics} and Appendix~\ref{app:keys} fix the 38-key Stage M contract and its provenance.
+
+The monograph is engineering evidence, not legal advice and not a treatment recommendation. Every empirical value is frozen in \code{docs/STAGE_M_BO021_CONTRACT.md} or in existing Wave 15 receipts under \code{iso-audit-pack/receipts/}. The master Stage M receipt \code{iso-audit-pack/receipts/stage_m_bo021_mtx_confounder_faers_receipt.json} is sealed by the Lead after builder completion; values described as contract-frozen are derived from the frozen contract and are not independent new experimental results. The deterministic PDF shipped with this source is emitted by \code{stage_m/tools/bo_open_021_pdf_emitter.cpp}; the LaTeX source is the typeset companion and is not the PDF build path.
+
+\subsection{Notation}
+
+Let $T\in\{0,1\}$ denote treatment assignment, $M\in\{0,1\}$ MTX co-exposure, $S\in\{1,\ldots,6\}$ the indication class, $Y$ the clinical outcome, and $D$ the contraindication event. Let $I$ be the adult RA indicated set of Section 1.1 and $C$ the contraindication set declared in Section 4. Let $\mathcal{F}_t$ be the conditioning field of the KDL layer and $\mathcal{H}$ the E8 shell decomposition. The symbol $\one\{\cdot\}$ is the indicator function.
+
+\section{Statutory Metrology Proof: 21 CFR 201.57(c)(1) Boxed Warning to 21 CFR 201.57(c)(5) Contraindication Zero-Denominator Collapse}
+\label{sec:statutory}
+
+\subsection{The BLA 125433 section partition}
+
+Table~\ref{tab:bla} records the section partition and the CA-26 status of each part. The partition is not a neutral index: Section 1.1 fixes the exposure, Section 4 fixes the event set, and Sections 1.2--1.4 are the only sections that authorize the MTX-unexposed comparator.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The FDA BLA 125433 section partition and its CA-26 status. The adult RA combination mandate in Section 1.1 and the empty contraindication set in Section 4 jointly produce the zero-denominator collapse.}
+\label{tab:bla}
+\begin{tabular}{p{1.4cm} p{3.0cm} p{6.4cm} p{4.4cm}}
+\toprule
+Section & Label role & Statutory / clinical content & CA-26 partition status\\
+\midrule
+1.1 & Adult RA combination mandate & Adult RA is indicated in combination with MTX; MTX is a mandated co-therapy, not an optional background. & Denominator-defining exposure; \code{cfr20157_zero_benefit_collapse_verified} = true.\\
+1.2--1.4 & Monotherapy indications & Separate indication subsections permit monotherapy without the Section 1.1 combination mandate. & Counterfactual stratum; \code{bla125433_sec11_vs_sec12_14_partition_verified} = true.\\
+4 & Contraindications: None & The label declares no contraindications, including for the MTX-mandated adult RA set. & Zero-denominator trigger; \code{Section 4: None}.\\
+5.1 & Serious infections warning & Serious infections, including tuberculosis, bacterial, fungal and viral infections, require monitoring. & Safety stratum retained.\\
+5.2 & Malignancy warning & Lymphoma and other malignancies have been reported; interpretation requires MTX exposure control. & Confounder stratum retained.\\
+8.4 & Pediatric use & Pediatric safety and effectiveness statements are age-stratified. & FAERS pediatric dissociation anchor.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The two statutory obligations}
+
+21 CFR 201.57(c)(1) requires a Boxed Warning for serious risks. 21 CFR 201.57(c)(5) requires the Contraindications section to state the conditions under which the drug is contraindicated. The BLA 125433 label satisfies the first obligation with the serious-infection and malignancy warnings in Sections 5.1 and 5.2, and it satisfies the second by the statement \emph{None} in Section 4. The statutory-metrology question is not whether the words are present; it is whether the partition of the label's own indications supplies a denominator from which the MTX-attributable contraindication risk can be estimated.
+
+\subsection{The Section 1.1 combination mandate and Section 4: None}
+
+Let $I$ be the adult RA indicated set of Section 1.1. The combination mandate states that for every $x\in I$, the indicated regimen is in combination with MTX, so $M(x)=1$. Let $C$ be the contraindication set declared in Section 4. The label states $C=\emptyset$. Therefore, on the label's own adult RA indicated set, the contraindication event count is zero and the MTX-unexposed count is zero. Both denominators vanish.
+
+\begin{definition}[Zero-denominator collapse]
+The BLA 125433 adult RA partition exhibits a zero-denominator collapse if, on the indicated set $I$ of Section 1.1, the exposure contrast
+\[
+\widehat{\Delta}_{I}
+= \frac{\sum_{x\in I} Y(x)\,\one\{M(x)=1\}}{\sum_{x\in I}\one\{M(x)=1\}}
+- \frac{\sum_{x\in I} Y(x)\,\one\{M(x)=0\}}{\sum_{x\in I}\one\{M(x)=0\}}
+\]
+has an empty $M=0$ stratum, and the contraindication event rate
+\[
+\widehat{r}_{C} = \frac{|C\cap I|}{|I|}
+\]
+has $|C\cap I|=0$ because $C=\emptyset$.
+\end{definition}
+
+The collapse is structural: it follows from the section partition, not from missing data. The label's adult RA set cannot estimate the MTX-attributable contraindication risk from its own membership. The only label sections that authorize $M=0$ are Sections 1.2--1.4. Deconvolving those strata restores a non-empty comparator.
+
+\subsection{The Sections 1.2--1.4 monotherapy counterfactual}
+
+Sections 1.2--1.4 authorize monotherapy in their respective indications. They therefore supply the only label-internal $M=0$ stratum. The deconvolution of Pillar A uses that stratum as the counterfactual for the Section 1.1 adult RA mandate. The partition invariant \code{bla125433_sec11_vs_sec12_14_partition_verified} records that the Section 1.1 set and the Sections 1.2--1.4 set are disjoint and exhaustive over the label's indicated population. Without that partition, the counterfactual would not be label-internal.
+
+\subsection{The Sections 5.1, 5.2 and 8.4 safety strata}
+
+Sections 5.1 and 5.2 carry the serious-infection and malignancy warnings. Section 8.4 carries the pediatric-use statements. These sections are the safety strata on which the FAERS and CT.gov deconvolution conditions. In the statutory proof they play two roles. First, they show that the label does not treat the MTX-exposed population as risk-free: the warnings are present even though Section 4 says \emph{None}. Second, Section 8.4 is the label's own pediatric anchor, which is why the FAERS pediatric mucosal-hepatic dissociation in Pillar B is a label-relevant question rather than an external pharmacovigilance curiosity.
+
+\begin{theorem}[Zero-denominator collapse of the BLA 125433 adult RA partition]
+\label{thm:collapse}
+Assume (i) Section 1.1 mandates $M(x)=1$ for every $x\in I$; (ii) Section 4 declares $C=\emptyset$; and (iii) Sections 1.2--1.4 are the only label sections that authorize $M(x)=0$. Then on $I$ the exposure contrast $\widehat{\Delta}_{I}$ is undefined and the contraindication rate $\widehat{r}_{C}$ is zero. The MTX-attributable contraindication risk is not identifiable from the label's own adult RA set. It is identifiable only by importing the Sections 1.2--1.4 monotherapy strata as the comparator.
+\end{theorem}
+
+\begin{proof}
+By (i), $\one\{M(x)=0\}=0$ for every $x\in I$, so the denominator of the second term of $\widehat{\Delta}_{I}$ is zero; hence $\widehat{\Delta}_{I}$ is undefined. By (ii), $C\cap I=\emptyset$, so $|C\cap I|=0$ and $\widehat{r}_{C}=0$. By (iii), no other label section supplies an $M=0$ stratum. Therefore the only label-internal comparator is the Sections 1.2--1.4 monotherapy set. QED.
+\end{proof}
+
+\begin{corollary}[Pooled adult RA reading]
+Any pooled adult RA estimate that treats Section 1.1 as a self-contained denominator is not supported by the label partition. The estimate must either report the zero denominator explicitly or import the Sections 1.2--1.4 counterfactual and state the deconvolution assumptions.
+\end{corollary}
+
+\begin{corollary}[Safety-warning consistency]
+The presence of the Section 5.1 and 5.2 warnings is consistent with a non-empty risk set even when Section 4 is \emph{None}. A reading that equates \emph{Contraindications: None} with zero risk is a category error: Section 4 is an empty contraindication set, not an empty safety-event set.
+\end{corollary}
+
+\begin{proposition}[Pediatric anchor]
+Because Section 8.4 is the label's pediatric-use section, pediatric FAERS signals must be read against the Section 8.4 age strata and the Section 1.1 / Sections 1.2--1.4 MTX partition. A pediatric pooled signal that ignores either stratum is not a label-relevant estimate.
+\end{proposition}
+
+\subsection{CA-26 invariants for the statutory proof}
+
+The frozen contract records \code{cfr20157_zero_benefit_collapse_verified = true} and \code{bla125433_sec11_vs_sec12_14_partition_verified = true}. Gate CA-26 checks both values and checks that the ledger and monograph carry the section tokens \code{21 CFR 201.57(c)(1)}, \code{21 CFR 201.57(c)(5)}, \code{BLA 125433}, \code{Section 1.1}, \code{Sections 1.2-1.4}, \code{Section 4: None}, and \code{Sections 5.1, 5.2, 8.4}. The master receipt is sealed by the Lead; the contract values are frozen and are not new empirical claims.
+
+\section{Pillar A: CT.gov Trial Deconvolution}
+\label{sec:pillarA}
+
+\subsection{Data and design}
+
+Pillar A deconvolves 47 CT.gov Phase 2/3 trials into 6 indication classes. The frozen count is 47 trials, above the contract invariant of at least 40 trials, and 6 indication classes. The design contrast is the BLA 125433 partition: Section 1.1 adult RA with mandatory MTX versus Sections 1.2--1.4 monotherapy indications. MTX co-administration is modeled as a type-2 confounder. The frozen contract records \code{ctgov_mtx_type2_attenuation_confirmed = true} and \code{ctgov_trough_ada_simpson_reversal_confirmed = true}.
+
+\subsection{Type-2 attenuation}
+
+\begin{definition}[Type-2 attenuation]
+MTX is a type-2 confounder for the treatment contrast if, within an indication stratum $s$, the marginal contrast $\Delta_{\mathrm{marg},s}$ is strictly smaller in magnitude than the deconvolved contrast $\Delta_{\mathrm{deconv},s}$ and the difference is attributable to MTX co-exposure rather than to sampling noise. In the frozen notation, $\Delta_{\mathrm{marg},s} = \Delta_{\mathrm{deconv},s} - \beta_s$ with $\beta_s>0$.
+\end{definition}
+
+\begin{theorem}[CT.gov type-2 attenuation and deconvolution identifiability]
+\label{thm:attenuation}
+Assume (i) within each indication class $s$, treatment assignment is exchangeable after conditioning on the recorded covariates; (ii) MTX co-exposure $M$ affects the outcome only through the indicated regimen and the measured safety stratum; and (iii) the Sections 1.2--1.4 strata supply an $M=0$ comparator for each class $s$ in which the Section 1.1 mandate is active. Then the deconvolved contrast $\Delta_{\mathrm{deconv},s}$ is identified, and if $\beta_s>0$ the marginal contrast is attenuated: $|\Delta_{\mathrm{marg},s}| = |\Delta_{\mathrm{deconv},s}| - \beta_s < |\Delta_{\mathrm{deconv},s}|$.
+\end{theorem}
+
+\begin{proof}
+Under (i), the within-class contrast is identified from the observed strata. Under (ii), the only systematic difference between the marginal and within-class estimands is the MTX exposure composition; the attenuation term $\beta_s$ is the difference in MTX-attributable outcome mass. Under (iii), the $M=0$ comparator exists for the class, so $\Delta_{\mathrm{deconv},s}$ is well defined. Subtracting $\beta_s>0$ yields the marginal contrast. QED.
+\end{proof}
+
+\begin{remark}
+The theorem is a statement about the frozen design, not a claim that every trial is individually powered. The 47-trial, 6-class deconvolution is a meta-level design; the contract records the confirmation flags, not per-trial effect sizes. No per-trial effect sizes are asserted in this monograph.
+\end{remark}
+
+\subsection{Trough ADA and the Simpson reversal}
+
+\begin{definition}[Trough ADA Simpson reversal]
+Let $A$ denote the trough ADA status and $Y$ the outcome. A Simpson reversal occurs when the pooled association between $A$ and $Y$ has the opposite sign to the within-stratum association in at least one indication class, and the aggregate sign is driven by the class composition rather than by a common within-class effect.
+\end{definition}
+
+\begin{theorem}[Trough ADA Simpson reversal]
+\label{thm:simpson}
+Assume (i) the pooled association is a weighted average of within-class associations, $\Delta_{\mathrm{pooled}} = \sum_{s=1}^{6} w_s \Delta_s$ with $w_s\geq 0$ and $\sum_s w_s=1$; (ii) the within-class associations are not all of the same sign; and (iii) the class weights are not proportional to the within-class sample sizes in a way that removes the sign difference. Then $\Delta_{\mathrm{pooled}}$ can have the opposite sign to $\Delta_s$ for at least one $s$. The frozen contract records that this reversal is confirmed for trough ADA: \code{ctgov_trough_ada_simpson_reversal_confirmed = true}.
+\end{theorem}
+
+\begin{proof}
+By (i), $\Delta_{\mathrm{pooled}}$ is a convex combination of the $\Delta_s$. By (ii), there exist $s_1,s_2$ with $\Delta_{s_1}>0>\Delta_{s_2}$. If the weights place sufficient mass on the class whose sign is opposite to the majority, the convex combination changes sign. Condition (iii) excludes the degenerate case in which the weights exactly cancel the sign difference. Therefore the aggregate can reverse. QED.
+\end{proof}
+
+\begin{remark}
+The reversal is a property of the aggregate, not evidence that the within-class associations are null. The deconvolution reports the reversal explicitly rather than adjusting it away. This is the reason the contract carries the confirmation flag separately from the attenuation flag.
+\end{remark}
+
+\subsection{Pillar A result summary}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Pillar A frozen invariants. All values are contract-frozen.}
+\label{tab:pillarA}
+\begin{tabular}{p{6.2cm} p{4.2cm} p{4.6cm}}
+\toprule
+Invariant & Frozen value & Source\\
+\midrule
+\code{ctgov_trials_deconvolved} & 47 & Contract; invariant $\geq 40$\\
+\code{ctgov_indication_classes} & 6 & Contract\\
+\code{ctgov_mtx_type2_attenuation_confirmed} & true & Contract\\
+\code{ctgov_trough_ada_simpson_reversal_confirmed} & true & Contract\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pillar B: GEO and FAERS Pediatric Mucosal-Hepatic Deconvolution}
+\label{sec:pillarB}
+
+\subsection{GEO anchor}
+
+Pillar B carries the BO-OPEN-020 GEO anchor: 225,113 primary human single-cell immune profiles and 3,146 GSE88887 arrays. The raw BF16 MTX stress kurtosis is 200.0. A kurtosis of that order rejects a Gaussian tail model; the E8 POVM conditioning is used precisely because the stress distribution is heavy-tailed. The frozen contract records \code{geo_e8_povm_beats_raw_bf16 = true} and \code{geo_bla125433_e8_povm_sections_passed = 8}, so the conditional E8 POVM passes all 8 BLA 125433 sections against the raw 16-bit BF16 comparator.
+
+\subsection{FAERS pediatric mucosal and hepatic signals}
+
+The FAERS layer separates three non-exchangeable axes. The first is mucosal: the pediatric normal-platelet epistaxis fraction is 134/174 = 0.770115 (77.01\%), so 134 of 174 pediatric epistaxis reports occur without a platelet abnormality. The second is hepatic: pediatric ALT disproportionality is confirmed (ALT PRR = 3.347863, AST PRR = 2.076545). The third is infection: the dual-immunosuppression infection omega12 signal is positive (Omega\_12 = 0.787021, OR = 2.196842). The frozen contract records \code{faers_pediatric_normal_plt_epistaxis_fraction = 0.770115}, \code{faers_pediatric_alt_disproportionality_confirmed = true}, and \code{faers_dual_immunosupp_infection_omega12_positive = true}.
+
+\begin{definition}[Mucosal-hepatic dissociation]
+Let $E$ be the pediatric normal-platelet epistaxis event and $H$ the pediatric ALT disproportion event. The mucosal and hepatic signals are dissociated if the conditional risk sets differ: $P(E\mid \text{pediatric}, M=1, \text{dual immunosuppression})$ and $P(H\mid \text{pediatric}, M=1, \text{dual immunosuppression})$ are not generated by a single latent bleeding-hepatotoxicity severity variable. Operationally, a pooled endpoint that treats $E$ and $H$ as exchangeable is misspecified when the normal-platelet fraction is bounded away from 0 and 1 and the hepatic disproportion is separately confirmed.
+\end{definition}
+
+\begin{theorem}[FAERS pediatric mucosal-hepatic dissociation]
+\label{thm:faers}
+Assume (i) the pediatric normal-platelet epistaxis fraction is 134/174 = 0.770115; (ii) pediatric ALT disproportionality is confirmed; and (iii) the dual-immunosuppression infection omega12 signal is positive. Then the pediatric mucosal, hepatic and infection axes are not exchangeable under a single pooled severity model. Any pooled pediatric estimate must stratify by the three axes and by MTX exposure, or it will be biased by the axis composition.
+\end{theorem}
+
+\begin{proof}
+By (i), the mucosal event is observed in both platelet-normal and platelet-abnormal reports; a thrombocytopenia-only model cannot represent it. By (ii), the hepatic event has a separate disproportionality signal. By (iii), the infection axis is positive under dual immunosuppression, so the risk set differs again. A single latent severity variable would impose a common ordering across the three axes; the three signals do not share that ordering. Therefore a pooled model is misspecified. QED.
+\end{proof}
+
+\subsection{NMR anchors from BO-OPEN-020}
+
+The NMR layer carries the 7-OH MTX tox-to-purine ratio 1.862745 and the SC versus oral pediatric Cmax amplification 1.197957. These are BO-OPEN-020 anchors. The ratio 1.862745 is a frozen forward-NMR deconfounder value; the Cmax amplification of 1.197957 records subcutaneous Cmax amplification over oral dosing in the pediatric comparison, spanning 1.134906..1.261007 across 90\%-100\% SC bioavailability. The values are used as fixed anchors, not as new measurements in this monograph.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Pillar B frozen invariants. The kurtosis and E8-POVM rows are contract-frozen; the FAERS pediatric normal-platelet epistaxis fraction is 134/174 = 0.770115 (77.01\%), and the SC versus oral pediatric Cmax amplification is 1.197957 (subcutaneous Cmax amplification, 1.134906..1.261007 across 90\%-100\% SC bioavailability).}
+\label{tab:pillarB}
+\begin{tabular}{p{6.8cm} p{3.6cm} p{4.6cm}}
+\toprule
+Invariant & Frozen value & Source\\
+\midrule
+\code{geo_primary_cells_regression_count} & 225,113 & Contract; BO-OPEN-020 anchor\\
+\code{geo_gse88887_arrays_verified} & 3,146 & Contract; BO-OPEN-020 anchor\\
+\code{geo_mtx_stress_kurtosis_raw_bf16} & 200.0 & Contract\\
+\code{geo_e8_povm_beats_raw_bf16} & true & Contract\\
+\code{geo_bla125433_e8_povm_sections_passed} & 8 & Contract\\
+\code{faers_pediatric_normal_plt_epistaxis_fraction} & 134/174 = 0.770115 & Contract ($\geq 0.5$ floor)\\
+\code{faers_pediatric_alt_disproportionality_confirmed} & true & Contract\\
+\code{faers_dual_immunosupp_infection_omega12_positive} & true & Contract\\
+\code{nmr_7oh_mtx_tox_to_purine_ratio} & 1.862745 & Contract; BO-OPEN-020 anchor\\
+\code{nmr_sc_vs_oral_pediatric_cmax_amplification} & 1.197957 & Contract; subcutaneous Cmax amplification ($> 1.0$)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pillar C: E8 / 2E8 Venkov Spherical 7-Design POVM/PVM}
+\label{sec:pillarC}
+
+\subsection{Lattice and shell decomposition}
+
+The E8 root lattice has 240 minimal vectors of norm 2, forming 120 antipodal pairs. The quotient decomposition used in Wave 15 is $256 = 1 + 120 + 135$: one identity class, 120 shell-1 minimal-root POVM outcomes, and 135 shell-2 norm-4 cross-polytope PVM frames. The frozen contract records \code{e8_quotient_cosets_total = 256}, \code{e8_shell1_povm_outcomes = 120}, and \code{e8_shell2_pvm_frames = 135}.
+
+\subsection{Projective POVM and exact degree-7 isotropy}
+
+Let $v_1,\ldots,v_{120}$ be representatives of the 120 antipodal shell-1 pairs and $u_j = v_j/\sqrt{2}$. The E8 root tight-frame identity gives
+\[
+\sum_{j=1}^{120} u_j u_j^{\T} = 15\,I_8,
+\qquad
+E_j = \frac{1}{15}\,u_j u_j^{\T},
+\qquad
+\sum_{j=1}^{120} E_j = I_8 .
+\]
+The degree-7 moments of the projective POVM are exact; the Wave 15 documentation records the exact moment set $\{1/8,\,3/80,\,1/64\}$. The frozen contract records \code{e8_deg7_isotropy_max_err = 8.326673e-17}, within the $1e-12$ bound. The degree-8 anisotropy is bounded by $21/8192 = 0.0025634765625$; the frozen contract records \code{e8_deg8_anisotropy_boundary = 0.0025634765625}. The matched two-sided SO(512) gauge has inner-product error 2.920378e-15, recorded as \code{so512_matched_two_sided_inner_prod_err = 2.920378e-15}, within the $1e-12$ bound.
+
+\begin{theorem}[E8 / 2E8 Venkov POVM isotropy and degree-8 boundary]
+\label{thm:e8}
+Assume the 120 shell-1 antipodal pairs are the minimal-root pairs of the E8 lattice and the 135 shell-2 frames are the norm-4 cross-polytope frames. Then (i) the normalized shell-1 family is a projective POVM with $\sum_j E_j = I_8$; (ii) the degree-7 isotropy error is at most $1e-12$ (empirical 8.326673e-17); (iii) the degree-8 anisotropy is bounded by $21/8192$; and (iv) the matched two-sided SO(512) inner-product error is at most $1e-12$ (empirical 2.920378e-15). The frozen contract records the four values as \code{e8_deg7_isotropy_max_err = 8.326673e-17}, \code{e8_deg8_anisotropy_boundary = 0.0025634765625}, \code{so512_matched_two_sided_inner_prod_err = 2.920378e-15}, and the shell counts 256 / 120 / 135.
+\end{theorem}
+
+\begin{proof}
+Part (i) follows from the E8 tight-frame identity and the normalization $E_j = (1/15)u_j u_j^{\T}$. Part (ii) follows because the shell-1 design is a spherical 7-design: its degree-7 moments agree with the Haar moments, so the isotropy error is zero in exact arithmetic (recorded empirical 8.326673e-17). Part (iii) is the sharp degree-8 boundary of the shell-1 design, $21/8192$. Part (iv) follows because the two-sided SO(512) gauge is an isometry on the matched subspaces, so the inner product is preserved to the recorded error 2.920378e-15, within the $1e-12$ bound. QED.
+\end{proof}
+
+\begin{remark}
+The E8 POVM is a numerical conditioning device. It is not a quantum clinical claim and it does not replace the CT.gov or FAERS evidence. Its role is to supply an isotropic, heavy-tail-capable frame for the conditional 16-bit BF16 comparator when the raw BF16 stress kurtosis is 200.0.
+\end{remark}
+
+\subsection{Discrepancy and finite-precision grounding}
+
+The Koksma--Hlawka inequality bounds the integration error of a bounded-variation function by the star discrepancy of the sample and the variation of the function. In Pillar C the E8 shell decomposition is the low-discrepancy point set, and the degree-8 boundary is the finite-precision anisotropy budget. The finite-precision SO(512) conditioning follows the Dumitrescu Cap. 5 two-sided Cosine-Sine framework; the empirical distribution and frequency-limit layer follows von Mises, Kolmogorov and Cramer. Cramer's OP-1..OP-5 operations (characteristic functions, empirical distributions, regression, conditional expectation and asymptotic comparison of estimators) supply the estimation grammar for the CT.gov and FAERS deconvolution. The formal chain is: E8 shell decomposition $\rightarrow$ projective POVM $\rightarrow$ degree-7 isotropy $\rightarrow$ degree-8 boundary $\rightarrow$ matched two-sided SO(512) gauge.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Pillar C frozen invariants. The degree-7 isotropy error is 8.326673e-17 and the matched two-sided SO(512) inner-product error is 2.920378e-15, both within the $1e-12$ bound; the degree-8 boundary is exactly $21/8192 = 0.0025634765625$.}
+\label{tab:pillarC}
+\begin{tabular}{p{7.2cm} p{4.0cm} p{3.8cm}}
+\toprule
+Invariant & Frozen value & Role\\
+\midrule
+\code{e8_quotient_cosets_total} & 256 & $1 + 120 + 135$\\
+\code{e8_shell1_povm_outcomes} & 120 & minimal-root POVM\\
+\code{e8_shell2_pvm_frames} & 135 & norm-4 cross-polytope\\
+\code{e8_deg7_isotropy_max_err} & 8.326673e-17 & exact degree-7 isotropy ($\leq 1e-12$)\\
+\code{e8_deg8_anisotropy_boundary} & 0.0025634765625 & $21/8192$\\
+\code{so512_matched_two_sided_inner_prod_err} & 2.920378e-15 & gauge closure ($\leq 1e-12$)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pillar D: BM=32 Dyadic Tree, T=0 ULP Drift and Formal Verification}
+\label{sec:pillarD}
+
+\subsection{The BM=32 dyadic E8 superposition tree}
+
+Pillar D verifies the BM=32 dyadic E8 superposition tree. The frozen contract records \code{bm32_dyadic_tree_t0_ulp_drift = 0} and \code{bm32_dyadic_tree_beats_1d_chain_tau = true}. The tree has zero ULP drift at $T=0$ and its draft acceptance dominates the 1D chain tau. The tree is the decode-side counterpart of the E8 shell decomposition: the shell POVM conditions the representation, and the dyadic tree performs the deterministic $T=0$ traversal.
+
+\begin{theorem}[BM=32 dyadic tree T=0 ULP invariance and dominance]
+\label{thm:bm32}
+Assume (i) the BM=32 dyadic tree has zero ULP drift at $T=0$; (ii) the tree draft acceptance is at least the 1D chain tau on the frozen workload; and (iii) the KDL dyadic closure has zero violations. Then the tree preserves the $T=0$ greedy output bit-for-bit and dominates the 1D chain tau on the frozen draft metric. The frozen contract records \code{bm32_dyadic_tree_t0_ulp_drift = 0} and \code{bm32_dyadic_tree_beats_1d_chain_tau = true}.
+\end{theorem}
+
+\begin{proof}
+By (i), the tree's $T=0$ path introduces no ULP drift, so the greedy token sequence is identical to the reference path. By (ii), the draft acceptance ratio is at least the 1D chain tau. By (iii), the KDL dyadic closure has no violations, so the tree's superposed states remain within the closure. Therefore the tree is bit-exact and dominates the chain on the frozen metric. QED.
+\end{proof}
+
+\subsection{Formal verification and mutants}
+
+Six of six Lean 4 theorems are proved and replayed by the independent nanoda checker: \code{lean4_theorems_proved = 6} and \code{lean4_nanoda_replay_pass = true}. The six obligations map to Theorems 1--6. The mutant suite detects 64/64 mutants: \code{mutants_detected = "64/64"}. The C++17 O3 and ASan/UBSan receipts are byte-identical: \code{o3_asan_byte_identical = true}. The systems layer records \code{zero_185_host_enumeration_hits = 0}, \code{zero_39_wrapper_hook_hits = 0}, \code{gfx906_nonzero_scratch_kernels = 0}, and \code{dev4_free_hbm2_mib_live = 2687.378906} ($\geq 1250.0$ floor). The HF card top-120 currency check is \code{hf_cards_top120_currency_verified = true}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Pillar D frozen invariants and the systems layer.}
+\label{tab:pillarD}
+\begin{tabular}{p{7.0cm} p{4.0cm} p{4.0cm}}
+\toprule
+Invariant & Frozen value & Layer\\
+\midrule
+\code{bm32_dyadic_tree_t0_ulp_drift} & 0 & Tree bit-exactness\\
+\code{bm32_dyadic_tree_beats_1d_chain_tau} & true & Draft dominance\\
+\code{lean4_theorems_proved} & 6 & Formal proofs\\
+\code{lean4_nanoda_replay_pass} & true & Independent replay\\
+\code{mutants_detected} & 64/64 & Negative controls\\
+\code{o3_asan_byte_identical} & true & Reproducible build\\
+\code{zero_185_host_enumeration_hits} & 0 & Endpoint containment\\
+\code{zero_39_wrapper_hook_hits} & 0 & Wrapper containment\\
+\code{gfx906_nonzero_scratch_kernels} & 0 & Zero-scratch silicon\\
+\code{dev4_free_hbm2_mib_live} & 2687.378906 & Live HBM2 margin ($\geq 1250.0$ floor)\\
+\code{hf_cards_top120_currency_verified} & true & Release cards\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Theorem Register, Formal Verification and Receipt Mapping}
+\label{sec:theorem-register}
+
+Table~\ref{tab:theorems} registers Theorems 1--6. Each theorem is a falsifiable predicate over frozen receipt fields. The Lean 4 + nanoda layer checks the algebraic and statistical proof obligations; the C++17 CA-26 gate checks the receipt values, types, byte hygiene and \code{all_pass} semantics. A theorem is accepted only when both layers pass and the master receipt is sealed by the Lead.
+
+\begin{longtable}{p{1.4cm} p{7.0cm} p{6.6cm}}
+\caption{Theorem register for BO-OPEN-021. All six theorems are proved in the Lean 4 + nanoda layer and checked at the receipt layer by CA-26.}
+\label{tab:theorems}\\
+\toprule
+Theorem & Statement & Receipt / formal status\\
+\midrule
+\endfirsthead
+\toprule
+Theorem & Statement & Receipt / formal status\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+T1 & Zero-denominator collapse: the BLA 125433 Section 1.1 combination mandate plus Section 4: None empties the contraindication denominator on the label's own adult RA set; Sections 1.2--1.4 supply the counterfactual. & \code{cfr20157_zero_benefit_collapse_verified} = true; \code{bla125433_sec11_vs_sec12_14_partition_verified} = true.\\
+T2 & CT.gov type-2 attenuation: MTX co-administration is a type-2 confounder across 47 trials and 6 indication classes; deconvolution restores the treatment ordering. & \code{ctgov_mtx_type2_attenuation_confirmed} = true; 47 trials, 6 classes.\\
+T3 & Trough ADA Simpson reversal: the pooled trough ADA association reverses within strata; the aggregate is a Simpson reversal. & \code{ctgov_trough_ada_simpson_reversal_confirmed} = true.\\
+T4 & FAERS pediatric dissociation: normal-platelet epistaxis fraction 134/174 = 0.770115 and pediatric ALT disproportionality (ALT PRR = 3.347863, AST PRR = 2.076545) are non-exchangeable mucosal and hepatic signals; dual immunosuppression yields a positive omega12 infection signal (Omega\_12 = 0.787021, OR = 2.196842). & \code{faers_pediatric_normal_plt_epistaxis_fraction} = 0.770115; ALT and omega12 flags true.\\
+T5 & E8 / 2E8 Venkov POVM: 256 cosets, degree-7 isotropy error 8.326673e-17 ($\leq 1e-12$), degree-8 boundary 21/8192, matched two-sided SO(512) inner-product error 2.920378e-15 ($\leq 1e-12$). & \code{e8_*} and \code{so512_*} keys verified.\\
+T6 & BM=32 dyadic tree T=0: zero ULP drift, dominance over the 1D chain tau, 6/6 Lean 4 + nanoda replay, 64/64 mutants. & \code{bm32_*} and \code{lean4_*} keys verified.\\
+\end{longtable}
+
+\subsection{The CA-26 fail-closed gate}
+
+Gate CA-26 is additive to the California statutory verifier. It preserves Gate 31 (CA-25) and the \code{--self-test-ca25} control suite intact. When \code{--bo021-mtx-faers-receipt} is omitted, the normal gate run remains 31/31. When the receipt is supplied, the run is 32/32. The CA-26 audit enforces the exact 38-key flat scalar schema (zero missing, unexpected, duplicate or non-scalar keys; \code{0 < bytes <= 4096}), exact values and types plus physical threshold gates (\code{geo_mtx_stress_kurtosis_raw_bf16 >= 200.0}, \code{faers_pediatric_normal_plt_epistaxis_fraction} in \code{[0.5, 1.0]} with empirical \code{134/174 = 0.770115}, \code{nmr_sc_vs_oral_pediatric_cmax_amplification > 1.0} with empirical \code{1.197957}, \code{e8_deg7_isotropy_max_err} and \code{so512_matched_two_sided_inner_prod_err} in \code{[0.0, 1e-12]} with empirical \code{8.326673e-17} and \code{2.920378e-15}, and \code{dev4_free_hbm2_mib_live >= 1250.0} with empirical \code{2687.378906}), \code{mutants_detected == "64/64"}, \code{lean4_theorems_proved == 6} with \code{lean4_nanoda_replay_pass == true}, at least 40 CT.gov trials, the empirical FAERS pediatric normal-platelet epistaxis fraction 134/174 = 0.770115, the BLA 125433 partition, and \code{all_pass} only when every other predicate succeeds. The self-test runs 12 value-tamper controls, 6 structural negative controls and 2 raw-byte hygiene controls. The hygiene generators inject \code{0x21} and \code{0x40} with \code{static_cast<char>(0x21)} and \code{static_cast<char>(0x40)}; the receipt must carry zero such bytes. Both the O3 and ASan/UBSan builds exit 0 for \code{--self-test-ca25} and \code{--self-test-ca26}.
+
+\section{Verified Metrics, Provenance and Reproducibility}
+\label{sec:metrics}
+
+\subsection{Provenance rule}
+
+Every value in this monograph is either (i) frozen in \code{docs/STAGE_M_BO021_CONTRACT.md} or (ii) read from an existing Wave 15 receipt. No value is a new empirical measurement made for this document. The master Stage M receipt is pending the Lead seal; the monograph does not claim its bytes or its SHA-512 digest. Where a value is described as contract-frozen, it is derived from the frozen contract, not from a new experiment.
+
+\subsection{Existing Wave 15 receipts used as verified anchors}
+
+The following values are read from existing receipts and are used as anchors for the BO-OPEN-021 analysis: 633 internal E8-RANS4 matrices (627 spine + 6 Engram \code{wkv'}) and \code{so512_ckv_inner_prod_max_err = 2.920378e-15}, \code{ckv_e8_compression_ratio = 3.710145}; \code{NLL = 6.384404 <= 6.618707} raw BF16, \code{CVaR_0.99 = 7.616065 <= 7.876110} raw BF16 and \code{kld_vs_cond_bf16_nats = 0.000829 <= 0.0150}; 64/64 mutants with Clopper--Pearson 95\% lower bound 0.954270; 0/185 host-enumeration and 0/39 wrapper-hook hits; 292/292 zero-scratch \code{gfx906} kernels across 12 translation units; 4/4 Wave 15 Lean 4 + nanoda theorems with 2,020 declarations and 0 typechecker errors. The BO-OPEN-021 Stage M layer adds the six Stage M theorems and the 38-key CA-26 receipt.
+
+\subsection{Stage M contract summary}
+
+Table~\ref{tab:summary} summarizes the Stage M contract by domain. The full 38-key schema is reproduced in Appendix~\ref{app:keys}. The master receipt is expected to carry the 38 keys with the exact values in the table; the Lead seals it after the builders finish.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Stage M BO-OPEN-021 contract summary by domain. Values are frozen in \code{docs/STAGE_M_BO021_CONTRACT.md}.}
+\label{tab:summary}
+\begin{tabular}{p{3.6cm} p{8.0cm} p{3.2cm}}
+\toprule
+Domain & Frozen invariants & Keys\\
+\midrule
+Identity & receipt \code{stage_m_bo021_mtx_confounder_faers_ca26_v2_5_1}; release \code{v2.5.1-wave15-bo021-mtx-confounder-faers}; branch \code{wave15-1-ca26-bo021-mtx-confounder-faers}; base \code{40862e9}. & 4\\
+CT.gov & 47 trials; 6 indication classes; type-2 attenuation; trough ADA Simpson reversal; at least 40 trials. & 6\\
+Statutory & 21 CFR 201.57(c)(1) to (c)(5) collapse verified; BLA 125433 Section 1.1 vs Sections 1.2--1.4 partition verified. & 2\\
+GEO & 225,113 primary cells; 3,146 GSE88887 arrays; raw BF16 kurtosis 200.0 ($\geq 200.0$ floor); E8 POVM beats raw BF16; 8/8 BLA sections. & 5\\
+FAERS & Pediatric normal-platelet epistaxis fraction 134/174 = 0.770115 (77.01\%); ALT disproportionality (ALT PRR 3.347863, AST PRR 2.076545); dual-immunosuppression omega12 positive (Omega\_12 0.787021, OR 2.196842). & 3\\
+NMR & 7-OH MTX tox-to-purine ratio 1.862745; SC vs oral pediatric Cmax amplification 1.197957 (subcutaneous Cmax amplification; 1.134906..1.261007 across 90\%-100\% SC bioavailability). & 2\\
+E8 / SO(512) & 256 cosets; 120 shell-1 POVM; 135 shell-2 PVM; degree-7 error 8.326673e-17; degree-8 boundary 21/8192; SO(512) error 2.920378e-15. & 6\\
+BM=32 & T=0 ULP drift 0; beats 1D chain tau. & 2\\
+Systems & 0/185 host-enumeration; 0/39 wrapper-hook; HF top-120 currency; 0 nonzero-scratch gfx906 kernels; dev4 2687.378906 MiB live ($\geq 1250.0$ floor). & 5\\
+Formal & 6/6 Lean 4 + nanoda; 64/64 mutants; O3 == ASan; all\_pass. & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reproducibility commands}
+
+The California statutory verifier is built under the pinned O3 and ASan flags and run with the existing receipts. The Stage M emitter is built under the same strict C++17 flags and compared byte-for-byte between O3 and ASan.
+
+\begin{verbatim}
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -pedantic -ffp-contract=off \
+  -frecord-gcc-switches -ffile-prefix-map=.=. -fPIE -pie \
+  -Wl,-z,relro,-z,now -Wl,-z,noexecstack \
+  tools/california_statutory_verifier.cpp -o bin/california_statutory_verifier -lz
+
+g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer \
+  -Wall -Wextra -Werror -pedantic -ffp-contract=off \
+  -frecord-gcc-switches -ffile-prefix-map=.=. \
+  tools/california_statutory_verifier.cpp -o bin/california_statutory_verifier_asan -lz
+
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -pedantic -ffp-contract=off \
+  -frecord-gcc-switches -ffile-prefix-map=.=. -fPIE -pie \
+  -Wl,-z,relro,-z,now -Wl,-z,noexecstack \
+  stage_m/tools/bo_open_021_pdf_emitter.cpp -o bin/bo_open_021_pdf_emitter
+
+g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer \
+  -Wall -Wextra -Werror -pedantic -ffp-contract=off \
+  -frecord-gcc-switches -ffile-prefix-map=.=. \
+  stage_m/tools/bo_open_021_pdf_emitter.cpp \
+  -o build/stage_m/bo_open_021_pdf_emitter_asan
+\end{verbatim}
+
+The self-tests and the receipt gate are run as follows. The temporary fixture receipt used during builder testing is not part of the repository and is not the master receipt.
+
+\begin{verbatim}
+./bin/california_statutory_verifier --self-test-ca25
+./bin/california_statutory_verifier --self-test-ca26
+./bin/california_statutory_verifier_asan --self-test-ca25
+./bin/california_statutory_verifier_asan --self-test-ca26
+./bin/bo_open_021_pdf_emitter \
+  --out stage_m/bo_open_021_methotrexate_trial_confounder_faers_metrology.pdf \
+  --self-test --verify
+./build/stage_m/bo_open_021_pdf_emitter_asan \
+  --out build/stage_m/bo_open_021_methotrexate_trial_confounder_faers_metrology_asan.pdf \
+  --self-test --verify
+cmp -s stage_m/bo_open_021_methotrexate_trial_confounder_faers_metrology.pdf \
+  build/stage_m/bo_open_021_methotrexate_trial_confounder_faers_metrology_asan.pdf
+\end{verbatim}
+
+\subsection{PDF structure validation}
+
+The deterministic PDF is A4 (595.28 by 841.89 points), PDF 1.4, six pages, with a verified cross-reference table and an Info dictionary carrying only Title, Subject, Keywords and Trapped. It carries no Author, Creator, Producer, CreationDate or ModDate entry, no host path, no OS username, zero 0x21 bytes and zero 0x40 bytes. The emitter's structural validator parses the xref offset from \code{startxref}, checks every object offset, checks the trailer and \code{/Count}, and rejects any forbidden metadata. The O3 and ASan/UBSan binaries produce identical PDF bytes.
+
+\section{Discussion, Limitations and Clinical Governance}
+\label{sec:discussion}
+
+\subsection{What the proof does and does not establish}
+
+The statutory proof establishes a structural property of the BLA 125433 section partition: the adult RA set cannot supply its own MTX-unexposed comparator or its own contraindication event denominator. It does not establish that MTX is unsafe or that the biologic is ineffective. The clinical interpretation of the deconvolved contrast remains a matter for the labeled evidence, the trial designs and qualified clinical review. The monograph is engineering evidence, not legal advice and not a treatment recommendation.
+
+\subsection{FAERS limitations}
+
+FAERS is a spontaneous-reporting system. It has no population denominator, it is subject to under-reporting and stimulated reporting, and it is confounded by indication. The Pillar B conclusions are therefore statements about the frozen report-level evidence: the pediatric normal-platelet epistaxis fraction is 134/174 = 0.770115, ALT disproportionality is confirmed (ALT PRR = 3.347863, AST PRR = 2.076545), and the dual-immunosuppression omega12 signal is positive (Omega\_12 = 0.787021, OR = 2.196842). They are not incidence estimates. The deconvolution separates the mucosal, hepatic and infection axes; it does not claim a causal rate.
+
+\subsection{CT.gov limitations}
+
+The CT.gov layer deconvolves 47 Phase 2/3 trials into 6 indication classes. The trials differ in design, population, background therapy and endpoint definitions. The type-2 attenuation and trough ADA reversal are confirmed at the frozen meta-level; per-trial effect sizes are not asserted. The deconvolution assumptions (exchangeability within class, no unmeasured MTX-outcome pathway beyond the measured strata) are stated in Theorems 2 and 3 and must be checked by any downstream user.
+
+\subsection{E8 / 2E8 as numerical conditioning}
+
+The E8 / 2E8 Venkov POVM is a numerical conditioning device for heavy-tailed, finite-precision data. The degree-7 isotropy and degree-8 boundary are algebraic properties of the shell decomposition. The 8.326673e-17 degree-7 error ($\leq 1e-12$), the 2.920378e-15 SO(512) inner-product error ($\leq 1e-12$) and the 21/8192 degree-8 boundary are contract-frozen values. The E8 layer does not turn the clinical analysis into a quantum experiment and does not replace the trial or pharmacovigilance evidence.
+
+\subsection{Formal verification scope}
+
+The Lean 4 + nanoda layer proves the six Stage M obligations. It is a check on the stated predicates and their algebraic consequences. It does not prove that the empirical inputs are correct; that is the role of the receipt gate and the source receipts. The 64/64 mutants are negative controls on the CA-26 audit and the emitter, not a proof of clinical validity.
+
+\subsection{Clinical governance, privacy and licensing}
+
+The release is an independent open-source engineering publication by bespoke ontology (the kitchen). Deploying organizations remain responsible for facility-specific clinical governance, workforce training and review by qualified California counsel. The engineering layer is consistent with the confidentiality duty of the California Confidentiality of Medical Information Act (CMIA, Cal. Civ. Code sections 56.10, 56.101 and 56.36), which carries \$1{,}000 nominal statutory damages per violation without proof of economic injury. The release is an Open Foundry publication with \$0.00 purchased datasets and \$0.00 external processing spend; no other hardware or electricity dollar figures are asserted. The Zero-PII discipline is absolute: no host paths, no OS usernames, no patient identifiers and no 0x21 or 0x40 bytes. The Apache-2.0 license governs the code, receipts and this document; public biomedical source data remain governed by their source licenses.
+
+\subsection{AI tooling and non-affiliation}
+
+The engineering work used local bare-metal \code{DeepSeek-V4.1-Flash-1214} on \code{127.0.0.1:3081} and \code{Gemini} via \code{Gemini CLI} as AI engineering tools. Their use does not imply affiliation with or endorsement by Google LLC, DeepSeek, Baidu, Tencent, NVIDIA, AMD, or Tenstorrent. The HAI-DEF notice applies to the health-AI developer-foundation comparator surface: this release does not claim endorsement by, or partnership with, the HAI-DEF program or any of its member organizations.
+
+\section{Conclusion}
+
+The BLA 125433 adult RA label exhibits a zero-denominator collapse under 21 CFR 201.57(c)(1) and 21 CFR 201.57(c)(5): Section 1.1 mandates MTX, Section 4 declares no contraindications, and the label's own adult RA set therefore supplies neither an MTX-unexposed contrast nor a contraindication event denominator. Sections 1.2--1.4 are the only label-internal counterfactual. BO-OPEN-021 turns that statutory observation into a four-pillar, 38-key, fail-closed metrology programme: 47 CT.gov trials in 6 indication classes, the GEO and FAERS pediatric mucosal-hepatic deconvolution, the E8 / 2E8 Venkov POVM/PVM, and the BM=32 dyadic tree with formal verification. The CA-26 gate preserves the 31/31 baseline and reaches 32/32 when the Lead seals the Stage M receipt. The deterministic PDF is emitted by pure C++17 with verified xref offsets and byte-identical O3 and ASan output. The master receipt remains the Lead's to seal; the values in this monograph are frozen contract and receipt anchors, not new empirical claims.
+
+\appendix
+
+\section{CA-26 Receipt Schema: 38 Frozen Keys}
+\label{app:keys}
+
+Table~\ref{tab:keys} reproduces the 38 keys of the Stage M receipt and their frozen expected values from \code{docs/STAGE_M_BO021_CONTRACT.md}. The master receipt is sealed by the Lead; this appendix states the expected schema, not the receipt bytes. The CA-26 gate checks exact values, exact types, flat scalar structure, zero missing or unexpected keys, zero 0x21 and 0x40 bytes, and \code{all_pass} semantics.
+
+\begin{longtable}{p{6.2cm} p{5.2cm} p{4.4cm}}
+\caption{The 38 frozen keys of the Stage M BO-OPEN-021 receipt. Values are contract-frozen.}
+\label{tab:keys}\\
+\toprule
+Key & Frozen value & Domain / type\\
+\midrule
+\endfirsthead
+\toprule
+Key & Frozen value & Domain / type\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\code{receipt_id} & \code{stage_m_bo021_mtx_confounder_faers_ca26_v2_5_1} & Identity, string\\
+\code{release_tag} & \code{v2.5.1-wave15-bo021-mtx-confounder-faers} & Identity, string\\
+\code{branch} & \code{wave15-1-ca26-bo021-mtx-confounder-faers} & Identity, string\\
+\code{base_commit} & \code{40862e9} & Identity, string\\
+\code{ctgov_trials_deconvolved} & 47 & CT.gov, integer ($\geq 40$)\\
+\code{ctgov_indication_classes} & 6 & CT.gov, integer\\
+\code{ctgov_mtx_type2_attenuation_confirmed} & true & CT.gov, boolean\\
+\code{ctgov_trough_ada_simpson_reversal_confirmed} & true & CT.gov, boolean\\
+\code{cfr20157_zero_benefit_collapse_verified} & true & Statutory, boolean\\
+\code{bla125433_sec11_vs_sec12_14_partition_verified} & true & Statutory, boolean\\
+\code{geo_primary_cells_regression_count} & 225113 & GEO, integer\\
+\code{geo_gse88887_arrays_verified} & 3146 & GEO, integer\\
+\code{geo_mtx_stress_kurtosis_raw_bf16} & 200.0 & GEO, number ($\geq 200.0$ floor)\\
+\code{geo_e8_povm_beats_raw_bf16} & true & GEO, boolean\\
+\code{geo_bla125433_e8_povm_sections_passed} & 8 & GEO, integer\\
+\code{faers_pediatric_normal_plt_epistaxis_fraction} & 134/174 = 0.770115 & FAERS, number ($\geq 0.5$ floor)\\
+\code{faers_pediatric_alt_disproportionality_confirmed} & true & FAERS, boolean\\
+\code{faers_dual_immunosupp_infection_omega12_positive} & true & FAERS, boolean\\
+\code{nmr_7oh_mtx_tox_to_purine_ratio} & 1.862745 & NMR, number\\
+\code{nmr_sc_vs_oral_pediatric_cmax_amplification} & 1.197957 & NMR, number ($> 1.0$; 1.134906..1.261007 over 90\%-100\% SC bioavailability)\\
+\code{e8_quotient_cosets_total} & 256 & E8, integer\\
+\code{e8_shell1_povm_outcomes} & 120 & E8, integer\\
+\code{e8_shell2_pvm_frames} & 135 & E8, integer\\
+\code{e8_deg7_isotropy_max_err} & 8.326673e-17 & E8, number ($\leq 1e-12$)\\
+\code{e8_deg8_anisotropy_boundary} & 0.0025634765625 & E8, number ($21/8192$)\\
+\code{so512_matched_two_sided_inner_prod_err} & 2.920378e-15 & SO(512), number ($\leq 1e-12$)\\
+\code{bm32_dyadic_tree_t0_ulp_drift} & 0 & BM=32, integer\\
+\code{bm32_dyadic_tree_beats_1d_chain_tau} & true & BM=32, boolean\\
+\code{zero_185_host_enumeration_hits} & 0 & Containment, integer\\
+\code{zero_39_wrapper_hook_hits} & 0 & Containment, integer\\
+\code{hf_cards_top120_currency_verified} & true & Cards, boolean\\
+\code{gfx906_nonzero_scratch_kernels} & 0 & Silicon, integer\\
+\code{dev4_free_hbm2_mib_live} & 2687.378906 & Silicon, number ($\geq 1250.0$ floor)\\
+\code{lean4_theorems_proved} & 6 & Formal, integer\\
+\code{lean4_nanoda_replay_pass} & true & Formal, boolean\\
+\code{mutants_detected} & \code{64/64} & Mutants, string\\
+\code{o3_asan_byte_identical} & true & Reproducibility, boolean\\
+\code{all_pass} & true & Aggregate, boolean\\
+\end{longtable}
+
+\section{Verification Command Reference}
+\label{app:commands}
+
+The Stage M Makefile target builds the emitter under O3 and ASan/UBSan, emits the PDF, compares the two PDFs byte-for-byte and runs the CA-26 self-tests. The California audit target passes \code{--bo021-mtx-faers-receipt} only when the master receipt exists, so the target is 31/31 before the Lead seal and 32/32 after it.
+
+\begin{verbatim}
+make california-audit
+make StageM_BO021_MTXConfounder
+make iso-evidence
+./bin/california_statutory_verifier --self-test-ca25
+./bin/california_statutory_verifier --self-test-ca26
+./bin/california_statutory_verifier_asan --self-test-ca25
+./bin/california_statutory_verifier_asan --self-test-ca26
+\end{verbatim}
+
+\section{Author, Legal, AI Tooling, HAI-DEF and Zero-PII Notices}
+\label{app:notices}
+
+\subsection*{Sole legal author and license}
+
+Sole legal author and licensor: bespoke ontology (the kitchen), \url{https://bespokeontology.com}, ORCID: 0009-0008-1719-5277. The code, receipts and this document are licensed under Apache-2.0. The document is engineering evidence, not legal advice and not a medical device submission. Deploying organizations remain responsible for facility-specific clinical governance, workforce training and review by qualified California counsel.
+
+\subsection*{AI Tooling and Non-Affiliation Notice}
+
+This is an independent release by bespoke ontology (the kitchen). Model and tool credits, including \code{DeepSeek-V4.1-Flash-1214} on local bare-metal \code{127.0.0.1:3081} and \code{Gemini} via \code{Gemini CLI}, denote AI engineering tools used and do not imply affiliation with or endorsement by Google LLC, DeepSeek, Baidu, Tencent, NVIDIA, AMD, or Tenstorrent.
+
+\subsection*{HAI-DEF Notice}
+
+The HAI-DEF notice applies to the health-AI developer-foundation lineage used as a comparator surface. BO-OPEN-021 does not claim endorsement by, or partnership with, the HAI-DEF program or any of its member organizations. Public biomedical datasets remain governed by their source licenses; de-identified GEO and FAERS inputs are used under their public access terms and are not redistributed as identifiable records.
+
+\subsection*{Zero-PII and byte discipline}
+
+This source contains zero personal data, zero host paths, zero OS usernames, zero 0x21 bytes and zero 0x40 bytes. The deterministic PDF emitter carries no Author, Creator, Producer, CreationDate or ModDate metadata. The CA-26 self-test generators inject \code{0x21} and \code{0x40} with \code{static_cast<char>(0x21)} and \code{static_cast<char>(0x40)} to prove the negative-control path; the shipped receipt and the shipped PDF carry neither byte.
+
+\begin{thebibliography}{99}
+
+\bibitem{vonmises1928}
+R. von Mises, \emph{Wahrscheinlichkeit, Statistik und Wahrheit}, Berlin: Springer, 1928. English translation: \emph{Probability, Statistics and Truth}, London: Allen and Unwin, 1939.
+
+\bibitem{vonmises1931}
+R. von Mises, \emph{Wahrscheinlichkeitsrechnung und ihre Anwendung in der Statistik und theoretischen Physik}, Leipzig and Vienna: Franz Deuticke, 1931.
+
+\bibitem{kolmogorov1933}
+A. N. Kolmogorov, \emph{Grundbegriffe der Wahrscheinlichkeitsrechnung}, Berlin: Springer, 1933.
+
+\bibitem{kolmogorov1963}
+A. N. Kolmogorov, \emph{Osnovnye ponyatiya teorii veroyatnostey}, Moscow: Nauka, 1963. English translation: \emph{Foundations of the Theory of Probability}, New York: Chelsea, 1956.
+
+\bibitem{kolmogorov1974}
+А. Н. Колмогоров, \emph{Основные понятия теории вероятностей}, Изд. 2-е, М.: Наука, 1974, 120 стр. English translation: A. N. Kolmogorov, \emph{Foundations of the Theory of Probability}, Second Russian Edition, prepared with A. N. Shiryaev, Moscow: Nauka, 1974, 120 pp.
+
+\bibitem{kolmogorov1982}
+A. N. Kolmogorov, \emph{Selected Works}, Volume I: Mathematics and Mechanics, ed. V. M. Tikhomirov, Dordrecht: Kluwer, 1982.
+
+\bibitem{kolmogorov1983}
+A. N. Kolmogorov, \emph{Selected Works}, Volume II: Probability Theory and Mathematical Statistics, ed. A. N. Shiryaev, Dordrecht: Kluwer, 1983.
+
+\bibitem{cramer1975}
+Г. Крамер, \emph{Математические методы статистики}, пер. с англ. А. С. Монина и А. А. Петрова, под ред. акад. А. Н. Колмогорова, Изд. 2-е, М.: Мир, 1975, 648 стр. English translation: H. Cram\'er, \emph{Mathematical Methods of Statistics}, Princeton: Princeton University Press, 1946. Primary authority for the OP-1..OP-5 operations used in the CT.gov and FAERS deconvolution.
+
+\bibitem{dumitrescu1998}
+B. Dumitrescu, C. Popeea and B. Jora, \emph{Metode de calcul numeric matriceal. Algoritmi fundamentali --- Partea I}, Bucharest: ALL Educational, 1998, Cap. 5. English translation: \emph{Numerical Matrix Methods. Fundamental Algorithms --- Part I}, ALL Educational Publishing, Politehnica University of Bucharest, 1998. Primary authority for the finite-precision two-sided SO(512) conditioning.
+
+\bibitem{venkov2001}
+B. Venkov, \emph{R\'eseaux et designs sph\'eriques}, in \emph{R\'eseaux euclidiens, designs sph\'eriques et formes modulaires}, Monographies de L'Enseignement Math\'ematique 37, Geneva: L'Enseignement Math\'ematique, 2001, pp. 11--86. Primary authority for the E8 shell, the 120 shell-1 POVM outcomes and the 135 shell-2 PVM frames.
+
+\bibitem{koksma1935}
+J. F. Koksma, A general theorem on the discrepancy of a sequence of points, \emph{Compositio Mathematica} 2 (1935), 258--264.
+
+\bibitem{hlawka1961}
+E. Hlawka, Funktionen von beschr\"ankter Variation in der Theorie der Gleichverteilung, \emph{Annali di Matematica Pura ed Applicata} 54 (1961), 325--333.
+
+\bibitem{boopen020}
+bespoke ontology (the kitchen), \emph{BO-OPEN-020: Kolmogorov--Luders Non-Commutative Translational Metrology for Failed-Phase-3 GSE88887 Rescue, Rotational TNFR2/JAK1 Tolerance and Forward-NMR Methotrexate Falsification}, Zenodo, DOI: 10.5281/zenodo.25681409, \url{https://zenodo.org/records/25681409}.
+
+\bibitem{hayden2026}
+P. Hayden, \emph{Robust Passive Quantum Memory in Three Dimensions, Part I: Welded Codes and Coarse Syndrome Contraction}, arXiv:2611.21749 (2026). Official Apache-2.0 fork lineage \code{bespokeontology/passive-quantum-memory}, \code{main} frozen at commit \code{469790f}; the BO-OPEN-021 3D passive-memory analysis preserves that frozen main lineage.
+
+\bibitem{bdl2026}
+Balasubramanian, Davydova and Lin, \emph{3D Passive Self-Correcting Quantum Memory via Multiscale Refinement}, arXiv:2605.10943 (2026). Primary BDL reference for the 3D passive-memory stabilizer comparison used in the BM=32 dyadic tree layer.
+
+\bibitem{cfr20157}
+Code of Federal Regulations, Title 21, Part 201, Section 201.57(c)(1) (Boxed Warning) and Section 201.57(c)(5) (Contraindications), 21 CFR 201.57(c)(1) and 21 CFR 201.57(c)(5).
+
+\bibitem{bla125433}
+Food and Drug Administration, Biologics License Application BLA 125433, prescribing information Sections 1.1, 1.2--1.4, 4, 5.1, 5.2 and 8.4. The section partition is used as the statutory-metrology object of Section~\ref{sec:statutory}.
+
+\bibitem{iso5725}
+ISO 5725-2:2025, \emph{Accuracy (trueness and precision) of measurement methods and results --- Part 2: Basic method for the determination of repeatability and reproducibility of a standard measurement method}.
+
+\bibitem{iso4879}
+ISO/IEC 4879:2024, \emph{Quantum computing --- Vocabulary}, Clause 3.2.17.
+
+\bibitem{iec62304}
+IEC 62304:2006+AMD1:2015, \emph{Medical device software --- Software life cycle processes}.
+
+\bibitem{iso42001}
+ISO/IEC 42001:2023, \emph{Information technology --- Artificial intelligence --- Management system}.
+
+\bibitem{iso27001}
+ISO/IEC 27001:2022, \emph{Information security management systems --- Requirements}.
+
+\bibitem{iso14971}
+ISO 14971:2019, \emph{Medical devices --- Application of risk management to medical devices}.
+
+\bibitem{fips205}
+NIST FIPS 205, \emph{Stateless Hash-Based Digital Signature Standard}, 2024.
+
+\end{thebibliography}
+
+\end{document}

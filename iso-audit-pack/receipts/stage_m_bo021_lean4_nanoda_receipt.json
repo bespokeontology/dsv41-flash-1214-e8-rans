@@ -1,0 +1,32 @@
+{
+  "schema_version": "wave15_1_bo021_lean4_nanoda_ca26_v2_5_1",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "independent_verifier": "nanoda_bin",
+  "challenge_file": "stage_m/formal/StageM_BO021_MTXConfounder/Challenge.lean",
+  "challenge_lines": 250,
+  "challenge_sha256": "bac8ea52dec6902700cad06353c693538ecbe3e6543c01a4c0f18181afb40866",
+  "solution_file": "stage_m/formal/StageM_BO021_MTXConfounder/Solution.lean",
+  "solution_lines": 163,
+  "solution_sha256": "b4a586152315d6a6e4dbd9edd4ef2b6f5c053780e55a83b529ead024f05595b3",
+  "export_file": "stage_m/formal/StageM_BO021_MTXConfounder/StageM_BO021_MTXConfounder.export",
+  "export_bytes": 4661644,
+  "export_sha256": "eb59507d595a11a45652ed9a96b984cfc34613655cdb2608bcf083288c5aabb2",
+  "export_bang_bytes": 0,
+  "export_at_bytes": 0,
+  "export_sorry_ax_hits": 0,
+  "nanoda_config_file": "stage_m/formal/StageM_BO021_MTXConfounder/nanoda_bo021.json",
+  "nanoda_config_sha256": "15e444a9694659edb35cfbf231ad93678517999fb9187832cfd04a5154167117",
+  "nanoda_declarations_checked": 1631,
+  "nanoda_replay_elapsed_ms": 256,
+  "theorems_proved": 6,
+  "theorems": [
+    "thm_kdl_background_mtx_type2_attenuation",
+    "thm_trough_conditioned_ada_simpson_reversal",
+    "thm_active_toxicity_unblinding_vas_divergence",
+    "thm_normal_platelet_mucosal_epistaxis_hazard",
+    "thm_cfr20157_boxed_warning_zero_benefit_contraindication_collapse",
+    "thm_bo021_vmk_e8_povm_clinical_case_bridge"
+  ],
+  "nanoda_independent_replay_pass": true,
+  "all_pass": true
+}

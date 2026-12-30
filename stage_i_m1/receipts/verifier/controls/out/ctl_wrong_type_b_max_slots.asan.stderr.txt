@@ -1,0 +1,2 @@
+[CA-STAGE-I-M1-FAIL] b_max_slots_eq_8: b_max_slots=not-a-number
+[CA-STAGE-I-M1-FAIL] receipt=stage_i_m1/receipts/verifier/controls/ctl_wrong_type_b_max_slots.json status=failed_conditions

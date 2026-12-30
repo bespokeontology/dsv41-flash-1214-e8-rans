@@ -1,0 +1,6 @@
+timing_schema=wave14.lilly-kdl-rescue.timing.v1
+series_parse_seconds=0.000079
+kdl_compute_seconds=47.028095
+btla_hla_seconds=0.001145
+mutants_seconds=0.002576
+total_seconds=47.033373

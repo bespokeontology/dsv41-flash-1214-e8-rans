@@ -1,0 +1,1 @@
+[E8-RANS4-SELFTEST] PASS overlay=<workspace>/stage_g1_dsv41_e8_rans4_overlay.safetensors head_rows=256 d_in=5120 rank=38 shell_norm_sq=162 words=299173 rows_out=16 gpu_repeat_bit_diffs=0 nan_inf=0 host_max_abs_diff=4.76837e-06

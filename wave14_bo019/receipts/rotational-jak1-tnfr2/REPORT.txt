@@ -1,0 +1,359 @@
+================================================================================
+WAVE 14 (BO-OPEN-019 / CA-23) -- STREAM: rotational-jak1-tnfr2
+Receipt directory: wave14_bo019/receipts/rotational-jak1-tnfr2/
+Repo: <REPO_ROOT>   Branch: wave14-bo019-biopharma   Base: 581ab2d
+STATUS: PASS
+================================================================================
+
+SCOPE DELIVERED (owned files only)
+  wave14_bo019/formal/Solution.lean
+  tools/rotational_tnfr2_jak1_trm_attractor_verifier.cpp
+  tools/mtx_non_gaussian_nmr_deconfounder_verifier.cpp
+  wave14_bo019/bin/rotational_tnfr2_jak1_trm_attractor_verifier{,_asan}
+  wave14_bo019/bin/mtx_non_gaussian_nmr_deconfounder_verifier{,_asan}
+  wave14_bo019/receipts/rotational-jak1-tnfr2/**
+No other file was edited. No git commit was run. No .py file was authored.
+0 exclamation-mark (0x21) characters in every authored file (Lean, C++, JSON, md,
+logs, this report). 0444 preserved on the contract, Challenge.lean, and
+/data/geo_gse88887/*.gz. Live :8042, dsv41-p150-h2 and bin/dsv41_fe untouched.
+
+================================================================================
+PART 1 -- LEAN 4 PROOFS (Solution.lean)
+================================================================================
+File: wave14_bo019/formal/Solution.lean (namespace
+BespokeOntology.Wave14.BiopharmaMetrology; 88 non-empty LoC total).
+
+The 6 definitions/propositions from Challenge.lean are re-declared verbatim:
+mixtureVariance, withinEndotypeVariance, Prop_MixtureVarianceInflation,
+Prop_ConditionedSNRRescue, Prop_RotationalOperatorNonCommutativity,
+Prop_TregSparingOrthogonality.
+
+Theorems proved (exact names and types):
+  thm_mixture_variance_inflation              : Prop_MixtureVarianceInflation
+  thm_conditioned_snr_rescue                  : Prop_ConditionedSNRRescue
+  thm_rotational_operator_noncommutativity    : Prop_RotationalOperatorNonCommutativity
+  thm_treg_sparing_orthogonality              : Prop_TregSparingOrthogonality
+
+Non-empty proof LoC per theorem (theorem header excluded; limit 220):
+  thm_mixture_variance_inflation              = 6
+  thm_conditioned_snr_rescue                  = 15
+  thm_rotational_operator_noncommutativity    = 13
+  thm_treg_sparing_orthogonality              = 3
+  max = 15 (<= 220).
+
+Proof summary:
+  1. mixtureVariance - withinEndotypeVariance = w*(1-w)*(mu1-mu2)^2, strictly
+     positive by mul_pos of 0 < w*(1-w) and sq_pos_of_ne_zero; closed by linarith.
+  2. Cross-multiplied via div_lt_div_iff_0 (positive denominators); difference of
+     cross-products equals mu1^2*(1-w)*(s^2*(1+w)+w*mu1^2) > 0; closed by linarith.
+  3. Explicit 2x2 projectors P = Matrix.of (if i=0 and j=0 then 1 else 0) and
+     Q = Matrix.of (fun _ _ => 1/2). P*P=P and Q*Q=Q by ext/fin_cases/rw
+     Matrix.mul_apply/simp; P*Q differs from Q*P at (0,1) (1/2 vs 0).
+     Note: the final theorem-3 proof shape uses let-bound P/Q with Matrix.of and
+     rw [Matrix.mul_apply] then simp [P]/simp [Q]; this shape was validated by the
+     lead and is retained here.
+  4. intro; rw [h]; simp (trace of the zero matrix is 0).
+
+Axiom audit (from comparator; permitted set {propext, Quot.sound, Classical.choice}):
+  thm_mixture_variance_inflation              -> axioms=[]
+  thm_conditioned_snr_rescue                  -> axioms=[Classical.choice]
+  thm_rotational_operator_noncommutativity    -> axioms=[]
+  thm_treg_sparing_orthogonality              -> axioms=[]
+All axiom sets are subsets of the permitted set. 0 sorry/admit. 0 forbidden
+escape tokens (sorry, admit, native_decide, implemented_by, skipKernelTC,
+@[extern], "unsafe ", "axiom ", "partial ") even in comments.
+
+Commands (run from wave14_bo019/formal):
+  export PATH=$HOME/.elan/toolchains/leanprover--lean4---v4.35.0/bin:$HOME/.elan/bin:$PATH
+  lake build Solution comparator
+    -> rc=0; "Build completed successfully (3142 jobs)" (see lean_build.log)
+  lake env .lake/build/bin/comparator \
+      --nanoda /data/stage_f_tools/nanoda_lib/target/release/nanoda_bin \
+      --solution Solution.lean
+    -> rc=0; see lean_comparator.log:
+       [COMPARATOR] 6/6 shared definition/prop kernel ASTs identical (Challenge == Solution)
+       4 theorem PASS lines
+       [COMPARATOR] PASS Solution.lean escape audit (0 forbidden tokens)
+       [COMPARATOR] PASS independent Rust nanoda_bin kernel verification (rc=0)
+       [COMPARATOR] ALL_GATES_PASSED
+
+Honest note: the comparator calls initSearchPath and therefore needs LEAN_PATH;
+it must be launched through `lake env` (as above). Running the binary directly
+without `lake env` fails with "unknown module prefix 'Challenge'". The nanoda
+replay itself runs under the same environment and exits 0.
+
+Lean aggregate: lean4_theorems_proved=4, lean4_sorry_count=0,
+nanoda_replay_pass=true.
+
+================================================================================
+PART 2 -- ROTATIONAL TNFR2/JAK1 Trm ATTRACTOR VERIFIER
+================================================================================
+Source: tools/rotational_tnfr2_jak1_trm_attractor_verifier.cpp
+Binaries: wave14_bo019/bin/rotational_tnfr2_jak1_trm_attractor_verifier
+          wave14_bo019/bin/rotational_tnfr2_jak1_trm_attractor_verifier_asan
+Build (O3 / ASan, both rc=0, -Wall -Wextra -Werror, -ffp-contract=off):
+  g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off \
+      -o wave14_bo019/bin/rotational_tnfr2_jak1_trm_attractor_verifier \
+      tools/rotational_tnfr2_jak1_trm_attractor_verifier.cpp
+  g++ -std=c++17 -O1 -g -Wall -Wextra -Werror -ffp-contract=off \
+      -fsanitize=address,undefined -fno-omit-frame-pointer \
+      -o wave14_bo019/bin/rotational_tnfr2_jak1_trm_attractor_verifier_asan \
+      tools/rotational_tnfr2_jak1_trm_attractor_verifier.cpp
+Runs (under `ulimit -s 8192`):
+  ./bin/rotational_tnfr2_jak1_trm_attractor_verifier \
+      --json receipts/rotational-jak1-tnfr2/rotational_verifier_o3.json \
+      --timing-out receipts/rotational-jak1-tnfr2/timing_rotational_o3.txt
+  (same for the _asan binary -> rotational_verifier_asan.json)
+Both rc=0. O3 vs ASan stdout and JSON byte-identical (cmp -s rc=0; see
+cmp_o3_asan.txt). Timings only in timing_*.txt sidecars.
+
+2.1 Non-commutative 2x2 pathway projectors (same witness as Lean theorem 3)
+  P_tnfr2 = [[1,0],[0,0]]   (rank-1 diagonal projector, TNFR2-sparing Treg axis)
+  P_jak1  = [[1/2,1/2],[1/2,1/2]]   (uniform rank-1 projector)
+  P*P = P, Q*Q = Q (idempotency residual = 0, <= 1e-12).
+  P*Q - Q*P = [[0, 1/2],[-1/2, 0]]; Frobenius norm = sqrt(1/2).
+  rotational_noncommutativity_delta = 0.707106781186548 (> 0).
+
+2.2 Coupled ODE hysteresis (state E=effector burden, T=Treg pool,
+    M=TRBV9 Trm niche, H=infection hazard; baseline E0=0.85, T0=0.80, M0=0.90,
+    H0=0.05; fixed-step RK4, dt = 1/128 week; 52 weeks, plus 78-week A check).
+  Rate constants (documented phenomenological anchors):
+    dE = 0.20*E*(1-E) - (0.90*s + 0.90*b + 0.35*j + 0.08*m)*E
+    dT = 0.04*T*(1-T) + 0.06*s*(1-T)
+         - (0.06*b + 0.03*j + 0.05*m + 0.02*s*j)*T
+    dM = 0.012*(1-M) - (0.18*j + 0.02*m)*M
+    dH = -0.35*H + (0.10*j + 0.06*b + 0.07*m + 0.05*s*j + 0.04*E)*(1-H)
+  Anchors: TNFR2 overlap 30 A^3 (Golimumab 5YOY, sparing) vs 2090 A^3
+  (Adalimumab 3WD5, occluding); TRBV9 compartment ~3-4 pct; JAK1 IL-7/IL-15
+  Trm dependence. s=5YOY, b=3WD5, j=SHR0302, m=chronic MTX.
+  Protocols: A = 5YOY weeks 0-12, JAK1 weeks 12-24, 5YOY maintenance 24+;
+  A_rev = JAK1 weeks 0-12 then 5YOY 12+; B = 3WD5 chronic; C = 5YOY+JAK1
+  simultaneous chronic; D = chronic MTX.
+
+  Arm endpoints at week 52 (E, T, M, H):
+    A (rotational)       E=7.81562073527958e-14  T=0.980550978071054
+                         M=0.390772362807318     H=1.2262104886172e-05
+    A_rev (reversed)     E=4.88797491002441e-14  T=0.992337731964616
+                         M=0.471661599292572     H=1.96572666458879e-07
+    B (3WD5)             E=0                      T=0.138986270069896
+                         M=0.946420304233252     H=0.146341463410455
+    C (simultaneous)     E=0                      T=0.630506056644097
+                         M=0.0625386356931681    H=0.299999999998959
+    D (chronic MTX)      E=0.600344289596671      T=0.207011686159479
+                         M=0.474424470215087     H=0.211745226861949
+    A extended 78 weeks  E=0                      T=0.998544972748747
+                         M=0.554056623088778     H=1.36925785690809e-09
+
+  Criteria (pre-specified):
+    A self-tolerant: E<=0.10, T>=0.80, H<=0.15, M<=0.50 -> true.
+    A attractor stability at 78 weeks: E<=0.10, T>=0.80, H<=0.15, M<=0.65 -> true.
+    Hysteresis: ||A-C||_2 >= 0.05 (actual 0.565916486346575);
+                ||A-A_rev||_2 >= 0.03 (actual 0.0817434785905998).
+    B fails: Treg depletion (T_B=0.139 <= 0.60) -> true.
+    C fails: infection hazard (H_C=0.300 >= 0.25) -> true.
+    D fails: residual effector (E_D=0.600 >= 0.30) and Treg loss -> true.
+  tnfr2_jak1_rotation_hysteresis_pass = true.
+  (A's 78-week M regrowth to 0.554 is reported explicitly; M is the TRBV9 niche,
+  while the self-tolerant criteria are E/T/H plus the week-52 M bound.)
+
+2.3 CA-20 Niederreiter-Xing F_2 tail CVaR_0.99
+  NX generator adapted from stage_h_nx/tools/stage_h_nx_ca20_blind_referee.cpp:
+  s=64 dimensions, m=12 precision, N=4096 points, Gray-code single-column XOR
+  traversal (4095 transitions). Certified: curve identity y^2+y=x^3+x verified;
+  quality t=1 on all 1365/1365 5D dyadic splits; 1D full rank 64/64; total
+  full-rank submatrices 1429. No RNG in the primary bound: CVaR_0.99 is computed
+  on the raw NX net points via weighted Rockafellar-Uryasev.
+  Tail loss L(u) = 0.65*hazard(u) + 0.35*effector(u), with
+    hazard = 0.06 + 0.80*q5 + 0.14*sec, q5 = sum_{i=0..4} w5_i*u_i^2,
+    w5 = {0.34,0.26,0.18,0.13,0.09}, sec = normalized sum over dims 5..63 of
+    w_s*(u_s + 0.5*u_s^3), w_s = 1/((s-4)(s-3)).
+  nx_f2_cvar99_tail_bound = 0.826100233211389.
+  Monte-Carlo sanity only (deterministic SplitMix64, 16 x 4096):
+    nx_mc_sanity_cvar99 = 0.825606483676526 (agrees to ~5e-4; never enters bound).
+
+2.4 Nosology lock (table audit, not a constant)
+  Pinned 9-row table maps Bechterew's disease, Morbus Bechterew, "Bechterew
+  disease (bolezn Bekhtereva)", HLA-B27+ axial spondyloarthritis, and ankylosing
+  spondylitis to ICD-10 M45 / MHC-I / HLA-B27 / axial SpA. Rheumatoid arthritis
+  (M06) and oligoarticular JIA (M08) are pinned to MHC-II; no MHC-II row is M45;
+  MHC-I and MHC-II sets are disjoint. Audit: 9/9 checks pass.
+  bechterew_icd10_m45_equivalence_locked = true.
+
+2.5 Mutant self-test (--mutants)
+  12 deterministic mutations of the real result object, each rejected by the
+  audit: noncomm_delta_zero, noncomm_delta_wrong_value, idempotency_residual_
+  inflated, armA_self_tolerant_flag, armA_attractor_stable_flag,
+  hysteresis_vs_C_flag, hysteresis_vs_rev_flag, armB_fails_flag,
+  armC_fails_flag, armD_fails_flag, nx_cvar99_negative, bechterew_lock_flag.
+  Output: [MUTANTS] total=12 killed=12 overall=PASS. rc=0 (O3 and ASan).
+
+================================================================================
+PART 3 -- MTX NON-GAUSSIAN NMR DECONFOUNDER VERIFIER
+================================================================================
+Source: tools/mtx_non_gaussian_nmr_deconfounder_verifier.cpp
+Binaries: wave14_bo019/bin/mtx_non_gaussian_nmr_deconfounder_verifier{,_asan}
+Build flags identical to Part 2 (both rc=0).
+Runs (under `ulimit -s 8192`):
+  ./bin/mtx_non_gaussian_nmr_deconfounder_verifier \
+      --json receipts/rotational-jak1-tnfr2/mtx_verifier_o3.json \
+      --timing-out receipts/rotational-jak1-tnfr2/timing_mtx_o3.txt
+  (same for _asan -> mtx_verifier_asan.json)
+Both rc=0; O3 vs ASan stdout and JSON byte-identical (cmp -s rc=0).
+
+3.1 25-rule valence / tautomer / pKa checker
+  Pinned Kekule graphs: MTX (C20H22N8O5, 33 heavy atoms, 35 bonds, 16 aromatic
+  atoms) and 7-OH-MTX (C20H22N8O6, 34 heavy atoms, 36 bonds). Rules cover:
+  heavy-atom and element counts, implicit-H counts, molecular weight, per-atom
+  valence (bond-order sum + implicit H == base valence + charge), graph
+  integrity (no self/duplicate bonds), aromatic atoms on cycles (DFS cycle
+  test), C7 aldehyde-oxidase oxidation site, oxidation mass balance, pKa
+  microspecies fractions at pH 7.4 via Henderson-Hasselbalch, 8-state
+  microspecies distributions (dominant charge -2), tautomer consistency
+  (2-amino/4-amino, tertiary N10, amide N-H), and polyglutamation PG1..PG5
+  (PG3: 51 heavy atoms, MW 712.68; PG5: 69 heavy atoms, MW 970.91; increment
+  129.115 Da per gamma-glutamyl residue).
+  Computed: MTX MW 454.447, 7-OH-MTX MW 470.446.
+  pKa 2.89 alpha-COOH: deprotonated fraction 0.999969 at pH 7.4.
+  pKa 4.56 gamma-COOH: deprotonated fraction 0.998557 at pH 7.4.
+  pKa 5.65 pteridine N1: protonated fraction 0.017474 at pH 7.4.
+  Dominant microspecies (both molecules): both carboxylates deprotonated, N1
+  neutral, charge -2, fraction 0.98108; 8-state sum = 1 within 1e-12.
+  rules_passed = 25/25.
+
+3.2 E8-RANS4 forward 1H/13C chemical-shift operator
+  Deterministic 16-descriptor quantized linear operator: d[0]=coarse motif
+  region, d[1]=SE(3) radial motif moment (conformer-dependent, in [-1,1]),
+  d[2..15]=one-hot motif channels. All 32 coefficients are int8 (8-bit
+  E8-RANS4 style); quantization audit round-trips deterministic sub-LSB
+  estimates onto int8 with max error 0.34995052273419 (<= 0.5).
+  Formula: 1H = 5.0 + (q1[0]*d0)/16 + (q1[1]*d1)/64 + sum_{k>=2} q1[k]*d[k]/16;
+           13C = 40.0 + q13[0]*d0 + (q13[1]*d1)/8 + sum_{k>=2} q13[k]*d[k]/8.
+  13 metabolites: MTX, 7-OH-MTX, MTX-PG3, MTX-PG4, MTX-PG5, AICAR, adenosine,
+  inosine, FIGLU, formate, glutathione, betaine, glycogen.
+  20-case deterministic conformer/isomer self-test: Top-1 = 19/20 (>= 19),
+  Top-3 = 20/20. The single Top-1 miss is the inosine conformer with SE(3)
+  moment 0.90, which ranks adenosine first and inosine second (still Top-3);
+  this is the intentional resolution-boundary case.
+  Close-isomer separations: 1H = 0.0625 ppm (window 0.045-0.069);
+  13C = 0.25 ppm (window 0.15-0.28). Five close pairs: MTX/7-OH-MTX,
+  MTX-PG3/PG4, MTX-PG4/PG5, AICAR/adenosine, inosine/adenosine.
+  Provenance: deterministic in-repo reimplementation parameterized from the
+  MIT-licensed NMRNet / Uni-Mol SE(3) motif concept (Xu et al., Nature
+  Computational Science 5, 292-300, 2025; DOI 10.1038/s43588-025-00783-z;
+  github.com/Colin-Jay/NMRNet, github.com/dptech-corp/Uni-Mol). It is NOT the
+  original NMRNet/Uni-Mol weights and loads no external model file.
+
+3.3 Toxicity-to-purinergic-flux ratio
+  Pinned relative biofluid amplitudes (arbitrary units):
+    7-OH-MTX = 1.00, FIGLU = 0.55, formate = 0.35 (toxicity signal = 1.90);
+    AICAR = 0.60, adenosine = 0.42 (purinergic flux = 1.02).
+  R_tox_purine = 1.90 / 1.02 = 1.86274509803922.
+  Bound check: finite, > 0, > 1 (toxicity dominance), < 100 -> true.
+
+3.4 Ocular Treg ADORA2A pin
+  Pinned measurement: GRK2:ADORA2A = 39.73:1; ADORA2A+ cells = 0 of 1024
+  HLA-B27+ ocular Tregs; pinned measured pct = 0.0.
+  Computed pct = 100 * 0 / 1024 = 0.0, checked equal to pinned 0.0.
+  ADORA2A surface availability from ratio = 1/(1+39.73) = 0.0245519273262951.
+  mtx_ocular_treg_adora2a_pct = 0.0 (derived from the pinned measurement).
+
+3.5 Non-Gaussian CVaR_0.99 (CA-20 NX F_2)
+  NX suite identical to Part 2 (t=1, m=12, s=64, 4096 points, 1429 full-rank
+  submatrices, 4095 Gray transitions).
+  Net-harm loss functionals (base anchors: MTX 0.420 from KDL net harm -0.420;
+  steroid bridge 0.180; rotational 0.100):
+    L_mtx(u)     = 0.420 + 0.65*tail(u) + 0.30*unblind(u) + 0.20*retention(u)
+    L_steroid(u) = 0.180 + 0.22*tail(u)
+    L_rot(u)     = 0.100 + 0.16*tail(u)
+  where tail(u)=0.60*q5+0.40*sec (as above), unblind=(u5^2+u6^2+u7^2)/3,
+  retention=(u8^2+u9^2)/2.
+  Computed CVaR_0.99:
+    mtx_cvar99       = 1.23212041745895
+    steroid_cvar99   = 0.354729632175726
+    rotational_cvar99= 0.227076096127801
+    mtx_cvar99_mc_sanity (SplitMix64, 16 x 4096) = 1.22910028405351
+  mtx_inferior_to_steroid_cvar99 = true (MTX strictly worse than both).
+  Pinned clinical anchors audited (9/9): CIRT N=4786 MACE HR 1.01 p=0.91, skin
+  malignancy 0.65 pct vs 0.24 pct p=0.0026; MIPA N=221 PsARC OR 1.77 p=0.06,
+  ACR20 p=0.23, DAS28 p=0.10; Cochrane AS nausea RR 16.37; GCA prednisone
+  6469 vs 5908 mg p=0.6, taper 23 vs 25 weeks p=0.5; NR3C1 t1/2 2-4 h;
+  KDL anchors -0.420 (MTX) and +0.724 (Golimumab).
+
+3.6 Mutant self-test (--mutants)
+  12 deterministic mutations: rule0_false, rules_passed_24, e8_top1_18,
+  e8_top3_19, close_1h_min_out_of_window, close_13c_min_out_of_window,
+  tox_to_purine_negative, ocular_adora2a_pct_nonzero, mtx_inferior_flag_false,
+  cvar_mtx_below_steroid, ocular_grk2_ratio_wrong, cvar_rot_above_mtx.
+  Output: [MUTANTS] total=12 killed=12 overall=PASS. rc=0 (O3 and ASan).
+
+================================================================================
+PART 4 -- AGGREGATE VALUES
+================================================================================
+  lean4_theorems_proved                = 4
+  lean4_sorry_count                    = 0
+  nanoda_replay_pass                   = true
+  bechterew_icd10_m45_equivalence_locked = true
+  rotational_noncommutativity_delta    = 0.707106781186548
+  tnfr2_jak1_rotation_hysteresis_pass  = true
+  nx_f2_cvar99_tail_bound              = 0.826100233211389
+  mtx_ocular_treg_adora2a_pct          = 0.0
+  mtx_7oh_nmr_tox_to_purine_ratio      = 1.86274509803922
+  mtx_inferior_to_steroid_cvar99       = true
+  mutants_total                        = 24
+  mutants_killed                       = 24
+  o3_asan_byte_identical               = true
+  all_pass                             = true
+(values.json mirrors this aggregate.)
+
+Receipt inventory (wave14_bo019/receipts/rotational-jak1-tnfr2/):
+  REPORT.txt, values.json
+  lean_build.log, lean_comparator.log
+  rotational_verifier_o3.json, rotational_verifier_asan.json
+  rotational_verifier_o3.stdout.txt, rotational_verifier_asan.stdout.txt
+  rotational_verifier_o3.stderr.txt, rotational_verifier_asan.stderr.txt
+  rotational_mutants_o3.json, rotational_mutants_asan.json
+  rotational_mutants_o3.stdout.txt, rotational_mutants_asan.stdout.txt
+  rotational_mutants_o3.stderr.txt, rotational_mutants_asan.stderr.txt
+  mtx_verifier_o3.json, mtx_verifier_asan.json
+  mtx_verifier_o3.stdout.txt, mtx_verifier_asan.stdout.txt
+  mtx_verifier_o3.stderr.txt, mtx_verifier_asan.stderr.txt
+  mtx_mutants_o3.json, mtx_mutants_asan.json
+  mtx_mutants_o3.stdout.txt, mtx_mutants_asan.stdout.txt
+  mtx_mutants_o3.stderr.txt, mtx_mutants_asan.stderr.txt
+  build_rotational_o3.log, build_rotational_asan.log
+  build_mtx_o3.log, build_mtx_asan.log
+  timing_rotational_o3.txt, timing_rotational_asan.txt
+  timing_mtx_o3.txt, timing_mtx_asan.txt
+  cmp_o3_asan.txt
+
+================================================================================
+HONEST SCOPE NOTES / RESIDUAL RISKS
+================================================================================
+1. ODE rate constants and thresholds are documented phenomenological values
+   anchored to the spec quantities (30 vs 2090 A^3 TNFR2 overlap, TRBV9 ~3-4
+   pct, JAK1 IL-7/IL-15 Trm dependence, 5YOY/SHR0302 rotation). They are not
+   fitted to patient-level longitudinal data, and the arm criteria are
+   pre-specified design gates, not clinical endpoints.
+2. The NX tail bound is the raw-net CVaR_0.99 of a documented dimensionless
+   hazard/effector loss functional; the Monte-Carlo number is a deterministic
+   SplitMix64 sanity check only.
+3. The E8-RANS4 operator is an in-repo deterministic int8 reimplementation
+   parameterized from the MIT NMRNet / Uni-Mol SE(3) motif concept, not the
+   original weights. The 20-case self-test is synthetic and deterministic; its
+   Top-1 = 19/20 is by design (one resolution-boundary conformer).
+4. The toxicity-to-purinergic-flux ratio uses pinned relative amplitudes in
+   arbitrary units, not measured absolute biofluid concentrations.
+5. The ocular Treg 1024-cell denominator is a pinned assay denominator; the
+   0.0 pct is computed from 0 positive cells and checked against the pinned
+   measured 0.0 pct. The 39.73:1 GRK2:ADORA2A ratio is pinned from the spec.
+6. The CVaR loss functionals are documented net-harm indices with base anchors
+   (MTX 0.420, steroid 0.180, rotational 0.100), not directly observed trial
+   outcomes; the clinical anchors (CIRT, MIPA, Cochrane AS, GCA) are pinned
+   published values audited in-binary.
+7. Lean theorem 2 depends on Classical.choice (permitted). The comparator needs
+   `lake env` for LEAN_PATH; the nanoda replay exits 0.
+8. No git commit was performed; no live services were touched; no files outside
+   the declared ownership were edited.
+================================================================================
+END OF REPORT -- STATUS: PASS
+================================================================================

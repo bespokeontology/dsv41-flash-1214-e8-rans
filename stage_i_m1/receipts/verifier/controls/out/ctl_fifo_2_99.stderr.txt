@@ -1,0 +1,2 @@
+[CA-STAGE-I-M1-FAIL] fifo_b1_wait_to_service_ratio_ge_3_0: fifo_b1_wait_to_service_ratio=2.99 (expected finite >= 3.0)
+[CA-STAGE-I-M1-FAIL] receipt=stage_i_m1/receipts/verifier/controls/ctl_fifo_2_99.json status=failed_conditions

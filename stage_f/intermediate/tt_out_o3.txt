@@ -1,0 +1,6 @@
+=== TT-METALIUM 3x BLACKHOLE P150A K_3 RING & 2-TILE CB HARDWARE VERIFIER ===
+[T1] Odd-Batch MeshTrace Replay Count (1,153 x 64) : 73792 shots
+[T2] CB0..CB7 2-Tile Wrap & Canary Spill Check     : PASS (0 odd-slot wraps, 0 L1 canary spills)
+[T3] 3-Die K_3 FABRIC_1D_RING vs Monolithic Parity : 0 / 10626048 bit diffs (PASS)
+[T4] ERISC 1-Hop K_3 Ring Packets Exchanged        : 48426
+[T5] Deterministic FNV-1a64 Invariant Digest       : 0xd04854161332e95a

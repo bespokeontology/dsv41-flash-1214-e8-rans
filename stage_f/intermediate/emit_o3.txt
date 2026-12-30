@@ -1,0 +1,5 @@
+=== BESPOKEONTOLOGY STAGE F: --from-receipts PNG & SB 942 SVG EMITTER (v2) ===
+[E1] Receipt Fail-Closed Parse   : PASS (cs=0x1eef30bd49fc90e6, patch=0xe4c5426ccc7a4b21, bb144=0x115aac36a4d81c8f, bb288=0xef16d2def836248f, hip_v2=0x4c8ce7328586ba82)
+[E2] Strict 3-Chunk PNG Audit    : PASS (chunks=3 [IHDR,IDAT,IEND], bytes=2592983, 0 ancillary)
+[E3] Telemetry PNG SHA-512[0..31]: e058e449fe5e2c6d726f42e1366ba509
+[E4] SB 942 Latent SVG Stamp     : PASS (unique_id=bo-sb942-13c18a183c7f1ab90cd064dc69891e6a)

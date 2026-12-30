@@ -1,0 +1,4 @@
+# Stage J KDL-Koksma drafter verifier - O3 build
+# command: g++ -std=c++17 -O3 -Wall -Wextra -Werror -pedantic -ffp-contract=off -ffile-prefix-map=$(pwd)=. -I. stage_j/tools/stage_j_kdl_koksma_drafter_verifier.cpp -o stage_j/receipts/kdl_build/verifier_o3
+# exit code: 0
+# diagnostics: 0 warnings, 0 errors

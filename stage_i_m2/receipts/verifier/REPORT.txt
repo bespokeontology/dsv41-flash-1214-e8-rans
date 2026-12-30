@@ -1,0 +1,159 @@
+================================================================================
+STAGE I-M2 / I-M2B / I-M3 - STATUTORY RECEIPT GATES VERIFIER REPORT
+Gates: CA-21B-STAGE-I-M2-ENGRAM-SDMA
+       CA-21S-A1-STAGE-I-M2B-D8-ARENA
+       CA-21C-STAGE-I-M3-P150A-ETH-WATCHDOG
+Teammate: verifier   Branch: stage-h-native-e8-rans   Baseline: 4b64075
+Generated: 2026-12-24 (America/New_York)
+================================================================================
+
+1. SOURCE DELTA
+---------------
+  * tools/california_statutory_verifier.cpp: 1015 insertions, 0 deletions
+    (2799 -> 3814 lines). One source file owned; no Makefile/kernel/runtime edits.
+  * git diff --numstat: 1015 0 tools/california_statutory_verifier.cpp
+  * Source sha256: 9a93801f821739bfb57744a3a01e3fa91d16f4fa5ba18117833481baf726ddec
+  * Purely additive hunks:
+      - 3 new check/result structs + audit functions after audit_stage_i_m1_receipt
+      - main(): 3 path vars, 3 CLI flags (missing arg -> exit 2), 3 gate audits,
+        3 add_gate entries, 3 [CA-STAGE-I-M2/M2B/M3-FAIL] stderr loops,
+        3 JSON blocks, 3 [CA-STAGE-I-M2/M2B/M3-GATE] stdout stamps,
+        3 summary suffixes (stage_i_m2_stage=, stage_i_m2b_stage=, stage_i_m3_stage=)
+  * Omitted new flags produce no additional gates, JSON fields, or stdout lines.
+
+2. GATE IDS AND CHECK COUNTS (real receipts)
+--------------------------------------------
+  Flag                         Gate id                                   Checks  Keys
+  --stage-i-m2-receipt         CA-21B-STAGE-I-M2-ENGRAM-SDMA             32/32   26
+  --stage-i-m2b-receipt        CA-21S-A1-STAGE-I-M2B-D8-ARENA            34/34   28
+  --stage-i-m3-receipt         CA-21C-STAGE-I-M3-P150A-ETH-WATCHDOG      32/32   26
+  Per-gate structure: 5 flat-schema checks (bytes bound, exact key count,
+  required keys, unexpected keys, flat scalars), one check per contract key,
+  plus the mutants_killed == mutants_total cross-field check. Clopper-Pearson
+  LCB check uses 0.05^(1/mutants_total) within 1e-6 and >= floor - 1e-6.
+  Exact check id lists are in combined_real_o3/receipt.json under
+  stage_i_m2_gate_checks, stage_i_m2b_gate_checks, stage_i_m3_gate_checks.
+
+  Real receipts (unchanged, sha256):
+    stage_i_m2/receipts/stage_i_m2_engram_sdma_receipt.json
+      e1144e1073dc38c3f758d317905d98ab510471863489ec6b97327955b1ea5286
+    stage_i_m2b/receipts/stage_i_m2b_ca21s_ca21a1_receipt.json
+      d99a024d5ea877a4ba70d6537e53b81322fa60403bebae0756ef710861c84ad7
+    stage_i_m3/receipts/stage_i_m3_p150a_eth_watchdog_receipt.json
+      38bc48561b56c0ab17af9a47b7ed0035ef05b73a3d4bfb084f77507807b15ee8
+
+  Real gate stamps (O3 and ASan identical):
+    [CA-STAGE-I-M2-GATE] status=PASS receipt=stage_i_m2/receipts/stage_i_m2_engram_sdma_receipt.json checks_passed=32/32 top_level_keys=26 sha512_prefix=87a4af05be24 stage=verified status=PASS
+    [CA-STAGE-I-M2B-GATE] status=PASS receipt=stage_i_m2b/receipts/stage_i_m2b_ca21s_ca21a1_receipt.json checks_passed=34/34 top_level_keys=28 sha512_prefix=89c47cfc99f2 stage=verified status=PASS
+    [CA-STAGE-I-M3-GATE] status=PASS receipt=stage_i_m3/receipts/stage_i_m3_p150a_eth_watchdog_receipt.json checks_passed=32/32 top_level_keys=26 sha512_prefix=804f50af0e6d stage=verified status=PASS
+
+3. NEGATIVE TAMPERED CONTROLS
+-----------------------------
+  12 controls per receipt, 36 total, generated deterministically by
+  generate_controls.sh (bash + sed/awk, zero Python, zero .py files).
+  Control classes (one per receipt):
+    01 wrong receipt_id
+    02 wrong release_tag
+    03 numeric key mutated
+    04 boolean flipped to false
+    05 threshold key below bound
+    06 extra unexpected key
+    07 missing required key
+    08 nested object value (non-scalar)
+    09 truncated / malformed JSON
+    10 duplicate object key
+    11 non-finite number (1e999)
+    12 all_pass=false
+
+  Result: O3 binary 36/36 fail-closed (exit 1, gate FAIL, expected check in
+  stderr, JSON overall_pass=false). ASan/UBSan binary also 36/36, zero
+  sanitizer findings.
+    stage_i_m2:   controls_matrix.tsv / controls_run.log           12/12
+                  controls_matrix_asan.tsv / controls_run_asan.log 12/12
+    stage_i_m2b:  controls_matrix.tsv / controls_run.log           12/12
+                  controls_matrix_asan.tsv / controls_run_asan.log 12/12
+    stage_i_m3:   controls_matrix.tsv / controls_run.log           12/12
+                  controls_matrix_asan.tsv / controls_run_asan.log 12/12
+  Each matrix row records control, flag, exit, gate status, expected check,
+  observed expected check, stderr bytes, JSON overall_pass, and result.
+
+  CLI fail-closed probes (per stage, O3 and ASan):
+    missing path argument -> exit 2 + [CA-STATUTORY-FAIL] <flag> requires a receipt path argument
+    nonexistent path      -> exit 1 + gate FAIL + receipt_readable failure
+    valid real receipt    -> exit 0 + gate PASS + overall_pass=true
+
+  Extra structural probes (12/12 exit 1, gate FAIL; extra_probes_summary.txt):
+    >2048-byte padded receipt -> receipt_bytes_within_contract_bound
+    JSON root array          -> receipt_root_object
+    trailing data            -> receipt_valid_json (trailing data)
+    empty file               -> receipt_valid_json (unexpected end)
+
+4. O3 == ASan/UBSan BYTE-IDENTITY
+---------------------------------
+  Builds:
+    O3:    -std=c++17 -O3 -Wall -Wextra -Werror -Wno-unused-parameter
+           -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. -fPIE -pie
+           -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread
+           tools/california_statutory_verifier.cpp -o /dev/shm/ca_verifier_work/ca_verifier_m2_o3 -lz
+    ASan:  -std=c++17 -O1 -g -ffp-contract=off -fsanitize=address,undefined
+           -fno-sanitize-recover=all ... same hardening/link flags ...
+           -o /dev/shm/ca_verifier_work/ca_verifier_m2_asan -lz
+  Both builds: exit 0, 0 bytes stderr (build_o3.txt, build_asan.txt).
+  Run under ulimit -s 8192.
+
+  Single-stage real runs: stdout and --json byte-identical O3 vs ASan
+  (real_receipt_o3/ vs real_receipt_asan/; parity.txt).
+  Combined real run (h1+h2+h_nx+m1+dhf+m2+m2b+m3): stdout sha256
+  d8223ed3ca8010f8a7b640a474db1f517f7dc74a59a3f92db19e1d1f207334d3 and
+  JSON sha256 5f9c03b2ea23660df84dbe255ee4ec8351f30044f1f41cb505f2c79bd34898f7
+  for both builds; 0 stderr bytes; exit 0 (combined_real_o3/, combined_real_asan/).
+  No AddressSanitizer, UBSan, or LeakSanitizer output observed.
+
+5. BACKWARD COMPATIBILITY (new binary WITHOUT the three new flags)
+-----------------------------------------------------------------
+  Baseline: pre-change tracked bin/california_statutory_verifier
+  sha256 43e2641dad6096e127e591ce001df71a6e5b5f85ebef1ff340529c684759648f,
+  byte-identical to a fresh O3 build of pre-change source.
+  The lead rebuilt bin/california_statutory_verifier at 2026-12-24 20:09:44 -0500
+  from the new source (sha256 10f061464365854558977c137d2e99bada7960bd7dfb90bdbd288bfed0b0adda,
+  byte-identical to the O3 test build). The current tracked binary was also run
+  without the three new flags and compared to the saved baseline outputs.
+  Existing receipt set: stage_h1, stage_h2, stage_h_nx, stage_i_m1,
+  wave13-stage-i-m1 DHF zip (--require-dhf-zip), ISO receipt, conformity ledger.
+
+  baseline vs new O3 stdout: byte-identical (yes)
+  baseline vs new O3 JSON:   byte-identical (yes)
+  baseline vs new ASan stdout/JSON: byte-identical (yes)
+  baseline vs current tracked binary stdout/JSON (no new flags): byte-identical (yes)
+  gate stdout line diff: empty; 21/21 pre-existing gates PASS
+  baseline exit 0; new O3 exit 0; stderr 0 bytes both
+  (baseline_existing_set/, backward_compat_o3/, backward_compat_asan/,
+   tracked_binary_compat/, backward_compat_diff.txt)
+
+6. EVIDENCE MAP (this directory)
+--------------------------------
+  generate_controls.sh, run_controls.sh, controls/ (12 receipts)
+  controls_matrix.tsv, controls_run.log                 (O3 controls)
+  controls_matrix_asan.tsv, controls_run_asan.log       (ASan controls)
+  real_receipt_o3/, real_receipt_asan/                  (single-stage real)
+  combined_real_o3/, combined_real_asan/                (all receipts + new flags)
+  tracked_binary_combined/, tracked_binary_compat/      (current tracked binary runs)
+  baseline_existing_set/, backward_compat_o3/, backward_compat_asan/
+  backward_compat_diff.txt, parity.txt
+  build_o3.txt, build_asan.txt
+  extra_probes/, extra_probes_summary.txt
+  gate_checks.txt                                       (check ids + pass state)
+  REPORT.txt (this file)
+
+7. RESIDUAL CAVEATS
+-------------------
+  * bin/california_statutory_verifier was not overwritten by the verifier
+    teammate; the lead rebuilt it at 2026-12-24 20:09:44 -0500 from the new
+    source. It is byte-identical to the O3 test build and was verified on the
+    combined real-receipt run and the backward-compatibility run. Test
+    binaries remain in /dev/shm/ca_verifier_work/.
+  * Makefile california-audit is lead-owned and was wired by the lead to pass
+    the three new flags; the lead reports all 24 gates PASS under
+    make california-audit (CA-21B 32/32, CA-21S-A1 34/34, CA-21C 32/32).
+  * New source and verifier artifacts are uncommitted working-tree changes.
+  * Receipts other than the 36 controls were not modified.

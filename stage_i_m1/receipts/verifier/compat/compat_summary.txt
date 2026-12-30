@@ -1,0 +1,6 @@
+case=plain baseline_exit=0 patched_exit=0 stdout_cmp=0 stderr_cmp=0 json_cmp=0
+case=hnx baseline_exit=0 patched_exit=0 stdout_cmp=0 stderr_cmp=0 json_cmp=0
+case=all baseline_exit=0 patched_exit=0 stdout_cmp=0 stderr_cmp=0 json_cmp=0
+case=selftest baseline_exit=0 patched_exit=0 stdout_cmp=0 stderr_cmp=0 json_cmp=na
+case=sb942 baseline_exit=0 patched_exit=0 stdout_cmp=0 stderr_cmp=0 json_cmp=na
+case=dhf baseline_exit=0 patched_exit=0 stdout_cmp=0 stderr_cmp=0 json_cmp=0

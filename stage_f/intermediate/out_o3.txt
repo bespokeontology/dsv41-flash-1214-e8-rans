@@ -1,0 +1,15 @@
+=== BESPOKEONTOLOGY STAGE F: GF(2) NILPOTENT HPL & 3x P150A qLDPC VERIFIER ===
+[G1] Hayden [[5,1,2]] Seed CSS Commutativity & k=1     : PASS
+[G2] Arm/Hub Disjoint DAG Nilpotency (Psi^2==Psi^3==0) : PASS
+[G3] 2-Step Perturbation ((Psi*h)^2!=0, (Psi*h)^3==0)  : PASS
+[G4] Exact GF(2) Neumann Inverse & n=1 HPL Termination : PASS
+[G5] Stage 1 Cylinder 3-Gauge <= 4/3 Bound (2000 states) : PASS
+[G6] Stage 2 F_2^3 2-vs-1 Complement <= 4/3 (4096 states) : PASS
+     -> Net Coarse Syndrome Contraction (1/3)*(4/3)^2  : 16/27 = 0.592593 (< 1)
+[G7] IBM Gross [[144,12,12]] BB CSS H_X*H_Z^T == 0     : PASS (rank_X=66, rank_Z=66, k=12)
+[G8] Exhaustive Wt-1 & Wt-2 Cleaning (min |s|= 3, 4) : Wt-1 144/144, Wt-2 10296/10296
+[G9] 64-Shot Bit-Sliced 1.024M-Shot Sweep (p=1.5625%)  : defects 6437517 -> 148623 (97.6913% syndrome reduction, 96.8632% 1-pass zero-syndrome)
+     Host Single-Thread Reference Throughput           : 25.0624 Mshots/s (39.9004 ns/shot)
+     3x P150A Tensix L1 SRAM Footprint (CB0..CB7 4-tl) : 22.5000 / 266.2500 MiB (8.45% L1; co-resident with LLM spine)
+     K_3 FABRIC_1D_RING Halo Traffic (1.024M shots)    : 52.7344 MiB (~92.1600 us wire time @ 4.8 Tbps)
+[G10] Deterministic FNV-1a64 Invariant Digest          : 0xb5315033fe0ef4dd
